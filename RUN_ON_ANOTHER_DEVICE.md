@@ -48,7 +48,7 @@ Your prompt now starts with `(.venv)`.
 ## 3. Install the packages (one time)
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # or requirements.txt for just the dashboard
 ```
 
 This takes 2–4 minutes. If it fails on `pysd` or `playwright`, you can skip them: they are optional.

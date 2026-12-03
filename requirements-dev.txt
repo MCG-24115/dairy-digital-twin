@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+pysd>=3.14            # optional: only for the SFD-vs-Vensim regression check
+playwright>=1.40     # optional: scripts/screenshots.py and check_live_acceptance.py --browser (your Chrome/Edge)
