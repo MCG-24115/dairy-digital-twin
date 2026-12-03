@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live city</title>
+<style id="vendor-css">/*__VENDOR_CSS__*/</style>
+<style>/*__VIEWER_CSS__*/</style>
+</head>
+<body>
+<div id="app">
+  <header id="hdr">
+    <div class="ttl"><span class="live-dot" aria-hidden="true">◉</span> LIVE CITY · <span id="scen"></span>
+      <span id="badge" class="badge"></span> · <span id="pols"></span></div>
+    <div id="clock" class="num"></div>
+  </header>
+  <div id="kpis"></div>
+  <main id="main">
+    <section id="maps">
+      <div id="mapgrid"></div>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <div id="shimmer" aria-hidden="true"></div>
+      <div id="banner" role="status"></div>
+      <div id="inset" title="Pune → Mumbai corridor (click for details)">
+        <div class="inset-hd"><span>MUMBAI CORRIDOR</span><span id="reefctr" class="num"></span></div>
+        <div id="insetmap"></div>
+        <div id="insetinfo" class="num"></div>
+      </div>
+      <div id="hh" aria-label="households per hub"></div>
+      <details id="legend" open><summary>Legend</summary><div id="legendbody"></div></details>
+      <div id="stats" class="num" hidden></div>
+      <div id="nogl" hidden>WebGL is not available in this browser, so the map cannot be drawn.
+        The panels, timeline and decision log still work.</div>
+    </section>
+    <aside id="side">
+      <nav id="tabs" role="tablist">
+        <button data-tab="log" class="on">Decisions</button><button data-tab="sel">Details</button>
+        <button data-tab="layers">Layers</button><button data-tab="about">About</button>
+        <button data-tab="diag" hidden>Diagnosis</button>
+      </nav>
+      <div id="pane-log" class="pane on"></div>
+      <div id="pane-sel" class="pane"><p class="muted">Click a shop, hub depot, ward, dark store, the plant or the
+        Mumbai inset.</p></div>
+      <div id="pane-layers" class="pane"></div>
+      <div id="pane-about" class="pane"></div>
+      <div id="pane-diag" class="pane" hidden><p class="muted">Reserved for the live mirror (healing report).</p></div>
+    </aside>
+  </main>
+  <div id="ribbon"></div>
+  <footer id="tl">
+    <div id="ctrl">
+      <button id="b-play" title="Play / pause (Space)">▶</button>
+      <button id="b-prev" title="Back one week (Shift+←)">⏮</button>
+      <button id="b-next" title="Forward one week (Shift+→)">⏭</button>
+      <span id="speeds"></span>
+      <span id="tlday" class="num"></span>
+    </div>
+    <canvas id="tlc"></canvas>
+  </footer>
+</div>
+<!--__VENDOR_JS__-->
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script>/*__VIEWER_JS__*/</script>
+</body>
+</html>

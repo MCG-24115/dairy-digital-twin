@@ -1,0 +1,5642 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-30T00:55:12Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 546289209,
+  "lat": 18.5459611,
+  "lon": 73.9045987,
+  "tags": {
+    "check_date": "2026-03-09",
+    "name": "Megamart Shop",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 546289570,
+  "lat": 18.5457564,
+  "lon": 73.9056346,
+  "tags": {
+    "check_date": "2026-03-09",
+    "name": "Pushkar Sweets",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 546289574,
+  "lat": 18.5457846,
+  "lon": 73.9055037,
+  "tags": {
+    "check_date": "2026-03-09",
+    "name": "Karachi Sweets",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 763454606,
+  "lat": 18.5539915,
+  "lon": 73.8049968,
+  "tags": {
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 763455220,
+  "lat": 18.5575921,
+  "lon": 73.8055225,
+  "tags": {
+    "check_date": "2026-03-10",
+    "name": "Chitale",
+    "operator": "Chitale",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 871450728,
+  "lat": 18.5168375,
+  "lon": 73.8787061,
+  "tags": {
+    "check_date": "2026-03-10",
+    "name": "Funky's Stuff",
+    "name:en": "سوك الدجاج",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 871523884,
+  "lat": 18.5618077,
+  "lon": 73.8376836,
+  "tags": {
+    "name": "Khadki Fish Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1011184850,
+  "lat": 18.5436120,
+  "lon": 73.7858854,
+  "tags": {
+    "addr:street": "Pashan-Sus Road",
+    "name": "Ram Dev Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1063806009,
+  "lat": 18.5440332,
+  "lon": 73.7821240,
+  "tags": {
+    "alt_name": "Dhanashree Super Market",
+    "name": "Dhanashree Supermarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1065038301,
+  "lat": 18.5442452,
+  "lon": 73.7829196,
+  "tags": {
+    "name": "Ashapura Stationery",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1223032158,
+  "lat": 18.5036855,
+  "lon": 73.9007880,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:country": "IN",
+    "addr:postcode": "411013",
+    "addr:state": "Maharashtra",
+    "atm": "no",
+    "check_date": "2026-03-12",
+    "internet_access": "no",
+    "name": "Vishal Mega Mart",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1305056479,
+  "lat": 18.4753330,
+  "lon": 73.8157346,
+  "tags": {
+    "operator": "Khade Floor Mill",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1316290929,
+  "lat": 18.5509546,
+  "lon": 73.9376534,
+  "tags": {
+    "addr:housename": "Vascon Almonte",
+    "addr:postcode": "411014",
+    "check_date": "2024-06-18",
+    "name": "Reliance Smart",
+    "opening_hours": "08:00-22:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket",
+    "website": "https://stores.reliancesmartbazaar.com/reliance-smart-superstore-shopping-outlet-haveli-pune-280435/Home"
+  }
+},
+{
+  "type": "node",
+  "id": 1597825767,
+  "lat": 18.4694397,
+  "lon": 73.8601477,
+  "tags": {
+    "name": "KK Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1651551912,
+  "lat": 18.5698664,
+  "lon": 73.9109165,
+  "tags": {
+    "name": "Diamond Super Market",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1672293776,
+  "lat": 18.4628604,
+  "lon": 73.8047957,
+  "tags": {
+    "name": "Ganesh Super Shopee",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1672318119,
+  "lat": 18.4619907,
+  "lon": 73.8071797,
+  "tags": {
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1684963044,
+  "lat": 18.6008347,
+  "lon": 73.7639913,
+  "tags": {
+    "name": "Pushpak General Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1690324169,
+  "lat": 18.5306945,
+  "lon": 73.8568225,
+  "tags": {
+    "check_date": "2026-03-12",
+    "name": "CoEP Department of Mathematics",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1765304383,
+  "lat": 18.4752211,
+  "lon": 73.8134065,
+  "tags": {
+    "addr:housename": "Sun Empire",
+    "addr:postcode": "411051",
+    "addr:street": "Suncity Road",
+    "name": "Tupperware @ Masurkar",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1766250528,
+  "lat": 18.5631428,
+  "lon": 73.8071709,
+  "tags": {
+    "check_date:opening_hours": "2023-01-11",
+    "name": "Reliance Mart",
+    "name:mr": "रिलायन्स मार्ट",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1800027123,
+  "lat": 18.5685148,
+  "lon": 73.9074459,
+  "tags": {
+    "addr:city": "pune",
+    "addr:housenumber": "3 Town Square",
+    "addr:postcode": "411047",
+    "addr:street": "Airport New Road",
+    "check_date": "2026-03-11",
+    "name": "Dorabjee's - Viman Nagar",
+    "opening_hours": "Mo-Su 09:00-21:30",
+    "organic": "yes",
+    "shop": "supermarket",
+    "website": "https://dorabjeesonline.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1839836665,
+  "lat": 18.4701944,
+  "lon": 73.8555833,
+  "tags": {
+    "check_date": "2026-03-15",
+    "name": "Kirane Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1839836667,
+  "lat": 18.4700000,
+  "lon": 73.8558889,
+  "tags": {
+    "check_date": "2026-03-15",
+    "name": "Krushna Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1839836675,
+  "lat": 18.4706604,
+  "lon": 73.8552211,
+  "tags": {
+    "check_date": "2026-03-15",
+    "name": "Ram Super Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1839836677,
+  "lat": 18.4709233,
+  "lon": 73.8558389,
+  "tags": {
+    "name": "Sohan Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1840883756,
+  "lat": 18.4714167,
+  "lon": 73.8556667,
+  "tags": {
+    "name": "Mahalaxmi Bangles",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1840883759,
+  "lat": 18.4709444,
+  "lon": 73.8555278,
+  "tags": {
+    "name": "Mahalaxmi",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1840883783,
+  "lat": 18.4713333,
+  "lon": 73.8554722,
+  "tags": {
+    "name": "Swami Samorth",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 1881695494,
+  "lat": 18.5097382,
+  "lon": 73.8159888,
+  "tags": {
+    "addr:housename": "Geetai",
+    "addr:street": "Paud Road",
+    "brand": "Reliance Fresh",
+    "brand:wikidata": "Q7311014",
+    "name": "Reliance Fresh",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1884355789,
+  "lat": 18.4991655,
+  "lon": 73.8217950,
+  "tags": {
+    "addr:place": "Paschimanagari",
+    "addr:postcode": "411038",
+    "brand": "Big Bazaar",
+    "brand:wikidata": "Q3631008",
+    "name": "Reliance Smart Bazaar",
+    "name:mr": "बिग बझार",
+    "opening_hours": "Mo-Su 07:00-21:00",
+    "shop": "supermarket",
+    "website": "https://stores.reliancesmartbazaar.com/reliance-smart-bazaar-shopping-outlet-kothrud-pune-280107/Home",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1886884518,
+  "lat": 18.4468120,
+  "lon": 73.8491251,
+  "tags": {
+    "name": "Hanuman Super market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 1899601536,
+  "lat": 18.5444440,
+  "lon": 73.9111235,
+  "tags": {
+    "addr:housename": "B3 Cerebrum IT Park",
+    "addr:street": "Kalyani Nagar",
+    "check_date": "2026-03-09",
+    "name": "D mart",
+    "shop": "supermarket",
+    "source": "Local knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 2034770043,
+  "lat": 18.4819280,
+  "lon": 73.8981640,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:country": "IN",
+    "addr:postcode": "411048",
+    "addr:state": "Maharashtra",
+    "addr:street": "Salunkhe Vihar Road",
+    "atm": "no",
+    "brand": "Reliance",
+    "internet_access": "no",
+    "name": "Reliance Fresh",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2036700906,
+  "lat": 18.4770990,
+  "lon": 73.8951560,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411048",
+    "addr:street": "NIBM Road",
+    "name": "Prabhat Super Shoppe",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 2036701030,
+  "lat": 18.4774802,
+  "lon": 73.8950300,
+  "tags": {
+    "addr:postcode": "411048",
+    "addr:street": "NIBM Road",
+    "name": "Prakash Super Shoppe",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 2183552797,
+  "lat": 18.5596624,
+  "lon": 73.9282894,
+  "tags": {
+    "check_date": "2026-03-09",
+    "name": "Janata Sahakari Bank",
+    "opening_hours": "Mo-Fr 10:00-17:00, 09:00-18:00; Sa 10:00-16:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2183552812,
+  "lat": 18.5614294,
+  "lon": 73.9172036,
+  "tags": {
+    "addr:street": "Nagar Road",
+    "brand": "Star Bazaar",
+    "brand:wikidata": "Q124175958",
+    "check_date": "2026-03-09",
+    "name": "Star Bazaar",
+    "organic": "yes",
+    "shop": "supermarket",
+    "website": "https://starbazaarindia.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2410718624,
+  "lat": 18.5328717,
+  "lon": 73.8340408,
+  "tags": {
+    "check_date": "2026-03-10",
+    "name": "Om Super Market",
+    "name:mr": "ओम सुपर मार्केट",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 2455119439,
+  "lat": 18.5018306,
+  "lon": 73.8050111,
+  "tags": {
+    "name": "Badhai Sweets",
+    "name:mr": "बधाई",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 2566241269,
+  "lat": 18.5031476,
+  "lon": 73.8187650,
+  "tags": {
+    "name": "Desai Bandhu Ambewale",
+    "name:mr": "देसाई बंधू आंबेवाले",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 2645920776,
+  "lat": 18.5252664,
+  "lon": 73.8300383,
+  "tags": {
+    "name": "Ramesh Super Market",
+    "name:mr": "रमेश सुपर मार्केट",
+    "opening_hours": "09:00-23:00",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 2787006411,
+  "lat": 18.5062267,
+  "lon": 73.8172561,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411038",
+    "addr:street": "Pu. Bha. Bhave Path",
+    "name": "Mini Market",
+    "opening_hours": "06:00-23:00",
+    "phone": "+918446482969",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 2801542595,
+  "lat": 18.5062531,
+  "lon": 73.8173321,
+  "tags": {
+    "name": "Bhagawati Mini Market",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 2929239715,
+  "lat": 18.5076531,
+  "lon": 73.8508179,
+  "tags": {
+    "name": "Grahak Peth",
+    "name:mr": "ग्राहक पेठ",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 2939229810,
+  "lat": 18.5093772,
+  "lon": 73.8480271,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411030",
+    "addr:street": "Lokmanya Tilak Road",
+    "name": "Agraj",
+    "name:mr": "अग्रज",
+    "opening_hours": "Mo-Su 10:00-21:00",
+    "opening_hours:covid19": "same now",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:electronic_purses": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 2973229520,
+  "lat": 18.5560894,
+  "lon": 73.7945056,
+  "tags": {
+    "name": "Pancharatna Stores",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 2973230563,
+  "lat": 18.5557315,
+  "lon": 73.7947063,
+  "tags": {
+    "name": "Priyam Novelties",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 2973334946,
+  "lat": 18.5669885,
+  "lon": 73.7696587,
+  "tags": {
+    "addr:street": "Gopal Hari Deshmukh Marg",
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "name": "DMart",
+    "name:mr": "डीमार्ट",
+    "organic": "yes",
+    "shop": "supermarket",
+    "website": "https://www.dmart.in/"
+  }
+},
+{
+  "type": "node",
+  "id": 3017579733,
+  "lat": 18.5151795,
+  "lon": 73.8460711,
+  "tags": {
+    "check_date": "2026-03-12",
+    "name": "Agraj",
+    "name:mr": "अग्रज",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 3309048869,
+  "lat": 18.4942387,
+  "lon": 73.8344303,
+  "tags": {
+    "check_date": "2026-03-13",
+    "name": "Jay Ganesh",
+    "opening_hours": "07:00-23:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 3498347009,
+  "lat": 18.6482478,
+  "lon": 73.7821038,
+  "tags": {
+    "name": "Shiv Malhar Dugdhalay",
+    "name:mr": "शिव मल्हार दुग्धालय",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 3504366381,
+  "lat": 18.4707002,
+  "lon": 73.8208968,
+  "tags": {
+    "check_date": "2026-03-15",
+    "name": "Phul Pari Fruits and Vegetables Shop",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "phone": "+919881432516",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 3642832507,
+  "lat": 18.5365194,
+  "lon": 73.8963504,
+  "tags": {
+    "check_date": "2026-03-11",
+    "name": "Nature's Basket",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 3687275467,
+  "lat": 18.5180975,
+  "lon": 73.9073985,
+  "tags": {
+    "check_date": "2026-03-10",
+    "name": "53 BT KAWDE RD.",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4287470748,
+  "lat": 18.4630800,
+  "lon": 73.8165076,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:floor": "1",
+    "addr:place": "Abhiruchi Mall and Multiplex",
+    "addr:postcode": "411041",
+    "alt_name": "Easyday Mall",
+    "name": "Big Bazaar",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "phone": "+919168650832",
+    "shop": "supermarket",
+    "website": "https://www.bigbazaar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4315091837,
+  "lat": 18.4935105,
+  "lon": 73.9345047,
+  "tags": {
+    "addr:postcode": "411028",
+    "name": "D-Mart",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4354672913,
+  "lat": 18.5367540,
+  "lon": 73.8974099,
+  "tags": {
+    "name": "Godrej's Natures Basket",
+    "organic": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4365874595,
+  "lat": 18.6430063,
+  "lon": 73.7643095,
+  "tags": {
+    "name:en": "Pavan Traders",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 4423159407,
+  "lat": 18.4243347,
+  "lon": 73.7659192,
+  "tags": {
+    "name:en": "Goal market complex",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4485086052,
+  "lat": 18.5914858,
+  "lon": 73.7443951,
+  "tags": {
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "name": "DMart",
+    "name:mr": "डी मार्ट",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "phone": "+91 99281 39489",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4678218891,
+  "lat": 18.5225322,
+  "lon": 73.8639500,
+  "tags": {
+    "check_date": "2026-03-15",
+    "name:en": "Jai mahaveer stores",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 4730484322,
+  "lat": 18.5274145,
+  "lon": 73.8732368,
+  "tags": {
+    "check_date": "2026-03-12",
+    "name:en": "Agrawal General Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 4753313921,
+  "lat": 18.4353293,
+  "lon": 73.8450496,
+  "tags": {
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5331659184,
+  "lat": 18.4623540,
+  "lon": 73.8898159,
+  "tags": {
+    "name": "Mahesh Supermarket",
+    "opening_hours": "Mo-Su 07:00-23:00",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5518027823,
+  "lat": 18.5893354,
+  "lon": 73.7843419,
+  "tags": {
+    "name": "Good Luck Super Shoppe",
+    "name:hi": "गुड लक सुपर शॉप",
+    "opening_hours": "Mo-Su 08:00-23:00",
+    "phone": "+918983432042",
+    "shop": "grocery"
+  }
+},
+{
+  "type": "node",
+  "id": 5554773705,
+  "lat": 18.5604229,
+  "lon": 73.8101069,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411007",
+    "addr:street": "Sanghvi Kesari Road",
+    "name": "Mann Dairy Farm",
+    "name:en": "Mann Dairy Farm",
+    "name:hi": "मान डेअरी फार्म",
+    "name:mr": "मान डेअरी फार्म",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 5695621981,
+  "lat": 18.4596696,
+  "lon": 73.7860460,
+  "tags": {
+    "name": "Patanjali Store",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5695621982,
+  "lat": 18.4598503,
+  "lon": 73.7860562,
+  "tags": {
+    "name": "Bharat Bazar",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5695621983,
+  "lat": 18.4598928,
+  "lon": 73.7854548,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411041",
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "name": "DMart",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5695621984,
+  "lat": 18.4598009,
+  "lon": 73.7851405,
+  "tags": {
+    "name": "Food Mood",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5695621985,
+  "lat": 18.4598684,
+  "lon": 73.7852749,
+  "tags": {
+    "name": "Dhanlakshmi Groceries",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:electronic_purses": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5696339610,
+  "lat": 18.5482566,
+  "lon": 73.7934856,
+  "tags": {
+    "name": "Jiashree Supermarket",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "phone": "+91 86691 05803",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5713386279,
+  "lat": 18.5439692,
+  "lon": 73.7824490,
+  "tags": {
+    "alt_name": "Surbhi super market",
+    "name": "Surbhi Supermarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5713386292,
+  "lat": 18.5508617,
+  "lon": 73.7919044,
+  "tags": {
+    "alt_name": "Pooja supermarket",
+    "name": "Pooja Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5713386320,
+  "lat": 18.5588588,
+  "lon": 73.7788984,
+  "tags": {
+    "name": "Happy Shopper",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5713386321,
+  "lat": 18.5481987,
+  "lon": 73.7933190,
+  "tags": {
+    "name": "Agraj Food Products",
+    "payment:cash": "yes",
+    "payment:upi": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5771102637,
+  "lat": 18.5474460,
+  "lon": 73.7910714,
+  "tags": {
+    "mobile": "+91 98234 73419;+91 70208 19723",
+    "name": "Mataji Super Market",
+    "name:en": "Mataji Super Market",
+    "name:hi": "माताजी सुपर मार्केट",
+    "name:mr": "माताजी सुपर मार्केट",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5771102643,
+  "lat": 18.5477130,
+  "lon": 73.7911528,
+  "tags": {
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5771102644,
+  "lat": 18.5477804,
+  "lon": 73.7911682,
+  "tags": {
+    "addr:full": "1, Kubera Bahaar, Baner-Pashan Link Road, Pashan, Pune - 411021",
+    "delivery": "yes",
+    "name": "Diamond Super Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5773606804,
+  "lat": 18.5624097,
+  "lon": 73.8071877,
+  "tags": {
+    "level": "-1",
+    "name": "Onestop",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5796441178,
+  "lat": 18.4924130,
+  "lon": 73.8246334,
+  "tags": {
+    "addr:housenumber": "Shop No. 14",
+    "addr:place": "Ganga Vishnu Sankul Society",
+    "addr:postcode": "411052",
+    "name": "Taste The Best",
+    "organic": "only",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5796441179,
+  "lat": 18.4924216,
+  "lon": 73.8245992,
+  "tags": {
+    "addr:full": "Shop No. 16, Ganga Vishnu Sankul CHS, Pune - 411052",
+    "addr:housename": "Shop No. 16",
+    "addr:housenumber": "Shop No. 15",
+    "addr:place": "Ganga Vishnu Sankul Society",
+    "addr:postcode": "411052",
+    "name": "Nourish",
+    "operator": "Nourish Agro Tech Pvt. Ltd",
+    "organic": "only",
+    "phone": "07769957565",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5796441180,
+  "lat": 18.4924318,
+  "lon": 73.8245738,
+  "tags": {
+    "addr:housenumber": "Shop No. 16",
+    "addr:place": "Ganga Vishnu Sankul Society",
+    "addr:postcode": "411052",
+    "name": "Tulshi Super Shopee",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 5803625322,
+  "lat": 18.4940596,
+  "lon": 73.8254352,
+  "tags": {
+    "addr:postcode": "411052",
+    "name": "Agraj Food Processors",
+    "opening_hours": "10:00-14:00, 16:00-21:00",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:cryptocurrencies": "no",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:phonepe": "yes",
+    "payment:sodexo": "yes",
+    "payment:visa": "yes",
+    "payment:visa_debit": "yes",
+    "payment:zeta_super_card": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5814482007,
+  "lat": 18.4787653,
+  "lon": 73.8193777,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411051",
+    "addr:street": "Sinhagad Road",
+    "name": "Hare Krishna Super Shopee",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "operator": "Ramesh Chaudhari",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 5815976640,
+  "lat": 18.5018051,
+  "lon": 73.8093603,
+  "tags": {
+    "name": "Katraj Dairy",
+    "name:mr": "कात्रज",
+    "operator": "Katraj Dairy",
+    "shop": "dairy",
+    "speciality": "dairy products",
+    "time": "8 to 12"
+  }
+},
+{
+  "type": "node",
+  "id": 5818757667,
+  "lat": 18.4939198,
+  "lon": 73.8253580,
+  "tags": {
+    "description": "General Food Store, sells ONLY food items",
+    "name": "Rajashree",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5832438803,
+  "lat": 18.5179554,
+  "lon": 73.8373277,
+  "tags": {
+    "name": "Sane Dairy",
+    "name:mr": "साने डेअरी",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 5832438816,
+  "lat": 18.5176820,
+  "lon": 73.8343772,
+  "tags": {
+    "name": "Food Junction",
+    "name:mr": "फूड जंक्शन",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5832579355,
+  "lat": 18.5133405,
+  "lon": 73.8594773,
+  "tags": {
+    "check_date": "2026-03-13",
+    "name": "Lodha and Sons",
+    "name:mr": "लोढा अँड सन्स",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5839779121,
+  "lat": 18.4905637,
+  "lon": 73.8234120,
+  "tags": {
+    "name": "Keshatawar Provision Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5921458585,
+  "lat": 18.4911440,
+  "lon": 73.8195748,
+  "tags": {
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5921458586,
+  "lat": 18.4929659,
+  "lon": 73.8254562,
+  "tags": {
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 5921458588,
+  "lat": 18.4939287,
+  "lon": 73.8253764,
+  "tags": {
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 6080812458,
+  "lat": 18.5195081,
+  "lon": 73.9308577,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411013",
+    "addr:street": "Mundhwa Road",
+    "check_date:opening_hours": "2026-07-05",
+    "name": "Star Bazaar",
+    "opening_hours": "Mo-Su 11:00-22:30",
+    "operator": "Trent Hypermarket Pvt Ltd.",
+    "organic": "yes",
+    "shop": "supermarket",
+    "website": "https://starbazaarindia.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6110873377,
+  "lat": 18.5042848,
+  "lon": 73.8208669,
+  "tags": {
+    "name": "Rajesh Bakery",
+    "name:mr": "राजेश बेकरी",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 6111011970,
+  "lat": 18.5419005,
+  "lon": 73.8296163,
+  "tags": {
+    "name": "Katraj",
+    "name:mr": "कात्रज",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 6111132428,
+  "lat": 18.5604467,
+  "lon": 73.8090565,
+  "tags": {
+    "name": "Ramesh Mini Mart and Cosmetic",
+    "name:mr": "रमेश मिनी मार्ट अँड कॉस्मेटिक",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 6113341879,
+  "lat": 18.5057460,
+  "lon": 73.7977416,
+  "tags": {
+    "name": "Laxmi Super Shoppee",
+    "name:mr": "लक्ष्मी सुपर शॉपी",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 6130921996,
+  "lat": 18.5574082,
+  "lon": 73.8045095,
+  "tags": {
+    "brand": "Reliance Fresh",
+    "brand:wikidata": "Q7311014",
+    "brand:wikipedia": "en:Reliance Fresh",
+    "check_date": "2026-03-10",
+    "name": "Reliance Fresh",
+    "name:en": "Reliance Fresh",
+    "name:mr": "रिलायन्स फ्रेश",
+    "opening_hours": "Mo-Su 08:00-21:30",
+    "operator": "Reliance India Ltd",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6130922003,
+  "lat": 18.5533188,
+  "lon": 73.8071097,
+  "tags": {
+    "level": "1",
+    "name": "Nuts & Nibbles",
+    "name:mr": "नट्स अँड निबल्स",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 6130922016,
+  "lat": 18.5580712,
+  "lon": 73.8040005,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411007",
+    "addr:street": "Shankarao Gaikwad path",
+    "check_date": "2026-03-10",
+    "name": "Fine Foods",
+    "name:hi": "फाईन फूड्स",
+    "name:mr": "फाईन फूड्स",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6135560375,
+  "lat": 18.5532434,
+  "lon": 73.8077738,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411007",
+    "addr:street": "Shankarao Gaikwad Path",
+    "name": "Mukesh Super Market",
+    "name:en": "Mukesh Super Market",
+    "name:hi": "मुकेश सुपर मार्केट",
+    "name:mr": "मुकेश सुपर मार्केट",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 6135560384,
+  "lat": 18.5546531,
+  "lon": 73.8092087,
+  "tags": {
+    "name": "Shri Hanuman Super Market",
+    "name:mr": "श्री हनुमान सुपर मार्केट",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 6145441651,
+  "lat": 18.5042543,
+  "lon": 73.8207770,
+  "tags": {
+    "name": "Premkiran Super Market",
+    "name:mr": "प्रेमकिरण सुपर मार्केट",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 6315701310,
+  "lat": 18.5308300,
+  "lon": 73.8747421,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "11, Sohrab Hall",
+    "addr:postcode": "411001",
+    "addr:street": "Tadiwala Road",
+    "brand": "Gold; Diamond; Silver; Gemstones; Swarovski",
+    "check_date": "2026-03-12",
+    "description": "Big on Style.",
+    "email": "jewelparadise2012@gmail.com",
+    "name": "Jewel Paradise",
+    "opening_hours": "Mo-Su 12:00-19:00",
+    "operator": "Pearl Paradise",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:paytm": "yes",
+    "payment:upi": "yes",
+    "phone": "+91 9823779837",
+    "shop": "supermarket",
+    "website": "https://www.jewelparadise.net/"
+  }
+},
+{
+  "type": "node",
+  "id": 6327225488,
+  "lat": 18.5558790,
+  "lon": 73.7667497,
+  "tags": {
+    "brand": "lays; Britania; Cadbury; Amul; Coca Cola; Parle",
+    "name": "Platinum Super Market",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:electronic_purses": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6357540211,
+  "lat": 18.4600789,
+  "lon": 73.8272146,
+  "tags": {
+    "addr:housenumber": "Yashoda Residency, A Wing",
+    "addr:street": "Sadashiv Dangat Nagar",
+    "name": "Mataji Super Market",
+    "opening_hours": "Mo-Su 06:00-22:30",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6357902239,
+  "lat": 18.4600964,
+  "lon": 73.8266859,
+  "tags": {
+    "name": "Aaimata Super Shopee",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6359553890,
+  "lat": 18.4592446,
+  "lon": 73.8258735,
+  "tags": {
+    "name": "Dilliwala Dairy Farm",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 6367603829,
+  "lat": 18.4606762,
+  "lon": 73.8257680,
+  "tags": {
+    "name": "Balaji Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6367610565,
+  "lat": 18.4608316,
+  "lon": 73.8255809,
+  "tags": {
+    "addr:housenumber": "NSG Crown",
+    "name": "Saraswati Trading Company",
+    "phone": "8600424720",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6522719253,
+  "lat": 18.5439549,
+  "lon": 73.7930281,
+  "tags": {
+    "name": "Mahalaxmi Supermarket",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 6984014252,
+  "lat": 18.4604167,
+  "lon": 73.8240087,
+  "tags": {
+    "check_date": "2026-03-15",
+    "name": "National Dairy",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 7062711334,
+  "lat": 18.6357229,
+  "lon": 73.7961224,
+  "tags": {
+    "brand": "Big Bazaar",
+    "brand:wikidata": "Q3631008",
+    "brand:wikipedia": "en:Big Bazaar",
+    "name": "Big Bazaar",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 7112842763,
+  "lat": 18.5840460,
+  "lon": 73.9982056,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "412207",
+    "addr:street": "Ivy Estate Road",
+    "brand": "Reliance Fresh",
+    "brand:wikidata": "Q7311014",
+    "brand:wikipedia": "en:Reliance Fresh",
+    "name": "Reliance Fresh",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8131357175,
+  "lat": 18.4726745,
+  "lon": 73.8997716,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:housenumber": "1",
+    "addr:postcode": "411018",
+    "addr:street": "The Meteopole, NIBM Undri Road",
+    "name": "Dorabjee's NIBM",
+    "opening_hours": "Mo-Su 09:30-21:00",
+    "organic": "yes",
+    "shop": "supermarket",
+    "website": "https://dorabjeesonline.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8218459344,
+  "lat": 18.5150331,
+  "lon": 73.8170712,
+  "tags": {
+    "name": "Bhagyalaxmi Store",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8281187610,
+  "lat": 18.5886308,
+  "lon": 73.7818866,
+  "tags": {
+    "check_date": "2022-09-10",
+    "name": "Om Sai Dhanya Bhandar",
+    "name:mr": "ॐ साई धान्य भंडार",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8361154881,
+  "lat": 18.5883581,
+  "lon": 73.7820454,
+  "tags": {
+    "name": "Ram Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8374107821,
+  "lat": 18.5027250,
+  "lon": 73.9003444,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411040",
+    "addr:street": "fatima nagar",
+    "brand": "Reliance Fresh",
+    "brand:wikidata": "Q7311014",
+    "brand:wikipedia": "en:Reliance Fresh",
+    "check_date": "2026-03-12",
+    "name": "Reliance Fresh",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8461121315,
+  "lat": 18.5898852,
+  "lon": 73.7746798,
+  "tags": {
+    "name": "महादेव सुपर शॅापी",
+    "name:en": "Mahadev Super Shopee",
+    "name:mr": "महादेव सुपर शॅापी",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 8461121316,
+  "lat": 18.5899030,
+  "lon": 73.7745620,
+  "tags": {
+    "name": "श्री राज मार्केट",
+    "name:en": "Shree Raj Market",
+    "name:mr": "श्री राज मार्केट",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 8904195375,
+  "lat": 18.5734822,
+  "lon": 73.7951173,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411027",
+    "name": "Maya Super Store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 8906220335,
+  "lat": 18.4642224,
+  "lon": 73.9231667,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "B1 Nimah Sq",
+    "addr:postcode": "411060",
+    "addr:street": "Nyati Estate Road",
+    "email": "manager@quickbasket.store",
+    "name": "Quick Basket",
+    "opening_hours": "24/7",
+    "operator": "Orbolo",
+    "phone": "+91 930 791 0979",
+    "shop": "supermarket",
+    "website": "https://quickbasket.store"
+  }
+},
+{
+  "type": "node",
+  "id": 9034593770,
+  "lat": 18.5623590,
+  "lon": 73.9790424,
+  "tags": {
+    "addr:city": "Wagholi",
+    "addr:housenumber": "900",
+    "addr:postcode": "412207",
+    "addr:street": "Baif Road",
+    "currency:rupee": "yes",
+    "name": "Siraskar Krushi Trading Company",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "operator": "Ramrao Siraskar",
+    "payment:cash": "yes",
+    "phone": "7058737003",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9120636939,
+  "lat": 18.4819361,
+  "lon": 73.8989314,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "Shop No 11-12 Picasso Kedari Arcade",
+    "addr:postcode": "411040",
+    "addr:street": "Salunkhe Vihar Road",
+    "name": "Balaji",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9128882551,
+  "lat": 18.5234132,
+  "lon": 73.8646680,
+  "tags": {
+    "check_date": "2026-03-12",
+    "name": "Bangtan store",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "opening_hours:covid19": "restricted",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9168854314,
+  "lat": 18.6054872,
+  "lon": 73.9100800,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "Shop- 23",
+    "addr:postcode": "411047",
+    "addr:street": "Aeropolis, Porwal Road",
+    "name": "Gaurav Fresh Mart",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "operator": "In Store Shopping",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9201582639,
+  "lat": 18.6037946,
+  "lon": 73.9097414,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "S No.-281",
+    "addr:postcode": "411047",
+    "addr:street": "Porwal Road",
+    "name": "More Supermarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9203574301,
+  "lat": 18.5220645,
+  "lon": 73.7646536,
+  "tags": {
+    "name": "Grocery store",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9216057495,
+  "lat": 18.4745607,
+  "lon": 73.8138527,
+  "tags": {
+    "addr:city": "pune",
+    "addr:housenumber": "Sun Paradise Phase 1",
+    "addr:postcode": "411051",
+    "addr:street": "Suncity Road",
+    "name": "Chetana Super market",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "payment:cash": "yes",
+    "payment:electronic_purses": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9298532807,
+  "lat": 18.5115388,
+  "lon": 73.8664115,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "196",
+    "addr:postcode": "411042",
+    "addr:street": "Bhawani Peth , Palkhi Chowk",
+    "check_date": "2026-03-15",
+    "name": "Purohit Sweets",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9348284344,
+  "lat": 18.5700184,
+  "lon": 73.7744996,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411045",
+    "addr:street": "Balewadi High Street",
+    "check_date": "2025-04-20",
+    "contact:email": "office@dorabjees.com",
+    "contact:facebook": "https://www.facebook.com/dorabjees/",
+    "contact:instagram": "https://www.instagram.com/dorabjees/",
+    "contact:twitter": "https://twitter.com/dorabjees/",
+    "name": "Dorabjee's  Balewadi High Street",
+    "opening_hours": "Mo-Su 09:30-21:00",
+    "operator": "Dorabjee & Co. Pvt. Ltd.",
+    "payment:mastercard": "yes",
+    "payment:upi": "yes",
+    "payment:visa": "yes",
+    "phone": "+912040110000",
+    "shop": "supermarket",
+    "website": "https://dorabjeesonline.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9348358180,
+  "lat": 18.5713988,
+  "lon": 73.7749848,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411045",
+    "addr:street": "Balewadi High Street",
+    "addr:unit": "Park Grandeur, Shop No.12",
+    "name": "Supreme Mart",
+    "opening_hours": "24/7",
+    "phone": "+91 084460 78418",
+    "shop": "convenience",
+    "website": "https://supreme-mart.business.site/"
+  }
+},
+{
+  "type": "node",
+  "id": 9400303874,
+  "lat": 18.5645068,
+  "lon": 73.7848963,
+  "tags": {
+    "addr:city": "pune",
+    "addr:housenumber": "123",
+    "addr:postcode": "411045",
+    "addr:street": "kalamkar road",
+    "name": "Daily delights",
+    "opening_hours": "10-10",
+    "opening_hours:covid19": "Mo-Su 08:00-20:00",
+    "operator": "punjabi",
+    "phone": "7722015300",
+    "shop": "supermarket",
+    "website": "https://dailydelights.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9495029415,
+  "lat": 18.5104583,
+  "lon": 73.8339961,
+  "tags": {
+    "name": "Raj",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9507918307,
+  "lat": 18.5109276,
+  "lon": 73.8293002,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411004",
+    "addr:street": "Vishnushastri Chiplunkar Path",
+    "name": "National shop",
+    "opening_hours": "Mo-Sa 08:00-22:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9557186543,
+  "lat": 18.5222683,
+  "lon": 73.7645870,
+  "tags": {
+    "addr:city": "Bavdhan Budruk",
+    "addr:postcode": "411021",
+    "name": "Jai Shriram grocery",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9595172506,
+  "lat": 18.5215340,
+  "lon": 73.7655273,
+  "tags": {
+    "name": "Kailash supermarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9598828137,
+  "lat": 18.5202160,
+  "lon": 73.7672232,
+  "tags": {
+    "name": "Pathare dairy",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 9682780706,
+  "lat": 18.5113134,
+  "lon": 73.7753680,
+  "tags": {
+    "name": "Shri Rajalakshmi Super Shoppe",
+    "name:mr": "श्री राजलक्ष्मी सुपर शॉपी",
+    "shop": "convenience",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9864905317,
+  "lat": 18.5965035,
+  "lon": 73.7687197,
+  "tags": {
+    "addr:floor": "G",
+    "addr:housenumber": "Survey no. 192/6",
+    "brand": "Star Bazaar",
+    "brand:wikidata": "Q124175958",
+    "check_date": "2023-06-06",
+    "level": "0",
+    "name": "Star Bazaar",
+    "name:en": "Star bazaar",
+    "name:mr": "स्टार बाजार",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9872242993,
+  "lat": 18.5977308,
+  "lon": 73.7638132,
+  "tags": {
+    "addr:housenumber": "shop no2, Kalate COmplex, Mauli Chowk",
+    "addr:street": "Datta Mandir Road",
+    "name": "Creamy Slice By Anu",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "operator": "Anushri Sarang Bhagwat",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9910938150,
+  "lat": 18.5954722,
+  "lon": 73.7684030,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2023-02-28",
+    "level": "0",
+    "name": "Market express",
+    "name:en": "Market express",
+    "name:mr": "मार्केट एक्सप्रेस",
+    "opening_hours": "08:15-21:00; Mo[-1] off",
+    "payment:cash": "yes",
+    "shop": "convenience",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9916644098,
+  "lat": 18.6340684,
+  "lon": 73.8128775,
+  "tags": {
+    "addr:city": "Pimpri-Chinchwad, Pune",
+    "addr:housenumber": "Building No. 61 (Mayur), Flat No. 6 (First floor), Masulkar Colony",
+    "addr:postcode": "411018",
+    "currency:INR": "yes",
+    "email": "tej.nemane1537@gmail.com",
+    "level": "1",
+    "name": "Pro Natural",
+    "operator": "Mr. Prashant Devidas Nemane",
+    "organic": "only",
+    "payment:app": "yes",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:net_banking": "yes",
+    "payment:notes": "yes",
+    "phone": "+91 99218 13026",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9937240736,
+  "lat": 18.5930003,
+  "lon": 73.7654128,
+  "tags": {
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 9941718252,
+  "lat": 18.4641942,
+  "lon": 73.9788491,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "412308",
+    "addr:street": "Fursungi-Wadki Road",
+    "name": "New Malhar Mart",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9943153968,
+  "lat": 18.5946718,
+  "lon": 73.7688626,
+  "tags": {
+    "addr:housenumber": "shop 14",
+    "addr:street": "रामभाऊ कलाटे मार्ग",
+    "addr:unit": "Westwood estates",
+    "check_date": "2023-06-29",
+    "level": "1",
+    "name": "Mitrya mart",
+    "name:en": "Mitrya mart",
+    "name:mr": "मित्र्य मार्ट",
+    "phone": "+91 92848 20928",
+    "shop": "convenience",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9948728916,
+  "lat": 18.6466562,
+  "lon": 73.7566342,
+  "tags": {
+    "addr:city": "Pimpri Chinchwad",
+    "addr:housenumber": "72/A PCNTDA",
+    "addr:postcode": "411044",
+    "addr:street": "Shinde Vasti Ravet",
+    "branch": "Ravet",
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "name": "DMart",
+    "opening_hours": "Mo-Su 07:00-23:00",
+    "operator": "DMART",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "020 6850 2300",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9975580509,
+  "lat": 18.5438205,
+  "lon": 73.7926531,
+  "tags": {
+    "name": "Mateshwari Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 9979606757,
+  "lat": 18.5936287,
+  "lon": 73.7734029,
+  "tags": {
+    "check_date": "2022-08-26",
+    "name": "जाधव डेअरी",
+    "name:en": "Jadhav dairy",
+    "name:mr": "जाधव डेअरी",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 9989065922,
+  "lat": 18.5984154,
+  "lon": 73.7634439,
+  "tags": {
+    "brand": "Star Bazaar",
+    "brand:wikidata": "Q124175958",
+    "name": "Star Bazaar",
+    "name:en": "Star Bazaar",
+    "name:mr": "स्टार बाजार",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10031425617,
+  "lat": 18.5950428,
+  "lon": 73.7668409,
+  "tags": {
+    "check_date": "2022-10-06",
+    "level": "0",
+    "name": "राजगीर",
+    "name:en": "Rajgir",
+    "shop": "grocery"
+  }
+},
+{
+  "type": "node",
+  "id": 10039066592,
+  "lat": 18.5812081,
+  "lon": 73.8154753,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "56",
+    "addr:postcode": "411027",
+    "addr:street": "Pimple Gurav-Navi Sangvi Road",
+    "name": "KG",
+    "opening_hours": "Mo-Sa 08:00-18:00",
+    "operator": "RRN",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:upi": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10054060413,
+  "lat": 18.5185589,
+  "lon": 73.9194119,
+  "tags": {
+    "name": "Real mart",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10063036405,
+  "lat": 18.5949324,
+  "lon": 73.7661040,
+  "tags": {
+    "check_date": "2022-09-30",
+    "name": "Krushna Super market",
+    "name:en": "Krushna Super market",
+    "name:mr": "कृष्णा सुपर मार्केट",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10080029429,
+  "lat": 18.5932443,
+  "lon": 73.7683880,
+  "tags": {
+    "check_date": "2022-10-06",
+    "name": "Ramdev super shopee",
+    "name:en": "Ramdev super shopee",
+    "name:mr": "रामदेव सुपर शॅापी",
+    "phone": "+91 91759 07912; +91 63504 34806",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10108645137,
+  "lat": 18.4801154,
+  "lon": 73.8273012,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411051",
+    "addr:street": "Hingne Internal Road",
+    "check_date": "2026-03-15",
+    "name": "Mayur Agency",
+    "phone": "07304657338",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10108645138,
+  "lat": 18.4800468,
+  "lon": 73.8274273,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411051",
+    "addr:street": "Hingane Internal Road",
+    "check_date": "2026-03-15",
+    "name": "New Govind Traders",
+    "phone": "09372227779",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10108645146,
+  "lat": 18.4790954,
+  "lon": 73.8292626,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411051",
+    "addr:street": "Hingane Internal Road",
+    "name": "Jai Hanuman Dairy",
+    "phone": "09766375376",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10115879737,
+  "lat": 18.4469291,
+  "lon": 73.8095176,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411041",
+    "addr:street": "DSK Vishwa Road",
+    "name": "Pokale dairy",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10117686068,
+  "lat": 18.5361966,
+  "lon": 73.8998068,
+  "tags": {
+    "name": "Prem Supermarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10125611466,
+  "lat": 18.5982864,
+  "lon": 73.7638665,
+  "tags": {
+    "branch": "Wakad",
+    "check_date": "2022-10-24",
+    "name": "The Superstore",
+    "name:en": "The Superstore",
+    "name:mr": "द सुपरस्टोअर",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10206551280,
+  "lat": 18.4429756,
+  "lon": 73.7858799,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Maha Balaji Traders",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10206677117,
+  "lat": 18.4417145,
+  "lon": 73.7860604,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Manohar Sugandhi",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10206677120,
+  "lat": 18.4418548,
+  "lon": 73.7860816,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Jay Ganesh Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10219123486,
+  "lat": 18.5839920,
+  "lon": 73.9982050,
+  "tags": {
+    "name": "RELIANCE",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10219140955,
+  "lat": 18.5840752,
+  "lon": 73.9981993,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:street": "Nagar Road",
+    "name": "Reliance Fresh",
+    "opening_hours": "24/7",
+    "operator": "Reliance Fresh",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10222864283,
+  "lat": 18.4424285,
+  "lon": 73.7860703,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Mahalakshmi Dhanya Bhandar",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10222864294,
+  "lat": 18.4427440,
+  "lon": 73.7859423,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Mataji Supermarket",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10222864297,
+  "lat": 18.4429035,
+  "lon": 73.7858917,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Mahabalaji Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10222864302,
+  "lat": 18.4431033,
+  "lon": 73.7858545,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Katraj Milk Product and Ice Cream Parlor",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10222864307,
+  "lat": 18.4432818,
+  "lon": 73.7858158,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Sri Aaiji Sales",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10222864311,
+  "lat": 18.4434548,
+  "lon": 73.7858486,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Sri Morya Medical and General Store",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10222864312,
+  "lat": 18.4435352,
+  "lon": 73.7857320,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Vaishnavi Super Market",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10222864315,
+  "lat": 18.4436516,
+  "lon": 73.7856977,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "BHagyalakshmi Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10222924221,
+  "lat": 18.4437357,
+  "lon": 73.7856591,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Om Sai Sugandhi",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10222924234,
+  "lat": 18.4442412,
+  "lon": 73.7855072,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Tanishk Medical and General Store",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10222924238,
+  "lat": 18.4444090,
+  "lon": 73.7855203,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Kolhewadi Road",
+    "name": "Shri Ganesh Bhel and Farsan House",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10222924240,
+  "lat": 18.4446184,
+  "lon": 73.7853084,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Sinhagad Road",
+    "name": "Bhargav Dudh Dairy",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10224875500,
+  "lat": 18.5007615,
+  "lon": 73.7412246,
+  "tags": {
+    "name": "Balaji Trading Company",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10224875501,
+  "lat": 18.5006864,
+  "lon": 73.7413495,
+  "tags": {
+    "name": "Mahadev Traders",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10236598053,
+  "lat": 18.5984154,
+  "lon": 73.7664674,
+  "tags": {
+    "check_date": "2023-02-20",
+    "name": "गुरुदत्त डेअरी",
+    "name:en": "Gurudatt dairy",
+    "name:mr": "गुरुदत्त डेअरी",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10241848207,
+  "lat": 18.5111347,
+  "lon": 73.8160025,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housename": "Anupam Heights",
+    "addr:postcode": "411038",
+    "addr:street": "Rambaug Colony Road",
+    "name": "Omkar Stores",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10245115749,
+  "lat": 18.5977232,
+  "lon": 73.7693156,
+  "tags": {
+    "name": "अदृश्य",
+    "name:en": "Adrish",
+    "name:mr": "अदृश्य",
+    "organic": "only",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10246133018,
+  "lat": 18.5014742,
+  "lon": 73.7484073,
+  "tags": {
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10248124761,
+  "lat": 18.5118053,
+  "lon": 73.7769315,
+  "tags": {
+    "name": "Indian Smart Bazaar",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10250007176,
+  "lat": 18.5538493,
+  "lon": 73.8050961,
+  "tags": {
+    "name": "Ishwar Shopping Centre",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10250095924,
+  "lat": 18.5549780,
+  "lon": 73.8046581,
+  "tags": {
+    "name": "Paushtik",
+    "organic": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10250100119,
+  "lat": 18.5545001,
+  "lon": 73.8049265,
+  "tags": {
+    "name": "Natraj Super market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10250102951,
+  "lat": 18.5537663,
+  "lon": 73.8093139,
+  "tags": {
+    "name": "Khazanchi Food Trader",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10250106554,
+  "lat": 18.5545779,
+  "lon": 73.8065188,
+  "tags": {
+    "name": "Vinayak Market",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10261057843,
+  "lat": 18.5481832,
+  "lon": 73.7934394,
+  "tags": {
+    "name": "Jayshree Supermarket",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "phone": "+91 86691 05803",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10261130414,
+  "lat": 18.5483096,
+  "lon": 73.7935069,
+  "tags": {
+    "name": "Shree Someshwar Dairy",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10275142365,
+  "lat": 18.5208480,
+  "lon": 73.7743353,
+  "tags": {
+    "name": "Balaji Traders",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10278530165,
+  "lat": 18.5645201,
+  "lon": 73.7747709,
+  "tags": {
+    "check_date": "2022-12-22",
+    "cuisine": "paan",
+    "name": "Paan shop",
+    "name:en": "Paan shop",
+    "name:mr": "पान दुकान",
+    "opening_hours": "11:00-24:30",
+    "shop": "kiosk"
+  }
+},
+{
+  "type": "node",
+  "id": 10285647317,
+  "lat": 18.5984911,
+  "lon": 73.7645771,
+  "tags": {
+    "check_date": "2022-12-25",
+    "name": "Paneerwala",
+    "name:en": "Paneerwala",
+    "name:mr": "पनीरवाला",
+    "shop": "dairy",
+    "website": "https://www.paneerwala.in",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 10285672361,
+  "lat": 18.5953785,
+  "lon": 73.7669359,
+  "tags": {
+    "addr:floor": "G",
+    "addr:housename": "shop no. 5 & 6",
+    "addr:street": "Mhatoba Road",
+    "addr:unit": "Riddhi Siddhi avenue",
+    "check_date": "2023-03-25",
+    "level": "0",
+    "name": "Orgpick",
+    "name:en": "Orgpick",
+    "name:mr": "ऑर्गपिक्",
+    "opening_hours": "07:30-20:00; Mo[-1] off",
+    "organic": "yes",
+    "phone": "+91 90280 49567",
+    "shop": "supermarket",
+    "website": "https://www.orgpick.com",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 10302097902,
+  "lat": 18.4447101,
+  "lon": 73.7860470,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Sinhagad Road",
+    "name": "Shree Balaji Traders Wholesale",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10302188519,
+  "lat": 18.4447720,
+  "lon": 73.7865073,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Sinhagad Road",
+    "name": "Printing Press",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10303852470,
+  "lat": 18.6046906,
+  "lon": 73.7713906,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2023-01-04",
+    "level": "0",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10313195120,
+  "lat": 18.4907505,
+  "lon": 73.8466929,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "mian road",
+    "addr:postcode": "411009",
+    "addr:street": "Dhomkar Path",
+    "name": "carpet store",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "operator": "snehal",
+    "payment:cash": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "9885467721",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10542458034,
+  "lat": 18.4647810,
+  "lon": 73.8900789,
+  "tags": {
+    "name": "Lachhoba",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10542726505,
+  "lat": 18.4627256,
+  "lon": 73.8900850,
+  "tags": {
+    "name": "Banaras Dairy",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10560854509,
+  "lat": 18.5540184,
+  "lon": 73.9431265,
+  "tags": {
+    "name": "Nirmal Supermarket",
+    "shop": "convenience",
+    "source": "survey 2023"
+  }
+},
+{
+  "type": "node",
+  "id": 10561419315,
+  "lat": 18.4576353,
+  "lon": 73.8925980,
+  "tags": {
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "name": "DMart",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10565288809,
+  "lat": 18.5533078,
+  "lon": 73.9365560,
+  "tags": {
+    "amenity": "pharmacy",
+    "check_date": "2026-03-11",
+    "healthcare": "pharmacy",
+    "name": "Helpline Medicare",
+    "shop": "convenience",
+    "source": "survey 2023"
+  }
+},
+{
+  "type": "node",
+  "id": 10576044046,
+  "lat": 18.4676161,
+  "lon": 73.8889545,
+  "tags": {
+    "name": "Super Rice Mart",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10576247157,
+  "lat": 18.4699362,
+  "lon": 73.8891618,
+  "tags": {
+    "name": "Dilliwala",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10581945981,
+  "lat": 18.4602961,
+  "lon": 73.9796327,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "412308",
+    "addr:street": "Wadki Road, Fursungi",
+    "name": "Jay Malhar Kirana Stores",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10583695245,
+  "lat": 18.5961069,
+  "lon": 73.7694682,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2023-01-26",
+    "level": "0",
+    "name": "D Mart pick-up",
+    "name:en": "D Mart pick-up",
+    "name:mr": "डी मार्ट पिकअप",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10588598226,
+  "lat": 18.5945449,
+  "lon": 73.7737381,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2023-01-28",
+    "level": "0",
+    "name": "Ranjit",
+    "name:en": "Ranjit",
+    "name:mr": "रणजीत",
+    "phone": "+91 95189 38569",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10603472015,
+  "lat": 18.4768626,
+  "lon": 73.8177605,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "Parshva Vihar",
+    "addr:postcode": "411051",
+    "addr:street": "Suncity Road",
+    "name": "Lalit Super Market",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:google_pay": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10605368777,
+  "lat": 18.5922879,
+  "lon": 73.7687298,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2023-02-04",
+    "level": "0",
+    "name": "Mahalaxmi",
+    "name:en": "Mahalaxmi",
+    "name:mr": "महालक्ष्मी",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10605741079,
+  "lat": 18.6145350,
+  "lon": 73.7750112,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2023-02-04",
+    "level": "0",
+    "name": "Katraj milk",
+    "name:en": "Katraj milk",
+    "name:mr": "कात्रज दूध",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10679718746,
+  "lat": 18.5956503,
+  "lon": 73.7637215,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2023-02-20",
+    "level": "0",
+    "name": "हर्षवर्धन दूध डेअरी",
+    "name:en": "Harshwardhan milk dairy",
+    "name:mr": "हर्षवर्धन दूध डेअरी",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10689997733,
+  "lat": 18.6438422,
+  "lon": 73.7548473,
+  "tags": {
+    "addr:city": "Ravet, Pune",
+    "addr:postcode": "412101",
+    "name": "Rajashree Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10715989425,
+  "lat": 18.6197127,
+  "lon": 73.8626423,
+  "tags": {
+    "name": "I Mart",
+    "opening_hours": "24/7",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10725502202,
+  "lat": 18.5942230,
+  "lon": 73.7596540,
+  "tags": {
+    "brand": "Reliance",
+    "check_date": "2023-09-02",
+    "name": "Reliance Smart Superstore.",
+    "name:mr": "रिलायंस स्मार्ट सुपर स्टोर",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10727010716,
+  "lat": 18.5982647,
+  "lon": 73.7650859,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2023-03-11",
+    "level": "1",
+    "name": "आईजी सुपर मार्केट",
+    "name:en": "Aaiji super market",
+    "name:mr": "आईजी सुपर मार्केट",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10743144125,
+  "lat": 18.5974287,
+  "lon": 73.7634664,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2023-03-19",
+    "level": "1",
+    "name": "Punjabi dairy",
+    "name:en": "Punjabi dairy",
+    "name:mr": "पंजाबी डेअरी",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10761228050,
+  "lat": 18.5878318,
+  "lon": 73.7798923,
+  "tags": {
+    "check_date": "2023-03-25",
+    "name": "D Mart pick-up",
+    "name:en": "D Mart pick-up",
+    "name:mr": "डी मार्ट पिक अप",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 10763732701,
+  "lat": 18.4887563,
+  "lon": 73.7945247,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2023-03-26",
+    "level": "0",
+    "name": "Laxmi super market",
+    "name:en": "Laxmi super market",
+    "name:mr": "लक्ष्मी सूपर मार्केट",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10766251876,
+  "lat": 18.5989906,
+  "lon": 73.7730870,
+  "tags": {
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10796653111,
+  "lat": 18.5309588,
+  "lon": 73.9948936,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "412307",
+    "addr:street": "Pawarvasti road, Manjari khurd",
+    "name": "Shri shambolingeshwar grocery store",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "operator": "Manikrao Markunde",
+    "payment:cash": "yes",
+    "payment:upi": "yes",
+    "shop": "grocery"
+  }
+},
+{
+  "type": "node",
+  "id": 10799598005,
+  "lat": 18.5451208,
+  "lon": 73.7795135,
+  "tags": {
+    "name:en": "Ganesh Supermarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10799598006,
+  "lat": 18.5450963,
+  "lon": 73.7795671,
+  "tags": {
+    "addr:street": "Pashan-Sus Road",
+    "name:en": "Katraj Doodh, Milk Products and Icecream Parlour",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 10799628805,
+  "lat": 18.5447954,
+  "lon": 73.7804463,
+  "tags": {
+    "addr:street": "Pashan-Sus Road",
+    "name:en": "Laxmi Super Shopee",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10833486381,
+  "lat": 18.5995841,
+  "lon": 73.7751091,
+  "tags": {
+    "addr:floor": "G",
+    "brand": "Amul",
+    "brand:wikidata": "Q2721482",
+    "check_date": "2023-04-23",
+    "level": "0",
+    "name": "Amul",
+    "name:en": "Amul",
+    "name:mr": "अमूल",
+    "shop": "dairy",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 10864228573,
+  "lat": 18.6069219,
+  "lon": 73.7747299,
+  "tags": {
+    "check_date": "2023-05-03",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10880273366,
+  "lat": 18.6093837,
+  "lon": 73.7750970,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2023-05-09",
+    "level": "0",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10880756607,
+  "lat": 18.6108719,
+  "lon": 73.7772044,
+  "tags": {
+    "check_date": "2023-05-09",
+    "name": "बालाजी वरायटीज",
+    "name:en": "Balaji varieties",
+    "name:mr": "बालाजी वरायटीज",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10892583318,
+  "lat": 18.5892204,
+  "lon": 73.7617487,
+  "tags": {
+    "name": "माऊली सुपर मार्केट",
+    "name:en": "Mauli super market",
+    "name:mr": "माऊली सुपर मार्केट",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 10948984451,
+  "lat": 18.5909974,
+  "lon": 73.7847420,
+  "tags": {
+    "check_date": "2023-06-03",
+    "name": "राज एंटरप्राईजेस",
+    "name:en": "Raj enterprises",
+    "name:mr": "राज एंटरप्राईजेस",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 11005447009,
+  "lat": 18.4868832,
+  "lon": 73.8989554,
+  "tags": {
+    "check_date": "2023-06-25",
+    "name": "श्री न्यू बालाजी मार्केट",
+    "name:en": "Shri new Balaji market",
+    "name:mr": "श्री न्यू बालाजी मार्केट",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11088744072,
+  "lat": 18.5602048,
+  "lon": 73.8046991,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411007",
+    "addr:street": "Ramchandra Gayakwad Path",
+    "check_date": "2026-03-10",
+    "name": "Panchdeep Market",
+    "name:hi": "पंचदीप मार्केट",
+    "name:mr": "पंचदीप मार्केट",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "payment:upi": "yes",
+    "payment:upi_qr": "yes",
+    "service:copy": "yes",
+    "service:print": "yes",
+    "service:scan": "yes",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 11088744074,
+  "lat": 18.5602117,
+  "lon": 73.8047869,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411007",
+    "addr:street": "Ramchandra Gayakwad Path",
+    "check_date": "2026-03-10",
+    "name": "Milawat Free",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "payment:upi": "yes",
+    "payment:upi_qr": "yes",
+    "shop": "convenience",
+    "website": "https://milawatfree.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11097417940,
+  "lat": 18.5608646,
+  "lon": 73.8045908,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411007",
+    "addr:street": "Park Avenue Lane",
+    "name": "Mataji Traders",
+    "name:en": "Mataji Traders",
+    "name:hi": "माताजी ट्रेडरस",
+    "name:mr": "माताजी ट्रेडरस",
+    "phone": "+91 20 2588 4143;+91 917 231 3186",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 11124344451,
+  "lat": 18.5793370,
+  "lon": 73.7434086,
+  "tags": {
+    "name": "Balaji Super Market",
+    "name:en": "Balaji Super Market",
+    "name:mr": "बालाजी सुपर मार्केट",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 11124344484,
+  "lat": 18.5820143,
+  "lon": 73.7431718,
+  "tags": {
+    "name": "New Lakshmi Supermarket",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 11145678102,
+  "lat": 18.5833894,
+  "lon": 73.9883654,
+  "tags": {
+    "addr:city": "Wagholi, Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "412207",
+    "addr:street": "Pune Nagar Road",
+    "name": "Star Bazaar",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "shop": "supermarket",
+    "website": "https://starbazaarindia.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11145678135,
+  "lat": 18.5846082,
+  "lon": 73.9759809,
+  "tags": {
+    "addr:city": "Wagholi, Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "412207",
+    "addr:street": "Lohgaon - Wagholi Road",
+    "name": "D Mart",
+    "not:brand:wikidata": "Q5203271",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11145765249,
+  "lat": 18.4746938,
+  "lon": 73.8125971,
+  "tags": {
+    "addr:city": "pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411051",
+    "addr:street": "Sun City Road",
+    "name": "Chandan Super Market",
+    "opening_hours": "Mo-Su 07:00-23:00",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 11159366005,
+  "lat": 18.5557210,
+  "lon": 73.7947477,
+  "tags": {
+    "name": "Parag Variety",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 11183621815,
+  "lat": 18.5855862,
+  "lon": 73.7812839,
+  "tags": {
+    "check_date": "2023-09-11",
+    "name": "Reliance mart",
+    "name:mr": "रिलायन्स मार्ट",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11202104364,
+  "lat": 18.5105456,
+  "lon": 73.7951800,
+  "tags": {
+    "air_conditioning": "no",
+    "level": "0",
+    "name": "Chandradeep",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 11258979436,
+  "lat": 18.5760084,
+  "lon": 73.8931105,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "MAHARASHTRA",
+    "addr:housenumber": "Street name",
+    "addr:postcode": "411032",
+    "addr:street": "Lane No 10",
+    "check_date": "2026-03-12",
+    "name": "Grosery store",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Private",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11258981692,
+  "lat": 18.5108643,
+  "lon": 73.7902883,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411038",
+    "addr:street": "Borse Hospital Road",
+    "name": "Manish Super Market",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11259029744,
+  "lat": 18.5098531,
+  "lon": 73.7974472,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:housenumber": "V11",
+    "addr:postcode": "411038",
+    "addr:street": "Indirashankar Nagari Road",
+    "name": "Shrinath General Store",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11276070954,
+  "lat": 18.5617133,
+  "lon": 73.7860269,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411045",
+    "addr:street": "Gopal Hari Deshmukh Marg",
+    "level": "-1",
+    "name": "Jeet Super Market",
+    "phone": "+91 88302 48818",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 11292633360,
+  "lat": 18.4429723,
+  "lon": 73.7806555,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411024",
+    "addr:street": "Sinhagad Road",
+    "name": "Balaji Traders",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11323273118,
+  "lat": 18.6018590,
+  "lon": 73.7699508,
+  "tags": {
+    "check_date": "2023-11-05",
+    "name": "SP mart Stationery",
+    "name:en": "SP mart Stationery",
+    "name:mr": "एसपी मार्ट स्टेशनरी",
+    "opening_hours": "Mo-Fr 09:00-17:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:upi": "yes",
+    "shop": "general",
+    "source": "local knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 11428471740,
+  "lat": 18.4541966,
+  "lon": 73.8535245,
+  "tags": {
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11431791323,
+  "lat": 18.4542431,
+  "lon": 73.8538732,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411046",
+    "addr:street": "Katraj - Dehu Road Bypass",
+    "check_date": "2026-10-08",
+    "name": "katraj dairy",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 11431794457,
+  "lat": 18.4539687,
+  "lon": 73.8569672,
+  "tags": {
+    "check_date": "2026-10-08",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 11465911325,
+  "lat": 18.5868547,
+  "lon": 73.7815643,
+  "tags": {
+    "check_date": "2023-12-29",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 11508309344,
+  "lat": 18.5909497,
+  "lon": 73.8247100,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411061",
+    "addr:street": "60 Feet Road, Opp. Mehfil hotel",
+    "air_conditioning": "yes",
+    "name": "Reliance super Store",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "operator": "Reliance",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:upi": "yes",
+    "payment:visa": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11546228221,
+  "lat": 18.5605750,
+  "lon": 73.8029322,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411007",
+    "addr:street": "New DP Road",
+    "name": "Nandan Dairy",
+    "name:en": "Nandan Dairy",
+    "name:hi": "नंदन डेअरी",
+    "name:mr": "नंदन डेअरी",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 11546228242,
+  "lat": 18.5643357,
+  "lon": 73.8024161,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:street": "New DP Road",
+    "name": "Hanuman Super Market",
+    "name:en": "Hanuman Super Market",
+    "name:hi": "हनुमान सुपर मार्केट",
+    "name:mr": "हनुमान सुपर मार्केट",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 11581226746,
+  "lat": 18.5206299,
+  "lon": 73.7760009,
+  "tags": {
+    "name": "Maya Stationery",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 11594268019,
+  "lat": 18.4627752,
+  "lon": 73.8146729,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:housenumber": "Shop # 2",
+    "addr:postcode": "411041",
+    "addr:street": "Panchratna Palace, Sinhagad Rd, Opp. Abhiruchi Mall Road,",
+    "becknified": "true",
+    "name": "Geeta Watch",
+    "opening_hours": "10 am to 930 pm",
+    "operator": "Plotch BPP App",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+919371121232",
+    "providerId": "amsterdam-bpp-app.plotch.store",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11811965336,
+  "lat": 18.5792359,
+  "lon": 73.9727569,
+  "tags": {
+    "addr:city": "Wagholi",
+    "addr:district": "Pune",
+    "addr:postcode": "412207",
+    "addr:street": "Nagar Road",
+    "check_date": "2026-03-09",
+    "name": "Bhavani Mart",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11829528519,
+  "lat": 18.5222929,
+  "lon": 73.7645734,
+  "tags": {
+    "name": "Malhar dairy farm",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 11862126048,
+  "lat": 18.5598997,
+  "lon": 73.9505140,
+  "tags": {
+    "name": "D-Mart",
+    "not:brand:wikidata": "Q5203271",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11862160167,
+  "lat": 18.5640594,
+  "lon": 73.9494785,
+  "tags": {
+    "check_date": "2026-03-12",
+    "name": "Hi-Choice",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 11937490407,
+  "lat": 18.4934892,
+  "lon": 73.8402924,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Maharashtra",
+    "addr:housenumber": "Lane No - 55",
+    "addr:postcode": "411009",
+    "addr:street": "Parvati Paytha ,Janta Vasahat",
+    "check_date": "2026-03-13",
+    "name": "Akshay General Store",
+    "opening_hours": "24/7",
+    "payment:app": "yes",
+    "payment:cash": "yes",
+    "phone": "9158761528",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 12117945051,
+  "lat": 18.5627797,
+  "lon": 73.8305608,
+  "tags": {
+    "name": "Mamata Super Market",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 12177960001,
+  "lat": 18.5035026,
+  "lon": 73.7962531,
+  "tags": {
+    "addr:postcode": "411038",
+    "addr:street": "DP Road",
+    "name": "Yashwanti Dairy",
+    "opening_hours": "Mo-Su 07:00-23:00",
+    "outdoor_seating": "no",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 12180054768,
+  "lat": 18.5680508,
+  "lon": 73.8311315,
+  "tags": {
+    "name": "Moga Super Market",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 12192536036,
+  "lat": 18.4495135,
+  "lon": 73.8404539,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411046",
+    "check_date": "2026-03-15",
+    "name": "Chamunda Kirana store",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 12194422073,
+  "lat": 18.5680089,
+  "lon": 73.8311271,
+  "tags": {
+    "name": "Moga Fresh Mart",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 12194422075,
+  "lat": 18.5681750,
+  "lon": 73.8310669,
+  "tags": {
+    "brand": "Mother's Dairy",
+    "name": "Damayanti and Sons",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 12222103742,
+  "lat": 18.4472575,
+  "lon": 73.8080757,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411041",
+    "addr:street": "DSK Vishwa Road",
+    "name": "Kerala Basket - A South Indian Supermarket",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 12222103743,
+  "lat": 18.4472588,
+  "lon": 73.8081675,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411041",
+    "addr:street": "DSK Vishwa Road",
+    "name": "Patanjali Supermarket",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 12222103745,
+  "lat": 18.4472362,
+  "lon": 73.8097175,
+  "tags": {
+    "name": "Katraj Dairy",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 12307079626,
+  "lat": 18.5516381,
+  "lon": 73.7953290,
+  "tags": {
+    "brand": "7-Eleven",
+    "brand:wikidata": "Q259340",
+    "name": "7-Eleven",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 12342519756,
+  "lat": 18.4552149,
+  "lon": 73.9336708,
+  "tags": {
+    "air_conditioning": "yes",
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "name": "DMart",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12484021601,
+  "lat": 18.5481825,
+  "lon": 73.7934732,
+  "tags": {
+    "name": "GA Super Market",
+    "opening_hours": "Mo-Su 06:00-23:00",
+    "phone": "+91 85529 35251",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12534045777,
+  "lat": 18.5073825,
+  "lon": 73.8179602,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411038",
+    "addr:street": "ideal Colony Road",
+    "name": "Janani General Stores",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 12700059596,
+  "lat": 18.5797487,
+  "lon": 73.9798912,
+  "tags": {
+    "addr:city": "Wagholi, Pune",
+    "addr:district": "Pune",
+    "addr:housenumber": "Shop 210, Agarwal Business Hub",
+    "addr:postcode": "412207",
+    "addr:street": "Baif Road",
+    "brand": "Durvient",
+    "name": "Durvient",
+    "opening_hours": "Mo-Su 11:00-19:00",
+    "operator": "Durvient.com",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:upi": "yes",
+    "phone": "+917020935643",
+    "shop": "convenience",
+    "website": "https://durvient.com"
+  }
+},
+{
+  "type": "node",
+  "id": 12770261289,
+  "lat": 18.5661729,
+  "lon": 73.7826274,
+  "tags": {
+    "name": "Tapkir Doodh Dairy",
+    "name:en": "Tapkir Doodh Dairy",
+    "name:mr": "तापकीर दूध डेअरी",
+    "phone": "+91 96733 5050",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 12806062616,
+  "lat": 18.5551190,
+  "lon": 73.7982010,
+  "tags": {
+    "name": "Mahableshwar Pan Shop",
+    "name:en": "Mahableshwar Pan Shop",
+    "name:mr": "महाबळेश्वर पान शॉप",
+    "shop": "kiosk"
+  }
+},
+{
+  "type": "node",
+  "id": 13003622734,
+  "lat": 18.5508992,
+  "lon": 73.8247813,
+  "tags": {
+    "name": "Kirana Store",
+    "payment:cash": "yes",
+    "payment:upi": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13006953206,
+  "lat": 18.5820348,
+  "lon": 73.8710879,
+  "tags": {
+    "name": "Rohan Phataka Mart",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "payment:cash": "yes",
+    "phone": "9766910928",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13020965810,
+  "lat": 18.5077009,
+  "lon": 73.7694024,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411021",
+    "addr:street": "Paud Road",
+    "name": "Pankaj Super Market",
+    "opening_hours": "Mo-Su 06:30-23:00",
+    "payment:cash": "yes",
+    "payment:upi": "yes",
+    "phone": "+917688858781",
+    "shop": "grocery"
+  }
+},
+{
+  "type": "node",
+  "id": 13065051160,
+  "lat": 18.5221759,
+  "lon": 73.7644331,
+  "tags": {
+    "addr:city": "Bavdhan Budruk",
+    "addr:district": "Pune",
+    "addr:postcode": "411021",
+    "addr:street": "Uttamnagar road",
+    "name": "Metro",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 13130253044,
+  "lat": 18.5584954,
+  "lon": 73.9549444,
+  "tags": {
+    "name": "Bombay Gourment",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13131456229,
+  "lat": 18.4773614,
+  "lon": 73.8950145,
+  "tags": {
+    "name": "Madina Fruits & Vegetables",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13142521037,
+  "lat": 18.5593607,
+  "lon": 73.7978031,
+  "tags": {
+    "brand": "Star Bazaar",
+    "brand:wikidata": "Q124175958",
+    "level": "0",
+    "name": "Star Bazaar",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13169236413,
+  "lat": 18.5404008,
+  "lon": 73.8157771,
+  "tags": {
+    "name": "Narendra Stores",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13232384157,
+  "lat": 18.5464512,
+  "lon": 73.9035666,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411006",
+    "check_date": "2026-03-10",
+    "level": "0",
+    "name": "Royal Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13232384158,
+  "lat": 18.5464624,
+  "lon": 73.9034601,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411006",
+    "check_date": "2026-03-10",
+    "name": "Mamta Department Stores",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13347718892,
+  "lat": 18.4813489,
+  "lon": 73.9131270,
+  "tags": {
+    "check_date": "2025-12-02",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 13371312346,
+  "lat": 18.5528912,
+  "lon": 73.9315545,
+  "tags": {
+    "check_date": "2025-12-11",
+    "name": "Advocate Gorde & Associates",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13371566432,
+  "lat": 18.5254953,
+  "lon": 73.7809874,
+  "tags": {
+    "name": "Suman Supershopee",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13380368152,
+  "lat": 18.5494709,
+  "lon": 73.9155493,
+  "tags": {
+    "addr:city": "vadgaonsheri",
+    "addr:district": "pune",
+    "addr:postcode": "411014",
+    "name": "MEGA SMART MART",
+    "opening_hours": "Mo-Su 08:00-21:30",
+    "operator": "private",
+    "payment:cash": "yes",
+    "phone": "088559 83572",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13380424694,
+  "lat": 18.6131928,
+  "lon": 73.8728216,
+  "tags": {
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 13380447644,
+  "lat": 18.5875650,
+  "lon": 73.8870943,
+  "tags": {
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 13380877935,
+  "lat": 18.5884429,
+  "lon": 73.8624428,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "name": "Arav Super Market",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 13380880732,
+  "lat": 18.6372631,
+  "lon": 73.8447162,
+  "tags": {
+    "addr:city": "pune",
+    "addr:district": "haveli",
+    "addr:street": "Lakshmi Road",
+    "name": "Pawan traders",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13384688361,
+  "lat": 18.5892540,
+  "lon": 73.8625075,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "name": "Om Supermarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13385116569,
+  "lat": 18.5893968,
+  "lon": 73.8625670,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "name": "Ganesh Hot Chips",
+    "note": "Chips shop",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13385520763,
+  "lat": 18.5894809,
+  "lon": 73.8625822,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "name": "Sanskar Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13385650736,
+  "lat": 18.5907438,
+  "lon": 73.8630143,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "name": "My Urja",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 13385737966,
+  "lat": 18.5910501,
+  "lon": 73.8631608,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "name": "Shree Ganesh Sweets",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13392517729,
+  "lat": 18.6591828,
+  "lon": 73.8859058,
+  "tags": {
+    "addr:city": "pune",
+    "addr:district": "pune",
+    "addr:postcode": "412105",
+    "addr:street": "Sant Dyaneshwar Marg",
+    "name": "Chaudhary Dhaba {pure veg}",
+    "shop": "kiosk"
+  }
+},
+{
+  "type": "node",
+  "id": 13418325168,
+  "lat": 18.5654471,
+  "lon": 73.7731135,
+  "tags": {
+    "name": "Jyoti Mini Market",
+    "name:en": "Jyoti Mini Market",
+    "name:mr": "ज्योती मिनी मार्केट",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 13418325179,
+  "lat": 18.5664638,
+  "lon": 73.7707678,
+  "tags": {
+    "name": "Mahalakshmi Pan Shop",
+    "name:en": "Mahalakshmi Pan Shop",
+    "name:mr": "महालक्ष्मी पान शॉप",
+    "shop": "kiosk"
+  }
+},
+{
+  "type": "node",
+  "id": 13528391475,
+  "lat": 18.4879225,
+  "lon": 73.7963272,
+  "tags": {
+    "addr:floor": "G",
+    "addr:housenumber": "Siya Complex",
+    "addr:street": "Katraj - Dehu Road Bypass",
+    "check_date": "2026-02-06",
+    "internet_access": "no",
+    "level": "0",
+    "name": "Om Super Shopee",
+    "name:hi": "ॐ सूपर शोप",
+    "shop": "convenience",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13541393276,
+  "lat": 18.4805083,
+  "lon": 73.8022185,
+  "tags": {
+    "addr:floor": "G",
+    "addr:housenumber": "Mumbai Bangalore Highway, near Rosary School, Atul Nagar",
+    "addr:street": "NDA Road",
+    "check_date": "2026-02-10",
+    "internet_access": "no",
+    "level": "0",
+    "name": "Sahyadri Dairy And Egro Products",
+    "shop": "dairy",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13583137997,
+  "lat": 18.5530884,
+  "lon": 73.8025023,
+  "tags": {
+    "name": "New Prem Fresh Mart",
+    "name:en": "New Prem Fresh Mart",
+    "name:mr": "न्यु प्रेम फ्रेश मार्ट",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 13583153802,
+  "lat": 18.5524238,
+  "lon": 73.8033176,
+  "tags": {
+    "name": "Prakash Super Market",
+    "name:en": "Prakash Super Market",
+    "name:mr": "प्रकाश सुपर मार्केट",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 13589070887,
+  "lat": 18.5969181,
+  "lon": 73.9562938,
+  "tags": {
+    "check_date": "2026-02-22",
+    "name": "Patel Baba General Store",
+    "opening_hours": "8am to 9pm",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 13601971327,
+  "lat": 18.5711795,
+  "lon": 73.7811658,
+  "tags": {
+    "name": "Poonam Super Shoppee",
+    "name:en": "Poonam Super Shoppee",
+    "name:mr": "पुनम सुपर शॉपी",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 13619790664,
+  "lat": 18.5485923,
+  "lon": 73.8787480,
+  "tags": {
+    "check_date": "2026-03-05",
+    "name": "Ganesh General Store",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "phone": "+91 82620 18692",
+    "shop": "general",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 13619790668,
+  "lat": 18.5485047,
+  "lon": 73.8786314,
+  "tags": {
+    "check_date": "2026-03-05",
+    "name": "Satimata General Store",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "shop": "general",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 13619945427,
+  "lat": 18.4480166,
+  "lon": 73.8102995,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411041",
+    "addr:street": "Dhayari Road",
+    "name": "Balaji Super Market",
+    "operator": "Private",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13620069744,
+  "lat": 18.5087871,
+  "lon": 73.9582248,
+  "tags": {
+    "check_date": "2026-03-05",
+    "internet_access": "no",
+    "name": "Monta mart",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 13620265857,
+  "lat": 18.4824290,
+  "lon": 73.7974444,
+  "tags": {
+    "addr:floor": "G",
+    "check_date": "2026-03-05",
+    "internet_access": "no",
+    "level": "0",
+    "name": "Kisan Dairy",
+    "shop": "dairy",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13620562761,
+  "lat": 18.5887197,
+  "lon": 73.8920387,
+  "tags": {
+    "check_date": "2026-03-05",
+    "name": "Sakhre General Store",
+    "payment:cash": "yes",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 13620849113,
+  "lat": 18.4455097,
+  "lon": 73.8098042,
+  "tags": {
+    "check_date": "2026-03-05",
+    "name": "Poona Supermarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13624316770,
+  "lat": 18.4993230,
+  "lon": 73.8427030,
+  "tags": {
+    "check_date": "2026-03-07",
+    "name": "New Balaji Traders",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13629200601,
+  "lat": 18.5084911,
+  "lon": 73.9584103,
+  "tags": {
+    "check_date": "2026-03-09",
+    "name": "Balaji Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13629200616,
+  "lat": 18.5081961,
+  "lon": 73.9587078,
+  "tags": {
+    "check_date": "2026-03-09",
+    "name": "Datta Guru",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13629431862,
+  "lat": 18.5065550,
+  "lon": 73.9542143,
+  "tags": {
+    "check_date": "2026-03-09",
+    "name": "Jio Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13629462842,
+  "lat": 18.5002037,
+  "lon": 73.9511680,
+  "tags": {
+    "check_date": "2026-03-09",
+    "name": "Balaji Traders",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13629472137,
+  "lat": 18.5076129,
+  "lon": 73.9559780,
+  "tags": {
+    "check_date": "2026-03-09",
+    "name": "Raut Dairy",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 13638581254,
+  "lat": 18.6046436,
+  "lon": 73.7867951,
+  "tags": {
+    "check_date": "2026-03-11",
+    "name": "Shivtej",
+    "name:en": "Shivtej",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13644404346,
+  "lat": 18.4938015,
+  "lon": 73.8256687,
+  "tags": {
+    "check_date": "2026-03-13",
+    "name": "Apte Dairy",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 13644823993,
+  "lat": 18.6368286,
+  "lon": 73.7698329,
+  "tags": {
+    "check_date": "2026-03-13",
+    "name": "Hanuman Traders",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13665155731,
+  "lat": 18.5707496,
+  "lon": 73.8783218,
+  "tags": {
+    "check_date": "2026-03-20",
+    "name": "Reliance Super Market",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13716360254,
+  "lat": 18.6143014,
+  "lon": 73.7638004,
+  "tags": {
+    "addr:city": "Thergaon, Pune",
+    "addr:district": "Pune",
+    "addr:housenumber": "19/13",
+    "addr:postcode": "411033",
+    "addr:street": "Hinjawadi - Chinchwad Road",
+    "name": "SHREE GAJANAN SAWAI TRADING CO.",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "KAMLESH MALI",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:google_pay": "yes",
+    "phone": "+91-9371060603",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13772935201,
+  "lat": 18.5338687,
+  "lon": 73.8294537,
+  "tags": {
+    "addr:street": "Senapati Bapat Marg",
+    "name": "Dorabjee's S B Road Pavillion Mall",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "shop": "supermarket",
+    "website": "https://dorabjeesonline.com"
+  }
+},
+{
+  "type": "node",
+  "id": 13772935301,
+  "lat": 18.5177479,
+  "lon": 73.9340524,
+  "tags": {
+    "addr:housenumber": "1 Amanora Mall",
+    "addr:postcode": "411028",
+    "addr:street": "Hapapsar Malwadi Link Road",
+    "name": "Dorabjees Hadapsar",
+    "opening_hours": "Mo-Su 09:00-21:30",
+    "shop": "supermarket",
+    "website": "https://dorabjeesonline.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13875503955,
+  "lat": 18.5084716,
+  "lon": 73.8437530,
+  "tags": {
+    "check_date": "2026-05-25",
+    "name": "General Store",
+    "shop": "general"
+  }
+},
+{
+  "type": "node",
+  "id": 13875608466,
+  "lat": 18.5342892,
+  "lon": 73.8354658,
+  "tags": {
+    "check_date": "2026-05-25",
+    "name": "Mahalaxmi Supermarket",
+    "name:hi": "महालक्ष्मी सुपर मार्केट",
+    "phone": "09850985247",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13920500361,
+  "lat": 18.5662089,
+  "lon": 73.7823920,
+  "tags": {
+    "name": "Kadambari Foods",
+    "name:en": "Kadambari Foods",
+    "name:mr": "कादंबरी फूड्स",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13920500364,
+  "lat": 18.5663045,
+  "lon": 73.7823920,
+  "tags": {
+    "name": "Mataji Super Stores",
+    "name:en": "Mataji Super Stores",
+    "name:mr": "माताजी सुपर स्टोअर्स",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13920500371,
+  "lat": 18.5665629,
+  "lon": 73.7823792,
+  "tags": {
+    "name": "Swabhimani Dairy",
+    "name:en": "Swabhimani Dairy",
+    "name:mr": "स्वाभीमानी डेअरी",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 13920500475,
+  "lat": 18.5643449,
+  "lon": 73.7797480,
+  "tags": {
+    "name": "Kaavyasaa",
+    "name:en": "Kaavyasaa",
+    "name:mr": "काव्यासा",
+    "organic": "only",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13920500484,
+  "lat": 18.5639764,
+  "lon": 73.7803730,
+  "tags": {
+    "name": "Shivanjali Super Market",
+    "name:en": "Shivanjali Super Market",
+    "name:mr": "शिवांजली सुपर मार्केट",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13931201603,
+  "lat": 18.4543779,
+  "lon": 73.8529784,
+  "tags": {
+    "check_date": "2026-06-12",
+    "name": "Mahesh Supermarket",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13931211151,
+  "lat": 18.4536567,
+  "lon": 73.8511414,
+  "tags": {
+    "check_date": "2026-06-12",
+    "name": "Suraj Supermarket",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13955587676,
+  "lat": 18.5145023,
+  "lon": 73.8798608,
+  "tags": {
+    "name": "महाराष्ट्र मेडिकल आणी जनरल स्टोअर्स",
+    "name:en": "Maharashtra medical & general store",
+    "name:mr": "महाराष्ट्र मेडिकल आणी जनरल स्टोअर्स",
+    "panoramax": "244394d9-00f0-45e9-b003-c35707bdd182",
+    "panoramax:0": "da0cc74a-476c-473a-acd4-d3879e02fe98",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13955612787,
+  "lat": 18.5145593,
+  "lon": 73.8798530,
+  "tags": {
+    "name": "Royal Traders",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13955720855,
+  "lat": 18.5372632,
+  "lon": 73.8998887,
+  "tags": {
+    "name": "Dorabjee's",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13958011066,
+  "lat": 18.5288917,
+  "lon": 73.8730145,
+  "tags": {
+    "level": "0",
+    "name": "M/s Kumari Puja MPS Stall",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13972484471,
+  "lat": 18.5436753,
+  "lon": 73.7841188,
+  "tags": {
+    "name": "Usha Super Shoppe",
+    "name:en": "Usha Super Shoppe",
+    "name:mr": "उषा सुपर शॉपी",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13972529637,
+  "lat": 18.5565993,
+  "lon": 73.7643862,
+  "tags": {
+    "name": "Fresh Mart",
+    "name:en": "Fresh Mart",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13972529641,
+  "lat": 18.5567484,
+  "lon": 73.7644325,
+  "tags": {
+    "name": "Kanhiaya Fresh Mart",
+    "name:en": "Kanhiaya Fresh Mart",
+    "name:mr": "कन्हैया फ्रेश मार्ट",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 13974046573,
+  "lat": 18.5821143,
+  "lon": 73.8146311,
+  "tags": {
+    "addr:city": "Pimpri-Chinchwad",
+    "addr:district": "Haveli",
+    "addr:postcode": "411027",
+    "addr:street": "Krishna Chowk road",
+    "description": "ITS General Store ,it variety of materials , all stationary items",
+    "name": "PRAKASH VARIETIES",
+    "opening_hours": "24/7",
+    "payment:app": "yes",
+    "payment:cash": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13974054421,
+  "lat": 18.5822104,
+  "lon": 73.8126437,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Haveli",
+    "addr:postcode": "411061",
+    "addr:street": "Shri Mahalakshmi Marg",
+    "loc_name": "Sagar Dairy",
+    "name": "Sagar Dairy",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "payment:cash": "yes",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 13982135376,
+  "lat": 18.6565932,
+  "lon": 73.8088461,
+  "tags": {
+    "opening_hours": "Mo-Su 10:00-19:00",
+    "operator": "annapurna supershoppy",
+    "payment:app": "yes",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:google_pay": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13982139767,
+  "lat": 18.6558889,
+  "lon": 73.8102954,
+  "tags": {
+    "name": "om trading",
+    "opening_hours": "Mo-Sa 10:00-19:00",
+    "payment:app": "yes",
+    "payment:cards": "yes",
+    "payment:credit_cards": "yes",
+    "payment:upi": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13982140503,
+  "lat": 18.6559425,
+  "lon": 73.8100164,
+  "tags": {
+    "name": "manmohan supershoppy",
+    "payment:app": "yes",
+    "payment:cash": "yes",
+    "payment:cheque": "yes",
+    "payment:debit_cards": "yes",
+    "payment:upi": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13982148733,
+  "lat": 18.5861351,
+  "lon": 73.8163332,
+  "tags": {
+    "addr:city": "Pimpri Chinchwad",
+    "addr:district": "Pune",
+    "addr:postcode": "411001",
+    "addr:street": "Kate Puram Road",
+    "name": "Ganesh Dairy",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 13982159050,
+  "lat": 18.5817337,
+  "lon": 73.8204706,
+  "tags": {
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 13982386002,
+  "lat": 18.6565941,
+  "lon": 73.8088473,
+  "tags": {
+    "check_date": "2026-07-02",
+    "name": "Annapurna Superstore",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14023869383,
+  "lat": 18.5393812,
+  "lon": 73.8996256,
+  "tags": {
+    "name": "Teri Rajput Dairy Sweets and Dhaba",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 14023947108,
+  "lat": 18.5212366,
+  "lon": 73.9222209,
+  "tags": {
+    "name": "Refresh Mart",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 14051569035,
+  "lat": 18.5252835,
+  "lon": 73.8298026,
+  "tags": {
+    "name": "Ravi Pan Shop",
+    "opening_hours": "Mo-Sa 10:00-19:00",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14051778480,
+  "lat": 18.5022131,
+  "lon": 73.9292760,
+  "tags": {
+    "name": "Hari om",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14093700979,
+  "lat": 18.6214040,
+  "lon": 73.7858742,
+  "tags": {
+    "check_date": "2026-08-14",
+    "internet_access": "no",
+    "name": "Parihar Tradera",
+    "name:en": "EveryDay Grocery",
+    "organic": "yes",
+    "payment:cards": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "no",
+    "payment:debit_cards": "no",
+    "shop": "convenience",
+    "toilets": "no",
+    "toilets:menstrual_products": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 14093768958,
+  "lat": 18.6209200,
+  "lon": 73.7456721,
+  "tags": {
+    "check_date": "2026-08-14",
+    "description": "It is grocery shop where u can get number of daily usebale things",
+    "internet_access": "no",
+    "name": "Super Bazar",
+    "phone": "+91 86574 92678",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14093820022,
+  "lat": 18.6086063,
+  "lon": 73.7518182,
+  "tags": {
+    "check_date": "2026-08-14",
+    "name": "Vision One Mall",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 14093824577,
+  "lat": 18.6133114,
+  "lon": 73.7523790,
+  "tags": {
+    "check_date": "2026-08-14",
+    "name": "Mathura Sweets",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 14099379148,
+  "lat": 18.4600286,
+  "lon": 73.8127637,
+  "tags": {
+    "check_date": "2026-08-16",
+    "name": "Trimurti",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14183267041,
+  "lat": 18.5147747,
+  "lon": 73.7825180,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411021",
+    "addr:street": "Dr. Homi Bhabha Rd, Shri Krishna Nagar, Sagar Co-Operative Housing Society, Bavdhan",
+    "mobile": "+91-8459426900",
+    "name": "Rama Foods",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14212124876,
+  "lat": 18.5144247,
+  "lon": 73.7822074,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411021",
+    "addr:street": "NDA Pashan Road, near HDFC Bank, Sagar Co-Operative Housing Society, Bavdhan",
+    "mobile": "+91-02022951016",
+    "name": "New Deeplaxmi Super Market",
+    "opening_hours": "Mo-Su 6:30 am–10:40 pm",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "payment:upi": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14212154969,
+  "lat": 18.5144495,
+  "lon": 73.7821957,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411021",
+    "addr:street": "Sagar Co-Operative Housing Society, Next to HDFC bank, Bavdhan",
+    "name": "Hanuman Super Market",
+    "payment:app": "yes",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "payment:upi": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14219150968,
+  "lat": 18.5116803,
+  "lon": 73.7739851,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411021",
+    "addr:street": "Shop No 1,2, Odela Business Hub, Vaidehi Enclave, Bavdhan,",
+    "mobile": "+91-08010719970",
+    "name": "Green Mart",
+    "opening_hours": "Mo-Su 6:30 am–11 pm",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "payment:upi": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14219177783,
+  "lat": 18.5116748,
+  "lon": 73.7742199,
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411021",
+    "addr:street": "SHOP NO 8 ODELA LOHIA JAIN LAXMI DATTA CHOWK BAVDHAN, Bavdhan,",
+    "name": "Trimurti Dairy",
+    "opening_hours": "Mo-Su 6 am–10 pm",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "payment:upi": "yes",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 14239774001,
+  "lat": 18.4956514,
+  "lon": 73.8099603,
+  "tags": {
+    "addr:postcode": "411038",
+    "addr:street": "Gandhibhavan Road",
+    "name": "Sukhshanti super market",
+    "name:mr": "सुखशांती सूपर मार्केट",
+    "phone": "9763376006",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 14239792401,
+  "lat": 18.4956492,
+  "lon": 73.8098641,
+  "tags": {
+    "addr:postcode": "411038",
+    "addr:street": "Gandhibhavan Road",
+    "name": "Shreeram dairy",
+    "opening_hours": "Mo-Su 07:00-13:00 , 16:30-21:00",
+    "phone": "7276405053",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "node",
+  "id": 14292898335,
+  "lat": 18.5344216,
+  "lon": 73.8972322,
+  "tags": {
+    "name": "City Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14292915794,
+  "lat": 18.5343444,
+  "lon": 73.8972303,
+  "tags": {
+    "name": "New Taj Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14292944044,
+  "lat": 18.5364986,
+  "lon": 73.8973199,
+  "tags": {
+    "name": "Prakash Super Market",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14292951072,
+  "lat": 18.5395400,
+  "lon": 73.8971221,
+  "tags": {
+    "name": "Pride Supermarket",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14335209340,
+  "lat": 18.5161099,
+  "lon": 73.8488915,
+  "tags": {
+    "name": "डी मार्ट रेडी",
+    "name:en": "D Mart ready",
+    "name:mr": "डी मार्ट रेडी",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 14335231857,
+  "lat": 18.5171406,
+  "lon": 73.8479716,
+  "tags": {
+    "name": "गुप्ताजी",
+    "shop": "kiosk"
+  }
+},
+{
+  "type": "node",
+  "id": 14335742648,
+  "lat": 18.4745414,
+  "lon": 73.8548827,
+  "tags": {
+    "name": "Shree Sai Bakery & General Stores",
+    "shop": "general"
+  }
+},
+{
+  "type": "way",
+  "id": 52755445,
+  "center": {
+    "lat": 18.5189097,
+    "lon": 73.8767927
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "1-B",
+    "addr:postcode": "411001",
+    "addr:street": "Camp, Pune, Maharashtra 411001, India",
+    "building": "yes",
+    "check_date": "2026-03-12",
+    "name": "Dorabjee's Camp",
+    "opening_hours": "Mo-Su 09:00-21:30",
+    "organic": "yes",
+    "shop": "supermarket",
+    "website": "https://dorabjeesonline.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 218697331,
+  "center": {
+    "lat": 18.5045299,
+    "lon": 73.8223774
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "BPCL",
+    "fuel:diesel": "yes",
+    "fuel:octane_91": "yes",
+    "fuel:octane_95": "yes",
+    "name": "Kasat Petroleum",
+    "operator": "Kasat",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "way",
+  "id": 233735610,
+  "center": {
+    "lat": 18.5112696,
+    "lon": 73.7823010
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411021",
+    "addr:street": "Plot No 68 & 69, Survey No 14 & 16, NDA Pashan Road, Shinde Ngr, Bavdhan,",
+    "amenity": "fuel",
+    "brand": "Hindustan Petroleum",
+    "brand:wikidata": "Q1619375",
+    "building": "yes",
+    "compressed_air": "yes",
+    "fuel:diesel": "yes",
+    "fuel:octane_91": "yes",
+    "fuel:octane_95": "yes",
+    "mobile": "+91-09922438720",
+    "name": "Shinde Petrol",
+    "official_name": "Hindustan Petroleum",
+    "opening_hours": "Mo-Su 5 am–11 pm",
+    "self_service": "no",
+    "shop": "convenience",
+    "short_name": "HP",
+    "website": "http://www.hindustanpetroleum.com/hpalumini"
+  }
+},
+{
+  "type": "way",
+  "id": 256435616,
+  "center": {
+    "lat": 18.5039238,
+    "lon": 73.9259464
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Megacentre",
+    "name:mr": "मेगासेंटर",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 282051126,
+  "center": {
+    "lat": 18.4986828,
+    "lon": 73.8217193
+  },
+  "tags": {
+    "addr:city": "pune",
+    "addr:postcode": "411038",
+    "addr:street": "Uttamchand Mukunddas Gandhi Path",
+    "building": "yes",
+    "name": "Cromā",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 352764076,
+  "center": {
+    "lat": 18.5066964,
+    "lon": 73.9082351
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411013",
+    "addr:street": "Solapur Road",
+    "building": "yes",
+    "name": "Vijay Sales",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 355092445,
+  "center": {
+    "lat": 18.5667980,
+    "lon": 73.8070523
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411007",
+    "addr:street": "Mahadji Shinde Marg",
+    "branch": "Aundh",
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "brand:wikipedia": "en:DMart",
+    "building": "retail",
+    "building:levels": "3",
+    "building:material": "plaster",
+    "check_date": "2022-10-29",
+    "name": "DMart",
+    "name:mr": "डी मार्ट",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "roof:levels": "1",
+    "roof:shape": "flat",
+    "shop": "supermarket",
+    "website": "https://www.dmart.in/"
+  }
+},
+{
+  "type": "way",
+  "id": 359496351,
+  "center": {
+    "lat": 18.6372391,
+    "lon": 73.7972601
+  },
+  "tags": {
+    "branch": "Chinchwad",
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "DMart",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 359796569,
+  "center": {
+    "lat": 18.5488129,
+    "lon": 73.7909705
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Uttam Super Store",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 359811354,
+  "center": {
+    "lat": 18.5397823,
+    "lon": 73.8985305
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "00",
+    "addr:postcode": "411001",
+    "addr:street": "Lane 5",
+    "building": "supermarket",
+    "check_date": "2026-03-10",
+    "height": "8",
+    "name": "Pride supermarket",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "operator": "unknown",
+    "payment:electronic_purses": "yes",
+    "phone": "02228769584",
+    "shop": "supermarket",
+    "website": "www.pridesupermarket.com"
+  }
+},
+{
+  "type": "way",
+  "id": 359912819,
+  "center": {
+    "lat": 18.6563783,
+    "lon": 73.7607378
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411044",
+    "addr:street": "Durgeshwar Path",
+    "building": "apartments",
+    "ele": "4",
+    "name": "National General Stores",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "payment:cash": "yes",
+    "payment:upi": "yes",
+    "shop": "general"
+  }
+},
+{
+  "type": "way",
+  "id": 359969626,
+  "center": {
+    "lat": 18.4792562,
+    "lon": 73.8566348
+  },
+  "tags": {
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "building": "yes",
+    "name": "DMart",
+    "shop": "supermarket",
+    "website": "https://www.dmart.in/"
+  }
+},
+{
+  "type": "way",
+  "id": 360288123,
+  "center": {
+    "lat": 18.4577077,
+    "lon": 73.8926266
+  },
+  "tags": {
+    "addr:postcode": "411048",
+    "air_conditioning": "yes",
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "brand:wikipedia": "en:DMart",
+    "building": "yes",
+    "building:levels": "2",
+    "currency:INR": "yes",
+    "diet:fruitarian": "yes",
+    "diet:lacto_vegetarian": "yes",
+    "diet:plant-based": "yes",
+    "diet:raw": "yes",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "name": "DMart",
+    "opening_hours": "Mo-Sa 10:00-22:00",
+    "operator": "D Mart",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "supermarket",
+    "website": "https://www.dmartindia.com"
+  }
+},
+{
+  "type": "way",
+  "id": 360506819,
+  "center": {
+    "lat": 18.4517389,
+    "lon": 73.8439544
+  },
+  "tags": {
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "building": "yes",
+    "check_date": "2026-03-15",
+    "name": "DMart",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 996613882,
+  "center": {
+    "lat": 18.5217677,
+    "lon": 73.7650182
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411021",
+    "addr:street": "Bavdhan Budruk",
+    "building": "yes",
+    "name": "Milky Mist",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "way",
+  "id": 1040469594,
+  "center": {
+    "lat": 18.5202418,
+    "lon": 73.7667156
+  },
+  "tags": {
+    "addr:city": "Bavdhan Budruk",
+    "addr:postcode": "411021",
+    "addr:street": "Uttamnagar road",
+    "building": "yes",
+    "name": "Nice mart",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 1162004844,
+  "center": {
+    "lat": 18.6346591,
+    "lon": 73.8501005
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "Pune - Nashik Hwy, opposite Haweli Hotel, Sadgurunagar, Bhosari, Pimpri-Chinchwad, Maharashtra",
+    "addr:postcode": "411039",
+    "addr:street": "Pune Nashik Road",
+    "building": "retail",
+    "name": "KE MART",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "phone": "07620092466",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 1211742222,
+  "center": {
+    "lat": 18.5983897,
+    "lon": 73.7897263
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:housenumber": "6/47",
+    "addr:postcode": "411057",
+    "addr:street": "Kokane Chowk",
+    "building": "yes",
+    "name": "Hanuman Super Store",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "way",
+  "id": 1221529118,
+  "center": {
+    "lat": 18.4570527,
+    "lon": 73.8054020
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411041",
+    "addr:street": "Sinhagad Road",
+    "brand": "Shell",
+    "brand:wikidata": "Q110716465",
+    "building": "yes",
+    "name": "Shell",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "way",
+  "id": 1232397249,
+  "center": {
+    "lat": 18.4539260,
+    "lon": 73.8569684
+  },
+  "tags": {
+    "addr:city": "pune",
+    "building": "yes",
+    "check_date": "2026-10-08",
+    "name": "katraj dairy",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "payment:cash": "yes",
+    "shop": "dairy"
+  }
+},
+{
+  "type": "way",
+  "id": 1458952461,
+  "center": {
+    "lat": 18.5436353,
+    "lon": 73.8787225
+  },
+  "tags": {
+    "addr:city": "PUNE",
+    "addr:district": "PUNE DISTRICT",
+    "addr:postcode": "411006",
+    "addr:street": "Deccan College Road",
+    "building": "commercial",
+    "check_date": "2026-03-09",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "shop": "general"
+  }
+},
+{
+  "type": "way",
+  "id": 1458973367,
+  "center": {
+    "lat": 18.4753079,
+    "lon": 73.8516601
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411009",
+    "building": "yes",
+    "name": "Ukirande kirana",
+    "operator": "Lakshman Ukirande",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 1458973776,
+  "center": {
+    "lat": 18.5435612,
+    "lon": 73.8789615
+  },
+  "tags": {
+    "addr:city": "PUNE",
+    "addr:district": "PUNE DISTRICT",
+    "addr:postcode": "411006",
+    "addr:street": "Deccan College Road",
+    "building": "house",
+    "check_date": "2026-03-09",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "way",
+  "id": 1458976559,
+  "center": {
+    "lat": 18.5435468,
+    "lon": 73.8788598
+  },
+  "tags": {
+    "addr:city": "PUNE",
+    "addr:district": "PUNE DISTRICT",
+    "addr:postcode": "411006",
+    "addr:street": "Deccan College Road",
+    "building": "house",
+    "check_date": "2026-03-09",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "way",
+  "id": 1459186569,
+  "center": {
+    "lat": 18.4754164,
+    "lon": 73.8520349
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411009",
+    "addr:street": "Golwalkar Guruji Path",
+    "building": "yes",
+    "opening_hours": "08:00-22:00",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 1459187839,
+  "center": {
+    "lat": 18.6398065,
+    "lon": 73.8451295
+  },
+  "tags": {
+    "addr:city": "pune",
+    "addr:district": "haveli",
+    "addr:street": "Vaishnao Mata Marg",
+    "building": "yes",
+    "name": "Prem Mart",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 1459489143,
+  "center": {
+    "lat": 18.4747637,
+    "lon": 73.8509606
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:postcode": "411009",
+    "building": "house",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "way",
+  "id": 1471862384,
+  "center": {
+    "lat": 18.5251390,
+    "lon": 73.7815198
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:district": "Pune",
+    "addr:housenumber": "D-Mart",
+    "addr:postcode": "411021",
+    "addr:street": "NDA Pashan Rd, Ram nagar, Bavdhan",
+    "branch": "Bavdhan",
+    "brand": "DMart",
+    "brand:wikidata": "Q5203271",
+    "building": "commercial",
+    "building:colour": "Off-white",
+    "building:levels": "4",
+    "name": "DMart",
+    "opening_hours": "Mo-Su 10 am–10 pm",
+    "payment:app": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:google_pay": "yes",
+    "payment:upi": "yes",
+    "shop": "supermarket",
+    "website": "https://www.dmart.in/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 1485958715,
+  "center": {
+    "lat": 18.5418860,
+    "lon": 73.8864258
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:postcode": "411001",
+    "addr:street": "Burning Ghat Road",
+    "building": "shed",
+    "check_date": "2026-03-09",
+    "name": "Jay Shree Fruit",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "operator": "jagdish",
+    "shop": "supermarket"
+  }
+}
+
+  ]
+}

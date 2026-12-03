@@ -1,0 +1,3098 @@
+{UTF-8}
+Hub: H1, H2, H3, H4, H5
+	~	
+	~	Pune hubs, 3 PMC wards each (1:1)
+	|
+
+Product: Curd, Other
+	~	
+	~	product groups: curd, and everything else (pouch milk, paneer, butter)
+	|
+
+One day = 1
+	~	Day
+	~	time unit used to turn stocks into daily flows (TIME STEP is 1 day)
+	|
+
+Day of week = MODULO(Time, 7)
+	~	Day
+	~	day 0 is a Monday; Monday = 0, Thursday = 3
+	|
+
+Day of year = MODULO(Time, 364)
+	~	Day
+	~	364-day year as in the engine
+	|
+
+Monday = IF THEN ELSE(Day of week = 0, 1, 0)
+	~	dmnl
+	~	1 on Mondays: regimes switch, the brand sets the weekly plan (B1, B2, C1-C4)
+	|
+
+Heat wave start = 126
+	~	Day
+	~	[assumed] baseline: one heat wave from the Monday of week 18; S2 hotter summer: 112 (week 16)
+	|
+
+Heat wave length = 14
+	~	Day
+	~	[assumed] baseline 2 weeks; S2: 42 (six forced weeks)
+	|
+
+Heat wave = IF THEN ELSE(Time >= Heat wave start :AND: Time < Heat wave start + Heat wave length, 1, 0)
+	~	dmnl
+	~	heat regime (C1), week-aligned like the engine's weekly chain
+	|
+
+Festival start = 294
+	~	Day
+	~	[engine] Diwali window weeks 42-44
+	|
+
+Festival length = 21
+	~	Day
+	~	[engine]
+	|
+
+Festival = IF THEN ELSE(Time >= Festival start :AND: Time < Festival start + Festival length, 1, 0)
+	~	dmnl
+	~	festival regime (C3)
+	|
+
+Curd spike start = 91
+	~	Day
+	~	[plan] S4: Gudi Padwa curd spike in weeks 13-14
+	|
+
+Curd spike length = 0
+	~	Day
+	~	0 = off; S4: 14
+	|
+
+Curd spike = IF THEN ELSE(Time >= Curd spike start :AND: Time < Curd spike start + Curd spike length, 1, 0)
+	~	dmnl
+	~	forced festival demand on curd only (S4)
+	|
+
+Lean season = IF THEN ELSE(Day of year >= 91 :AND: Day of year < 182, 1, 0)
+	~	dmnl
+	~	[engine] weeks 13-25
+	|
+
+Flush season = IF THEN ELSE(Day of year >= 308 :OR: Day of year < 63, 1, 0)
+	~	dmnl
+	~	[engine] weeks 44-52 and 0-8
+	|
+
+Supply stress start = 56
+	~	Day
+	~	[assumed] window
+	|
+
+Supply stress length = 0
+	~	Day
+	~	0 = off; the engine draws stress at random (C2)
+	|
+
+Supply stress = IF THEN ELSE(Time >= Supply stress start :AND: Time < Supply stress start + Supply stress length, 1, 0)
+	~	dmnl
+	~	supply regime (C2)
+	|
+
+Flood start = 196
+	~	Day
+	~	[plan] S1 monsoon flood in July (week 28)
+	|
+
+Flood length = 0
+	~	Day
+	~	0 = no flood; S1: 7 (expressway cut 7 days, W3)
+	|
+
+Flood = IF THEN ELSE(Time >= Flood start :AND: Time < Flood start + Flood length, 1, 0)
+	~	dmnl
+	~	flood days (S1)
+	|
+
+Rival promotion start = 238
+	~	Day
+	~	[assumed] window
+	|
+
+Rival promotion length = 0
+	~	Day
+	~	0 = none; a promotion lasts 14 days (V2)
+	|
+
+Rival promotion = IF THEN ELSE(Time >= Rival promotion start :AND: Time < Rival promotion start + Rival promotion length, 1, 0)
+	~	dmnl
+	~	promotion on or off (V2)
+	|
+
+Reefer crunch start = 119
+	~	Day
+	~	[plan] S3 in May
+	|
+
+Reefer crunch length = 0
+	~	Day
+	~	0 = off; S3: 31
+	|
+
+Normal reefer failure rate = 0.01
+	~	1/Day
+	~	[assumed] T2, plan range 1-10% a day
+	|
+
+Crunch reefer failure rate = 0.1
+	~	1/Day
+	~	[plan] S3
+	|
+
+Reefer failure rate = IF THEN ELSE(Time >= Reefer crunch start :AND: Time < Reefer crunch start + Reefer crunch length, Crunch reefer failure rate, Normal reefer failure rate)
+	~	1/Day
+	~	T2
+	|
+
+Failed hub = 0
+	~	dmnl
+	~	0 = none; S5: hub number 1-5 whose vans stop
+	|
+
+Hub failure start = 182
+	~	Day
+	~	[assumed] S5 window
+	|
+
+Hub failure length = 14
+	~	Day
+	~	[plan] S5: 14 days
+	|
+
+Hub number[Hub] = 1, 2, 3, 4, 5
+	~	dmnl
+	~	index of each hub
+	|
+
+Hub failed[Hub] = IF THEN ELSE(Hub number[Hub] = Failed hub :AND: Time >= Hub failure start :AND: Time < Hub failure start + Hub failure length, 1, 0)
+	~	dmnl
+	~	U9: no vans leave this hub
+	|
+
+Per household units[Product] = 0.12, 0.805
+	~	units/household/Day
+	~	[engine] per_capita: curd 0.12; other = milk 0.75 + paneer 0.035 + butter 0.02
+	|
+
+Heat demand multiplier[Product] = 1.6, 0.944
+	~	dmnl
+	~	[engine] heat_mult; other is unit-weighted (0.95, 0.85, 0.9)
+	|
+
+Festival demand multiplier[Product] = 1.1, 1.144
+	~	dmnl
+	~	[engine] festival_mult; other unit-weighted (1.08, 2.2, 1.7)
+	|
+
+Spike applies[Product] = 1, 0
+	~	dmnl
+	~	the S4 spike is a curd spike
+	|
+
+Demand multiplier[Product] = (1 + (Heat demand multiplier[Product] - 1) * Heat wave) * (1 + (Festival demand multiplier[Product] - 1) * MAX(Festival, Curd spike * Spike applies[Product]))
+	~	dmnl
+	~	heat and festival multipliers on demand, shared by every Pune channel (H0)
+	|
+
+Hub share[Hub] = 0.1625, 0.16666667, 0.22916667, 0.22916667, 0.2125
+	~	dmnl
+	~	[assumed stand-in] hub share of Pune households and shops (OpenStreetMap shop counts to replace it)
+	|
+
+Initial kirana households = 60000
+	~	household
+	~	[engine] 600,000 real at 1:10
+	|
+
+Native app households total = 12000
+	~	household
+	~	[engine] 120,000 real at 1:10
+	|
+
+Supermarket households = 15000
+	~	household
+	~	[engine] 150,000 real, city-wide, fixed
+	|
+
+Native app households[Hub] = Native app households total * Hub share[Hub]
+	~	household
+	~	app households that never shopped at kiranas (H4 counts only migrants above this)
+	|
+
+Heat aware rule = 0
+	~	dmnl
+	~	POLICY 0 = use the five Monday levers below as set (Habit by default); 1 = Heat-aware rule (weather forecast, +8%, in a heat wave kiranas first and all 5 hubs get a second drop)
+	|
+
+Forecast mode = 0
+	~	dmnl
+	~	MONDAY LEVER 1: 0 = last week's orders, 1 = weather-adjusted
+	|
+
+Volume margin = 0.05
+	~	dmnl
+	~	MONDAY LEVER 2: menu 0, 0.05, 0.08, 0.16; Habit 0.05
+	|
+
+Kiranas first lever = 0
+	~	dmnl
+	~	MONDAY LEVER 3: 0 = pro rata, 1 = kiranas and staples first
+	|
+
+Second drop hubs = 0
+	~	dmnl
+	~	MONDAY LEVER 4: 0 = none, 2 = the 2 riskiest hubs, 5 = all
+	|
+
+Mumbai divert = 0
+	~	dmnl
+	~	MONDAY LEVER 5: 0 = hold, 1 = divert 10% of Mumbai's request to Pune
+	|
+
+Thursday check on = 1
+	~	dmnl
+	~	1 = the fixed Thursday rule B3 runs (every policy); 0 only for comparison
+	|
+
+Thursday fill threshold = 0.92
+	~	dmnl
+	~	[plan] B3: 3-day Pune kirana fill below 92%
+	|
+
+Mumbai divert share = 0.1
+	~	dmnl
+	~	[plan] divert 10%
+	|
+
+Heat at Monday = SAMPLE IF TRUE(Monday = 1, Heat wave, 0)
+	~	dmnl
+	~	the weather the brand sees on Monday (B1)
+	|
+
+Weather forecast on = IF THEN ELSE(Heat aware rule = 1, 1, Forecast mode)
+	~	dmnl
+	~	B2
+	|
+
+Margin in force = IF THEN ELSE(Heat aware rule = 1, 0.08, Volume margin)
+	~	dmnl
+	~	B2
+	|
+
+Monday second drop hubs = IF THEN ELSE(Heat aware rule = 1, 5 * Heat at Monday, Second drop hubs)
+	~	dmnl
+	~	B2
+	|
+
+Monday kiranas first = IF THEN ELSE(Heat aware rule = 1, Heat at Monday, Kiranas first lever)
+	~	dmnl
+	~	B2
+	|
+
+Pune kirana fill = SUM(Kirana sales[Hub!,Product!]) / MAX(1, SUM(Kirana demand[Hub!,Product!]))
+	~	dmnl
+	~	share of kirana demand served today, all hubs
+	|
+
+Pune kirana fill 3 day = SMOOTHI(Pune kirana fill, 3, 1)
+	~	dmnl
+	~	information the brand reads on Thursday (B3)
+	|
+
+Heat wave last week = DELAY FIXED(Heat wave, 7, 0)
+	~	dmnl
+	~	
+	|
+
+Heat wave started this week = Heat wave * (1 - Heat wave last week)
+	~	dmnl
+	~	1 when it is hot now and was not hot 7 days ago
+	|
+
+Thursday trigger = IF THEN ELSE(Time >= 7 :AND: (Pune kirana fill 3 day < Thursday fill threshold :OR: Heat wave started this week = 1), 1, 0)
+	~	dmnl
+	~	B3 condition; week 0 guarded (start-up fill is not a signal)
+	|
+
+Thursday sample = SAMPLE IF TRUE(Day of week = 3, Thursday trigger, 0)
+	~	dmnl
+	~	trigger as read on Thursday, held for the week
+	|
+
+Thursday check = Thursday check on * IF THEN ELSE(Day of week >= 3, Thursday sample, 0)
+	~	dmnl
+	~	B3: 1 from Thursday to Sunday when the trigger fired on Thursday
+	|
+
+Hub risk rank[Hub] = 3, 2, 5, 1, 4
+	~	dmnl
+	~	[assumed stand-in] 1 = riskiest hub by its wards' outage risk
+	|
+
+Second drop on[Hub] = (1 - Hub failed[Hub]) * MAX(Thursday check, IF THEN ELSE(Hub risk rank[Hub] <= Monday second drop hubs, 1, 0))
+	~	dmnl
+	~	U5: 55% at dawn, 45% after the cut
+	|
+
+Kiranas first = MAX(Thursday check, Monday kiranas first)
+	~	dmnl
+	~	short-supply rule in force: kiranas, dark stores, supermarkets, then Mumbai; staples first in production (P2, P3)
+	|
+
+Mumbai request multiplier = 1 - Mumbai divert share * Mumbai divert
+	~	dmnl
+	~	P3
+	|
+
+Base milk collection = 82400
+	~	litre/Day
+	~	[team figure] 8.2 lakh L a day at 1:10
+	|
+
+Lean milk multiplier = 0.86
+	~	dmnl
+	~	[engine]
+	|
+
+Flush milk multiplier = 1.15
+	~	dmnl
+	~	[engine]
+	|
+
+Heat milk multiplier = 0.88
+	~	dmnl
+	~	[engine]
+	|
+
+Stress milk multiplier = 0.9
+	~	dmnl
+	~	[engine]
+	|
+
+Flood milk retained = 0.19
+	~	dmnl
+	~	[plan] Gokul collected 2.5 of 13 lakh L on a flood day
+	|
+
+Collection recovery time = 7
+	~	Day
+	~	[assumed] recovers over about 3 weeks (C5)
+	|
+
+Flood collection hit = Flood * MAX(0, 1 - Flood milk retained - Collection shortfall) / One day
+	~	1/Day
+	~	collection falls to 19% on flood days (C5)
+	|
+
+Collection recovery = (1 - Flood) * Collection shortfall / Collection recovery time
+	~	1/Day
+	~	C5
+	|
+
+Collection shortfall = INTEG(Flood collection hit - Collection recovery, 0)
+	~	dmnl
+	~	share of collection lost after a flood
+	|
+
+Milk collected = Base milk collection * (1 + (Lean milk multiplier - 1) * Lean season + (Flush milk multiplier - 1) * Flush season) * (1 - (1 - Heat milk multiplier) * Heat wave) * (1 - (1 - Stress milk multiplier) * Supply stress) * (1 - Collection shortfall)
+	~	litre/Day
+	~	P1 without the lognormal noise
+	|
+
+Milk per unit[Product] = 0.42, 0.5286
+	~	litre/unit
+	~	[engine] milk_per_unit; other unit-weighted (0.5, 1.1, 0.6)
+	|
+
+Plant capacity[Product] = 39144, 262591
+	~	units/Day
+	~	[engine] 2 x mean demand per product (Pune 87,000 + Mumbai 76,100 households)
+	|
+
+Production wanted[Product] = MAX(0, MIN(Weekly plan[Product] - Plant stock[Product] / One day, Plant capacity[Product]))
+	~	units/Day
+	~	P2: plan minus stock on hand, within capacity
+	|
+
+Milk needed = SUM(Production wanted[Product!] * Milk per unit[Product!])
+	~	litre/Day
+	~	required level for powder (P8)
+	|
+
+Litres per kg powder = 10
+	~	litre/kg
+	~	[assumed] P8
+	|
+
+Powder plant capacity = 5000
+	~	kg/Day
+	~	[assumed] P8, drying and reconstitution
+	|
+
+Powder dried = MIN(Powder plant capacity, MAX(0, Milk collected - Milk needed) / Litres per kg powder)
+	~	kg/Day
+	~	P8: milk above the required level is dried
+	|
+
+Powder reconstituted = MIN(MIN(Powder plant capacity, Powder stock / One day), MAX(0, Milk needed - Milk collected) / Litres per kg powder)
+	~	kg/Day
+	~	P8: powder made back into milk when collection is short
+	|
+
+Powder stock = INTEG(Powder dried - Powder reconstituted, 0)
+	~	kg
+	~	skim milk powder; keeps a year
+	|
+
+Milk available = Milk collected + (Powder reconstituted - Powder dried) * Litres per kg powder
+	~	litre/Day
+	~	milk the plant can process today
+	|
+
+Milk fill = MIN(1, Milk available / MAX(1, Milk needed))
+	~	dmnl
+	~	pro rata scaling when milk is short (P2)
+	|
+
+Staples ahead[Product] = 1, 0
+	~	dmnl
+	~	staples first: Other (mostly pouch milk) is made before curd
+	|
+
+Milk taken by staples[Product] = Staples ahead[Product] * MIN(Milk available, Production wanted[Other] * Milk per unit[Other])
+	~	litre/Day
+	~	milk already used by products ahead in line
+	|
+
+Production[Product] = IF THEN ELSE(Kiranas first = 1, MIN(Production wanted[Product], MAX(0, Milk available - Milk taken by staples[Product]) / Milk per unit[Product]), Production wanted[Product] * Milk fill)
+	~	units/Day
+	~	P2: staples first under the kiranas-first rule, else every product scaled down evenly
+	|
+
+Total orders to plant[Product] = SUM(Hub orders to plant[Hub!,Product]) + SUM(Dark store orders[Hub!,Product]) + Modern trade orders[Product] + Mumbai orders[Product] * Mumbai request multiplier
+	~	units/Day
+	~	all orders the plant sees tonight
+	|
+
+Initial orders[Product] = 19572, 131296
+	~	units/Day
+	~	[derived] reference demand of all channels: 163,100 households x units per household
+	|
+
+Smoothed plant orders[Product] = SMOOTHI(Total orders to plant[Product], 7, Initial orders[Product])
+	~	units/Day
+	~	7-day orders by product (B1)
+	|
+
+Demand multiplier last week[Product] = DELAY FIXED(Demand multiplier[Product], 7, 1)
+	~	dmnl
+	~	B1
+	|
+
+Plan forecast[Product] = Smoothed plant orders[Product] * IF THEN ELSE(Weather forecast on = 1, Demand multiplier[Product] / Demand multiplier last week[Product], 1)
+	~	units/Day
+	~	habit or weather-adjusted forecast (B2)
+	|
+
+Weekly plan[Product] = SAMPLE IF TRUE(Monday = 1, Plan forecast[Product] * (1 + Margin in force), Initial orders[Product] * 1.05)
+	~	units/Day
+	~	<plan>: set on Monday, held all week
+	|
+
+Available to ship[Product] = Plant stock[Product] + Production[Product] * One day
+	~	units
+	~	stock on hand plus the morning's production (P3)
+	|
+
+Hub orders yesterday[Hub,Product] = SMOOTHI(Hub orders to plant[Hub,Product], One day, Reference kirana demand[Hub,Product])
+	~	units/Day
+	~	last night's hub order: a one-day information delay
+	|
+
+Kirana request[Hub,Product] = Hub orders yesterday[Hub,Product] * (1 - Hub failed[Hub])
+	~	units/Day
+	~	what the plant ships against; a failed hub ships nothing (U9)
+	|
+
+Dark store request[Hub,Product] = SMOOTHI(Dark store orders[Hub,Product], One day, Reference app demand[Hub,Product])
+	~	units/Day
+	~	last night's dark-store order
+	|
+
+Modern trade request[Product] = SMOOTHI(Modern trade orders[Product], One day, Reference modern trade demand[Product])
+	~	units/Day
+	~	last night's warehouse order
+	|
+
+Mumbai request[Product] = SMOOTHI(Mumbai orders[Product], One day, Reference Mumbai demand[Product]) * Mumbai request multiplier
+	~	units/Day
+	~	last night's Mumbai order, scaled by the plan (P3)
+	|
+
+Kirana requests total[Product] = SUM(Kirana request[Hub!,Product])
+	~	units/Day
+	~	
+	|
+
+Dark store requests total[Product] = SUM(Dark store request[Hub!,Product])
+	~	units/Day
+	~	
+	|
+
+Total requests[Product] = Kirana requests total[Product] + Dark store requests total[Product] + Modern trade request[Product] + Mumbai request[Product]
+	~	units/Day
+	~	
+	|
+
+Pro rata fill[Product] = MIN(1, Available to ship[Product] / MAX(1, Total requests[Product] * One day))
+	~	dmnl
+	~	P3 pro rata over every request
+	|
+
+Left after kiranas[Product] = MAX(0, Available to ship[Product] - Kirana requests total[Product] * One day)
+	~	units
+	~	P3 kiranas first
+	|
+
+Left after dark stores[Product] = MAX(0, Left after kiranas[Product] - Dark store requests total[Product] * One day)
+	~	units
+	~	
+	|
+
+Left after supermarkets[Product] = MAX(0, Left after dark stores[Product] - Modern trade request[Product] * One day)
+	~	units
+	~	
+	|
+
+Kirana fill rate[Product] = IF THEN ELSE(Kiranas first = 1, MIN(1, Available to ship[Product] / MAX(1, Kirana requests total[Product] * One day)), Pro rata fill[Product])
+	~	dmnl
+	~	share of kirana requests shipped
+	|
+
+Dark store fill rate[Product] = IF THEN ELSE(Kiranas first = 1, MIN(1, Left after kiranas[Product] / MAX(1, Dark store requests total[Product] * One day)), Pro rata fill[Product])
+	~	dmnl
+	~	
+	|
+
+Modern trade fill rate[Product] = IF THEN ELSE(Kiranas first = 1, MIN(1, Left after dark stores[Product] / MAX(1, Modern trade request[Product] * One day)), Pro rata fill[Product])
+	~	dmnl
+	~	
+	|
+
+Mumbai fill rate[Product] = IF THEN ELSE(Kiranas first = 1, MIN(1, Left after supermarkets[Product] / MAX(1, Mumbai request[Product] * One day)), Pro rata fill[Product])
+	~	dmnl
+	~	Mumbai is last in line under kiranas first
+	|
+
+Kirana shipments[Hub,Product] = Kirana request[Hub,Product] * Kirana fill rate[Product]
+	~	units/Day
+	~	<shipment> to each hub
+	|
+
+Hub fill share[Hub] = SUM(Kirana shipments[Hub,Product!]) / MAX(1, SUM(Hub orders yesterday[Hub,Product!]))
+	~	dmnl
+	~	U8: shipped over ordered, sent to shops in the hub notice (no notice from a failed hub, U9)
+	|
+
+Average production[Product] = SMOOTHI(Production[Product], 7, Initial orders[Product])
+	~	units/Day
+	~	
+	|
+
+Plant waste[Product] = MAX(0, Available to ship[Product] - (SUM(Kirana deliveries[Hub!,Product]) + SUM(Dark store deliveries[Hub!,Product]) + Modern trade deliveries[Product] + Mumbai dispatch[Product]) * One day - (Shelf life[Product] - 1) * Average production[Product]) / One day
+	~	units/Day
+	~	P7: units left at the plant older than shelf life (FIFO: the stock left is the newest)
+	|
+
+Initial plant stock[Product] = 5870, 39390
+	~	units
+	~	[assumed] about 0.3 day of dispatch
+	|
+
+Plant stock[Product] = INTEG(Production[Product] - SUM(Kirana deliveries[Hub!,Product]) - SUM(Dark store deliveries[Hub!,Product]) - Modern trade deliveries[Product] - Mumbai dispatch[Product] - Plant waste[Product], Initial plant stock[Product])
+	~	units
+	~	cold store shared by both cities; refused kirana units never leave it (P5 same day)
+	|
+
+Reference kirana demand[Hub,Product] = Initial kirana households * Hub share[Hub] * Per household units[Product]
+	~	units/Day
+	~	
+	|
+
+Kiranas = 480
+	~	dmnl
+	~	kirana actors (4,800 shops at 1:10)
+	|
+
+Fridge volume per unit[Product] = 0.8, 0.964
+	~	pouch/unit
+	~	[engine] fridge_volume; other unit-weighted (1, 0.6, 0.25)
+	|
+
+Fridge cover = 1.3
+	~	Day
+	~	[engine] fridge volume = 1.3 days of expected volume
+	|
+
+Battery fridge share = 0
+	~	dmnl
+	~	WHAT-IF (B5): share of shops with a brand battery fridge, fixed for the run
+	|
+
+Battery capacity gain = 0.25
+	~	dmnl
+	~	[engine] a battery fridge is 1.25 x larger (R8)
+	|
+
+Fridge capacity[Hub] = Fridge cover * SUM(Reference kirana demand[Hub,Product!] * Fridge volume per unit[Product!]) * (1 + Battery capacity gain * Battery fridge share)
+	~	pouch
+	~	fridge space in the hub's shops
+	|
+
+Second drop share = 0.45
+	~	dmnl
+	~	[plan] U5
+	|
+
+Normal late share = 0.06
+	~	dmnl
+	~	[engine] U4
+	|
+
+Heat late share = 0.1
+	~	dmnl
+	~	[engine] U4
+	|
+
+Lateness multiplier[Hub] = 1, 1, 1, 1, 1
+	~	dmnl
+	~	[assumed] per hub, 1 until route data exist
+	|
+
+Late deliveries[Hub] = (Normal late share + (Heat late share - Normal late share) * Heat wave) * Lateness multiplier[Hub]
+	~	dmnl
+	~	share of routes missing 6 am (U4)
+	|
+
+Normal cut chance = 0.04
+	~	dmnl
+	~	[engine] G1
+	|
+
+Heat cut chance = 0.35
+	~	dmnl
+	~	[engine] G1
+	|
+
+Ward weakness[Hub] = 1.119, 1.143, 0.581, 1.255, 0.973
+	~	dmnl
+	~	[assumed stand-in] mean feeder weakness of the hub's 3 wards (MSEDCL data to replace it)
+	|
+
+Power cut share[Hub] = 1 - (1 - (Normal cut chance + (Heat cut chance - Normal cut chance) * Heat wave)) ^ Ward weakness[Hub]
+	~	dmnl
+	~	G1: share of the hub's feeders cut today, bounded below 1
+	|
+
+Normal cut hours = 2
+	~	hour
+	~	[engine] uniform 1-3
+	|
+
+Heat cut hours = 5
+	~	hour
+	~	[engine] uniform 2-8
+	|
+
+Heat hours beyond battery = 0.333
+	~	hour
+	~	[derived] mean of max(0, h - 6) for h uniform 2-8 (battery covers 6 h)
+	|
+
+Unprotected kirana hours[Hub] = Power cut share[Hub] * ((Normal cut hours + (Heat cut hours - Normal cut hours) * Heat wave) * (1 - Battery fridge share) + Battery fridge share * Heat wave * Heat hours beyond battery)
+	~	hour
+	~	expected hours a shop's stock sits in a dead fridge (R10)
+	|
+
+Spoil per 4 hours[Product] = 0.3, 0.629
+	~	dmnl
+	~	[derived] engine outage ageing per 4 h over shelf life (curd 1.5/5; other unit-weighted 2/3, 1.2/7, 0.1/60)
+	|
+
+Four hours = 4
+	~	hour
+	~	
+	|
+
+Morning share[Product] = 0.35, 0.6
+	~	dmnl
+	~	[engine] morning_share; other unit-weighted
+	|
+
+Kirana demand[Hub,Product] = Loyal households[Hub] * Per household units[Product] * Demand multiplier[Product]
+	~	units/Day
+	~	H0
+	|
+
+Kirana shelf stock[Hub,Product] = Kirana stock age 1[Hub,Product] + Kirana stock age 2[Hub,Product] + Kirana stock age 3[Hub,Product] + Kirana stock age 4[Hub,Product]
+	~	units
+	~	stock in kirana fridges at the start of the day, sum of the ageing chain
+	|
+
+Dawn load[Hub,Product] = Kirana shipments[Hub,Product] * (1 - Second drop share * Second drop on[Hub])
+	~	units/Day
+	~	U5
+	|
+
+After cut load[Hub,Product] = Kirana shipments[Hub,Product] * Second drop share * Second drop on[Hub]
+	~	units/Day
+	~	U5
+	|
+
+Free fridge room[Hub] = MAX(0, Fridge capacity[Hub] - SUM(Kirana shelf stock[Hub,Product!] * Fridge volume per unit[Product!]))
+	~	pouch
+	~	
+	|
+
+Dawn fit[Hub] = MIN(1, Free fridge room[Hub] / MAX(1, SUM(Dawn load[Hub,Product!] * Fridge volume per unit[Product!]) * One day))
+	~	dmnl
+	~	R1: share of the dawn load that fits
+	|
+
+Dawn accepted[Hub,Product] = Dawn load[Hub,Product] * Dawn fit[Hub]
+	~	units/Day
+	~	R1
+	|
+
+Kiranas in hub[Hub] = Kiranas * Hub share[Hub]
+	~	dmnl
+	~	kirana actors in the hub (about 96)
+	|
+
+Demand spread = 1
+	~	dmnl
+	~	[assumed] spread of one shop's daily demand around its mean, in Poisson standard deviations; calibrated so the file's fill matches the engine's mean
+	|
+
+Morning stock on shelf[Hub,Product] = Kirana shelf stock[Hub,Product] + Dawn accepted[Hub,Product] * (1 - Late deliveries[Hub]) * One day
+	~	units
+	~	R3: expected stock for morning customers; a late van's load is not yet on the shelf
+	|
+
+Morning demand sd[Hub,Product] = Demand spread * SQRT(Morning share[Product] * Kirana demand[Hub,Product] * One day / Kiranas in hub[Hub] * One unit)
+	~	units
+	~	one shop's morning demand, Poisson standard deviation
+	|
+
+Morning z on time[Hub,Product] = (Kirana shelf stock[Hub,Product] + Dawn accepted[Hub,Product] * One day - Morning share[Product] * Kirana demand[Hub,Product] * One day) / Kiranas in hub[Hub] / MAX(0.01, Morning demand sd[Hub,Product])
+	~	dmnl
+	~	a shop's morning stock over its mean demand, in standard deviations, when its van is on time
+	|
+
+Morning z late[Hub,Product] = (Kirana shelf stock[Hub,Product] - Morning share[Product] * Kirana demand[Hub,Product] * One day) / Kiranas in hub[Hub] / MAX(0.01, Morning demand sd[Hub,Product])
+	~	dmnl
+	~	the same when its van is late
+	|
+
+Morning shortfall[Hub,Product] = Kiranas in hub[Hub] * Morning demand sd[Hub,Product] * ((1 - Late deliveries[Hub]) * (EXP(-Morning z on time[Hub,Product] ^ 2 / 2) / 2.5066 - Morning z on time[Hub,Product] / (1 + EXP(1.702 * Morning z on time[Hub,Product]))) + Late deliveries[Hub] * (EXP(-Morning z late[Hub,Product] ^ 2 / 2) / 2.5066 - Morning z late[Hub,Product] / (1 + EXP(1.702 * Morning z late[Hub,Product])))) / One day
+	~	units/Day
+	~	expected unmet morning demand over the hub's shops, on-time and late shops apart: normal loss function, so the file stands for 96 separate shops rather than one big one
+	|
+
+Morning kirana sales[Hub,Product] = MAX(0, MIN(Morning stock on shelf[Hub,Product] / One day, Morning share[Product] * Kirana demand[Hub,Product] - Morning shortfall[Hub,Product]))
+	~	units/Day
+	~	R3, R4: morning customers
+	|
+
+Stock after morning[Hub,Product] = Kirana shelf stock[Hub,Product] + (Dawn accepted[Hub,Product] - Morning kirana sales[Hub,Product]) * One day
+	~	units
+	~	
+	|
+
+Dead fridge souring[Hub,Product] = Stock after morning[Hub,Product] * MIN(1, Spoil per 4 hours[Product] * Unprotected kirana hours[Hub] / Four hours) / One day
+	~	units/Day
+	~	R10: stock lost in dead fridges at the midday cut
+	|
+
+After cut room[Hub] = MAX(0, Fridge capacity[Hub] - SUM((Stock after morning[Hub,Product!] - Dead fridge souring[Hub,Product!] * One day) * Fridge volume per unit[Product!]))
+	~	pouch
+	~	morning sales free space for the second drop (R7)
+	|
+
+After cut fit[Hub] = MIN(1, After cut room[Hub] / MAX(1, SUM(After cut load[Hub,Product!] * Fridge volume per unit[Product!]) * One day))
+	~	dmnl
+	~	
+	|
+
+Kirana deliveries[Hub,Product] = Dawn accepted[Hub,Product] + After cut load[Hub,Product] * After cut fit[Hub]
+	~	units/Day
+	~	units taken into the shops (R1)
+	|
+
+Refused deliveries[Hub,Product] = Kirana shipments[Hub,Product] - Kirana deliveries[Hub,Product]
+	~	units/Day
+	~	R1, U6, P5: refused units go back into plant stock the same day, so they never leave it here
+	|
+
+Afternoon stock on shelf[Hub,Product] = MAX(0, Stock after morning[Hub,Product] + (Kirana deliveries[Hub,Product] - Dawn accepted[Hub,Product] - Dead fridge souring[Hub,Product]) * One day)
+	~	units
+	~	after the cut and the second drop
+	|
+
+Afternoon demand sd[Hub,Product] = Demand spread * SQRT((1 - Morning share[Product]) * Kirana demand[Hub,Product] * One day / Kiranas in hub[Hub] * One unit)
+	~	units
+	~	
+	|
+
+Afternoon z[Hub,Product] = (Afternoon stock on shelf[Hub,Product] - (1 - Morning share[Product]) * Kirana demand[Hub,Product] * One day) / Kiranas in hub[Hub] / MAX(0.01, Afternoon demand sd[Hub,Product])
+	~	dmnl
+	~	
+	|
+
+Afternoon shortfall[Hub,Product] = Kiranas in hub[Hub] * Afternoon demand sd[Hub,Product] * (EXP(-Afternoon z[Hub,Product] ^ 2 / 2) / 2.5066 - Afternoon z[Hub,Product] / (1 + EXP(1.702 * Afternoon z[Hub,Product]))) / One day
+	~	units/Day
+	~	
+	|
+
+Afternoon kirana sales[Hub,Product] = MAX(0, MIN(Afternoon stock on shelf[Hub,Product] / One day, (1 - Morning share[Product]) * Kirana demand[Hub,Product] - Afternoon shortfall[Hub,Product]))
+	~	units/Day
+	~	
+	|
+
+Kirana sales[Hub,Product] = Morning kirana sales[Hub,Product] + Afternoon kirana sales[Hub,Product]
+	~	units/Day
+	~	R3
+	|
+
+Kirana lost sales[Hub,Product] = Kirana demand[Hub,Product] - Kirana sales[Hub,Product]
+	~	units/Day
+	~	R4: counted once, here
+	|
+
+Continues past age 2[Product] = 1, 0
+	~	dmnl
+	~	[engine] shelf life 5 for curd, 3 for pouch milk (other is milk-led)
+	|
+
+Shelf life[Product] = 5, 3
+	~	Day
+	~	[engine] days from production
+	|
+
+Kirana sales age 4[Hub,Product] = MIN(Kirana sales[Hub,Product], Kirana stock age 4[Hub,Product] / One day)
+	~	units/Day
+	~	oldest first
+	|
+
+Kirana sales age 3[Hub,Product] = MIN(Kirana sales[Hub,Product] - Kirana sales age 4[Hub,Product], Kirana stock age 3[Hub,Product] / One day)
+	~	units/Day
+	~	
+	|
+
+Kirana sales age 2[Hub,Product] = MIN(Kirana sales[Hub,Product] - Kirana sales age 4[Hub,Product] - Kirana sales age 3[Hub,Product], Kirana stock age 2[Hub,Product] / One day)
+	~	units/Day
+	~	
+	|
+
+Sales from age 1[Hub,Product] = MIN(Kirana sales[Hub,Product] - Kirana sales age 4[Hub,Product] - Kirana sales age 3[Hub,Product] - Kirana sales age 2[Hub,Product], Kirana stock age 1[Hub,Product] / One day)
+	~	units/Day
+	~	
+	|
+
+Kirana sales age 1[Hub,Product] = Kirana sales[Hub,Product] - Kirana sales age 4[Hub,Product] - Kirana sales age 3[Hub,Product] - Kirana sales age 2[Hub,Product]
+	~	units/Day
+	~	sales from yesterday's stock and today's delivery
+	|
+
+Left new[Hub,Product] = (Kirana deliveries[Hub,Product] - Kirana sales age 1[Hub,Product] + Sales from age 1[Hub,Product]) * One day
+	~	units
+	~	today's delivery left at close
+	|
+
+Left age 1[Hub,Product] = Kirana stock age 1[Hub,Product] - Sales from age 1[Hub,Product] * One day
+	~	units
+	~	
+	|
+
+Left age 2[Hub,Product] = Kirana stock age 2[Hub,Product] - Kirana sales age 2[Hub,Product] * One day
+	~	units
+	~	
+	|
+
+Left age 3[Hub,Product] = Kirana stock age 3[Hub,Product] - Kirana sales age 3[Hub,Product] * One day
+	~	units
+	~	
+	|
+
+Left age 4[Hub,Product] = Kirana stock age 4[Hub,Product] - Kirana sales age 4[Hub,Product] * One day
+	~	units
+	~	
+	|
+
+Souring share[Hub,Product] = MIN(1, Dead fridge souring[Hub,Product] * One day / MAX(1, Left new[Hub,Product] + Left age 1[Hub,Product] + Left age 2[Hub,Product] + Left age 3[Hub,Product] + Left age 4[Hub,Product]))
+	~	dmnl
+	~	souring spread over every age in proportion
+	|
+
+Kirana waste age 1[Hub,Product] = (Left new[Hub,Product] + Left age 1[Hub,Product]) * Souring share[Hub,Product] / One day
+	~	units/Day
+	~	
+	|
+
+Kirana waste age 2[Hub,Product] = Left age 2[Hub,Product] * (Souring share[Hub,Product] + (1 - Souring share[Hub,Product]) * (1 - Continues past age 2[Product])) / One day
+	~	units/Day
+	~	soured, plus pouch milk expiring at close (R5)
+	|
+
+Kirana waste age 3[Hub,Product] = Left age 3[Hub,Product] * Souring share[Hub,Product] / One day
+	~	units/Day
+	~	
+	|
+
+Kirana waste age 4[Hub,Product] = Left age 4[Hub,Product] / One day
+	~	units/Day
+	~	soured or expired at close (curd)
+	|
+
+Ageing 1 to 2[Hub,Product] = Left age 1[Hub,Product] * (1 - Souring share[Hub,Product]) / One day
+	~	units/Day
+	~	
+	|
+
+Ageing 2 to 3[Hub,Product] = Left age 2[Hub,Product] * (1 - Souring share[Hub,Product]) * Continues past age 2[Product] / One day
+	~	units/Day
+	~	
+	|
+
+Ageing 3 to 4[Hub,Product] = Left age 3[Hub,Product] * (1 - Souring share[Hub,Product]) / One day
+	~	units/Day
+	~	
+	|
+
+Initial age 1 stock[Product] = 1800, 12000
+	~	units
+	~	[assumed] near the steady state, split by hub share
+	|
+
+Kirana stock age 1[Hub,Product] = INTEG(Kirana deliveries[Hub,Product] - Kirana sales age 1[Hub,Product] - Kirana waste age 1[Hub,Product] - Ageing 1 to 2[Hub,Product], Initial age 1 stock[Product] * Hub share[Hub])
+	~	units
+	~	units delivered yesterday (ageing chain stage 1)
+	|
+
+Kirana stock age 2[Hub,Product] = INTEG(Ageing 1 to 2[Hub,Product] - Kirana sales age 2[Hub,Product] - Kirana waste age 2[Hub,Product] - Ageing 2 to 3[Hub,Product], 0)
+	~	units
+	~	stage 2 (last selling day for pouch milk)
+	|
+
+Kirana stock age 3[Hub,Product] = INTEG(Ageing 2 to 3[Hub,Product] - Kirana sales age 3[Hub,Product] - Kirana waste age 3[Hub,Product] - Ageing 3 to 4[Hub,Product], 0)
+	~	units
+	~	stage 3 (curd only)
+	|
+
+Kirana stock age 4[Hub,Product] = INTEG(Ageing 3 to 4[Hub,Product] - Kirana sales age 4[Hub,Product] - Kirana waste age 4[Hub,Product], 0)
+	~	units
+	~	stage 4, last selling day for curd
+	|
+
+Kirana waste[Hub,Product] = Kirana waste age 1[Hub,Product] + Kirana waste age 2[Hub,Product] + Kirana waste age 3[Hub,Product] + Kirana waste age 4[Hub,Product]
+	~	units/Day
+	~	soured plus expired
+	|
+
+Kirana expired[Hub,Product] = Left age 2[Hub,Product] * (1 - Souring share[Hub,Product]) * (1 - Continues past age 2[Product]) / One day + Left age 4[Hub,Product] * (1 - Souring share[Hub,Product]) / One day
+	~	units/Day
+	~	expired at close; returned to the brand when the returns policy is on (R9)
+	|
+
+Kirana stock at close[Hub,Product] = (Left new[Hub,Product] + Left age 1[Hub,Product] + Left age 2[Hub,Product] * Continues past age 2[Product] + Left age 3[Hub,Product]) * (1 - Souring share[Hub,Product])
+	~	units
+	~	stock on hand when orders are set (R7); a delivery lands before the next order, so this is the inventory position
+	|
+
+Lost weight = 0.5
+	~	dmnl
+	~	[engine] seen = sales + 0.5 x lost
+	|
+
+Memory time = 5
+	~	Day
+	~	[engine] memory weight 0.8 a day
+	|
+
+Cover days[Product] = 1, 1.063
+	~	Day
+	~	[engine] cover_days; other unit-weighted (1, 1.3, 3)
+	|
+
+Buffer sd = 1
+	~	dmnl
+	~	[engine] safety term sqrt(f x cover) per shop
+	|
+
+One unit = 1
+	~	units
+	~	makes the square-root buffer dimensionally consistent
+	|
+
+Kirana seen demand[Hub,Product] = Kirana sales[Hub,Product] + Lost weight * Kirana lost sales[Hub,Product]
+	~	units/Day
+	~	R7
+	|
+
+Kirana sales memory[Hub,Product] = SMOOTHI(Kirana seen demand[Hub,Product], Memory time, Reference kirana demand[Hub,Product])
+	~	units/Day
+	~	R7
+	|
+
+Kirana forecast[Hub,Product] = 0.5 * Kirana seen demand[Hub,Product] + 0.5 * Kirana sales memory[Hub,Product]
+	~	units/Day
+	~	R7: f = 0.5 seen + 0.5 memory
+	|
+
+Kirana target stock[Hub,Product] = Caution[Hub] * Kirana forecast[Hub,Product] * Cover days[Product] + Buffer sd * SQRT(Kiranas * Hub share[Hub] * Kirana forecast[Hub,Product] * Cover days[Product] * One unit)
+	~	units
+	~	R7 summed over the hub's shops
+	|
+
+Kirana order wanted[Hub,Product] = MAX(0, Kirana target stock[Hub,Product] - Kirana stock at close[Hub,Product]) / One day
+	~	units/Day
+	~	
+	|
+
+Free room for orders[Hub] = MAX(0, Fridge capacity[Hub] - SUM(Kirana stock at close[Hub,Product!] * Fridge volume per unit[Product!])) + Second drop on[Hub] * SUM(Morning kirana sales[Hub,Product!] * Fridge volume per unit[Product!]) * One day
+	~	pouch
+	~	R7: morning sales count as freed space when a second drop is due
+	|
+
+Order volume wanted[Hub] = SUM(Kirana order wanted[Hub,Product!] * Fridge volume per unit[Product!]) * One day
+	~	pouch
+	~	
+	|
+
+Fridge cap sharpness = 8
+	~	dmnl
+	~	[assumed] smooth minimum for the spread of shop fridge sizes (lognormal 0.25)
+	|
+
+Fridge order cap[Hub] = 1 / (1 + (Order volume wanted[Hub] / MAX(1, Free room for orders[Hub])) ^ Fridge cap sharpness) ^ (1 / Fridge cap sharpness)
+	~	dmnl
+	~	orders capped by free fridge volume
+	|
+
+Kirana orders[Hub,Product] = Kirana order wanted[Hub,Product] * Fridge order cap[Hub]
+	~	units/Day
+	~	R7
+	|
+
+Hub orders to plant[Hub,Product] = Kirana orders[Hub,Product]
+	~	units/Day
+	~	U1: the hub sums its shops' orders
+	|
+
+Base caution = 1.2
+	~	dmnl
+	~	[plan] c0 = 1.2 (engine 1.05-1.35 per shop)
+	|
+
+Returns policy = 0
+	~	dmnl
+	~	WHAT-IF (B5): 1 = brand takes back expired kirana stock
+	|
+
+Returns caution bonus = 0.15
+	~	dmnl
+	~	[engine]
+	|
+
+Late raise = 0.09
+	~	dmnl
+	~	[engine] R2: +0.15 @0.6
+	|
+
+Rationing raise = 0.045
+	~	dmnl
+	~	[assumed] R11: +0.15 @0.3
+	|
+
+Waste cut = 0.025
+	~	dmnl
+	~	[engine] R6: -0.05 @0.5
+	|
+
+Heavy waste share = 0.1
+	~	dmnl
+	~	[engine] R6
+	|
+
+Caution decay = 0.1
+	~	1/Day
+	~	[engine] R5: k = base + 0.9 (k - base)
+	|
+
+Hub waste share[Hub] = SUM(Kirana waste[Hub,Product!]) / MAX(1, SUM(Kirana shelf stock[Hub,Product!] / One day + Kirana deliveries[Hub,Product!]))
+	~	dmnl
+	~	waste over units held
+	|
+
+Caution raise[Hub] = (Late deliveries[Hub] * Late raise + Rationing raise * IF THEN ELSE(Hub fill share[Hub] < 0.999, 1, 0) * (1 - Hub failed[Hub])) / One day
+	~	1/Day
+	~	R2 late vans and R11 padding after rationing (expected values)
+	|
+
+Caution cut[Hub] = Waste cut * MIN(1, Hub waste share[Hub] / Heavy waste share) / One day
+	~	1/Day
+	~	R6
+	|
+
+Caution drift[Hub] = (Caution[Hub] - Base caution - Returns caution bonus * Returns policy) * Caution decay
+	~	1/Day
+	~	R5
+	|
+
+Caution[Hub] = INTEG(Caution raise[Hub] - Caution cut[Hub] - Caution drift[Hub], Base caution)
+	~	dmnl
+	~	shopkeeper over-order factor k
+	|
+
+Hub kirana fill[Hub] = SUM(Kirana sales[Hub,Product!]) / MAX(1, SUM(Kirana demand[Hub,Product!]))
+	~	dmnl
+	~	H4
+	|
+
+Reference app demand[Hub,Product] = Native app households[Hub] * Per household units[Product]
+	~	units/Day
+	~	
+	|
+
+Spill share = 0.3
+	~	dmnl
+	~	[plan] R4: a kirana customer who finds nothing tries the app @0.3
+	|
+
+Dark store room = 0.9
+	~	Day
+	~	[engine] store room 0.9 day
+	|
+
+Dark store cover = 1.3
+	~	Day
+	~	[engine] Q4
+	|
+
+Dark store smoothing time = 2
+	~	Day
+	~	[engine] weight 0.5
+	|
+
+Heat hours beyond backup = 1.333
+	~	hour
+	~	[derived] mean of max(0, h - 4) for h uniform 2-8 (4 h backup, Q5)
+	|
+
+App demand[Hub,Product] = App households[Hub] * Per household units[Product] * Demand multiplier[Product]
+	~	units/Day
+	~	H0
+	|
+
+Dark store demand[Hub,Product] = App demand[Hub,Product] + Spill share * Kirana lost sales[Hub,Product]
+	~	units/Day
+	~	Q2: app customers plus kirana spill in the same hub
+	|
+
+Dark store drop room[Hub,Product] = (MAX(0, Dark store room * Reference app demand[Hub,Product] - Dark store stock[Hub,Product]) + MIN(Dark store room * Reference app demand[Hub,Product], Morning share[Product] * Dark store demand[Hub,Product] * One day)) / One day
+	~	units/Day
+	~	P4: dawn and after-cut drops sized to free space
+	|
+
+Dark store deliveries[Hub,Product] = MIN(Dark store request[Hub,Product] * Dark store fill rate[Product], Dark store drop room[Hub,Product])
+	~	units/Day
+	~	Q1: what does not fit never leaves the plant
+	|
+
+Dark store sales[Hub,Product] = MIN(Dark store demand[Hub,Product], (Dark store stock[Hub,Product] + Dark store deliveries[Hub,Product] * One day) / One day)
+	~	units/Day
+	~	Q2
+	|
+
+Dark store lost sales[Hub,Product] = Dark store demand[Hub,Product] - Dark store sales[Hub,Product]
+	~	units/Day
+	~	
+	|
+
+Dark store left[Hub,Product] = Dark store stock[Hub,Product] + (Dark store deliveries[Hub,Product] - Dark store sales[Hub,Product]) * One day
+	~	units
+	~	
+	|
+
+Expiry exponent = 3
+	~	dmnl
+	~	[assumed] fitted form of expiry for aggregate stocks without an ageing chain
+	|
+
+Dark store waste[Hub,Product] = Dark store left[Hub,Product] * MIN(1, Spoil per 4 hours[Product] * Power cut share[Hub] * Heat wave * Heat hours beyond backup / Four hours + MIN(1, (Dark store left[Hub,Product] / (Shelf life[Product] * Reference app demand[Hub,Product] * One day)) ^ Expiry exponent) / Shelf life[Product] * One day) / One day
+	~	units/Day
+	~	Q3 expiry plus Q5 cuts beyond the 4 h backup
+	|
+
+Dark store stock[Hub,Product] = INTEG(Dark store deliveries[Hub,Product] - Dark store sales[Hub,Product] - Dark store waste[Hub,Product], 0.5 * Reference app demand[Hub,Product] * One day)
+	~	units
+	~	6 dark-store actors per hub
+	|
+
+Dark store smoothed demand[Hub,Product] = SMOOTHI(Dark store demand[Hub,Product], Dark store smoothing time, Reference app demand[Hub,Product])
+	~	units/Day
+	~	Q4 sees true demand
+	|
+
+Dark store orders[Hub,Product] = MAX(0, Dark store cover * Dark store smoothed demand[Hub,Product] - (Dark store left[Hub,Product] - Dark store waste[Hub,Product] * One day)) / One day
+	~	units/Day
+	~	Q4
+	|
+
+Reference modern trade demand[Product] = Supermarket households * Per household units[Product]
+	~	units/Day
+	~	
+	|
+
+Modern trade demand[Product] = Reference modern trade demand[Product] * Demand multiplier[Product]
+	~	units/Day
+	~	H0
+	|
+
+Modern trade deliveries[Product] = Modern trade request[Product] * Modern trade fill rate[Product]
+	~	units/Day
+	~	M1
+	|
+
+Shelf release = 0.85
+	~	dmnl
+	~	[engine] M2: share of warehouse stock moved to shelves each day
+	|
+
+Modern trade sales[Product] = MIN(Modern trade demand[Product], (Modern trade stock[Product] + Modern trade deliveries[Product] * One day) * Shelf release / One day)
+	~	units/Day
+	~	M3
+	|
+
+Modern trade lost sales[Product] = Modern trade demand[Product] - Modern trade sales[Product]
+	~	units/Day
+	~	
+	|
+
+Modern trade left[Product] = Modern trade stock[Product] + (Modern trade deliveries[Product] - Modern trade sales[Product]) * One day
+	~	units
+	~	
+	|
+
+Modern trade waste[Product] = Modern trade left[Product] * MIN(1, (Modern trade left[Product] / (Shelf life[Product] * Reference modern trade demand[Product] * One day)) ^ Expiry exponent) / Shelf life[Product]
+	~	units/Day
+	~	M4: returned to the brand and credited
+	|
+
+Modern trade stock[Product] = INTEG(Modern trade deliveries[Product] - Modern trade sales[Product] - Modern trade waste[Product], Reference modern trade demand[Product] * One day)
+	~	units
+	~	warehouse plus 4 supermarket actors
+	|
+
+Modern trade smoothing time = 3.33
+	~	Day
+	~	[engine] weight 0.3
+	|
+
+Modern trade cover = 1.3
+	~	Day
+	~	[engine] M5
+	|
+
+Modern trade smoothed sales[Product] = SMOOTHI(Modern trade sales[Product] + 0.8 * Modern trade lost sales[Product], Modern trade smoothing time, Reference modern trade demand[Product])
+	~	units/Day
+	~	M5 sees sales and 80% of lost
+	|
+
+Modern trade orders[Product] = MAX(0, Modern trade cover * Modern trade smoothed sales[Product] - (Modern trade left[Product] - Modern trade waste[Product] * One day)) / One day
+	~	units/Day
+	~	M5
+	|
+
+Units per visit = 1.1
+	~	units/household
+	~	[plan] H1: a disappointed visit is 1.1 units
+	|
+
+To app chance = 0.004
+	~	dmnl
+	~	[engine] H2
+	|
+
+To rival chance = 0.003
+	~	dmnl
+	~	[plan] H2
+	|
+
+App return chance = 0.002
+	~	dmnl
+	~	[assumed] H3: leaving is faster than coming back
+	|
+
+Winback rate = 0.004
+	~	1/Day
+	~	[engine] H4
+	|
+
+Winback fill = 0.97
+	~	dmnl
+	~	[engine] H4 midpoint
+	|
+
+Winback width = 0.01
+	~	dmnl
+	~	[assumed] H4 smooth step
+	|
+
+Rival return rate = 0.001
+	~	1/Day
+	~	[assumed] H5
+	|
+
+Kirana disappointed visits[Hub] = SUM(Kirana lost sales[Hub,Product!]) / Units per visit
+	~	household/Day
+	~	H1
+	|
+
+App disappointed visits[Hub] = SUM(Dark store lost sales[Hub,Product!] * App demand[Hub,Product!] / MAX(1, Dark store demand[Hub,Product!])) / Units per visit
+	~	household/Day
+	~	H1: only app households' own lost visits (spill is already lost at the kirana)
+	|
+
+Shift to apps[Hub] = Kirana disappointed visits[Hub] * To app chance
+	~	household/Day
+	~	H2
+	|
+
+Switching to rival[Hub] = Kirana disappointed visits[Hub] * To rival chance * (1 + Rival promotion)
+	~	household/Day
+	~	H2
+	|
+
+Winback strength[Hub] = 1 / (1 + EXP(-(Hub kirana fill[Hub] - Winback fill) / Winback width))
+	~	dmnl
+	~	H4: half-strength at 97% fill
+	|
+
+Drift back to kiranas[Hub] = App disappointed visits[Hub] * App return chance + MAX(0, App households[Hub] - Native app households[Hub]) * Winback rate * Winback strength[Hub]
+	~	household/Day
+	~	H3 and H4
+	|
+
+Rival return[Hub] = Rival households[Hub] * Rival return rate
+	~	household/Day
+	~	H5
+	|
+
+Loyal households[Hub] = INTEG(Drift back to kiranas[Hub] + Rival return[Hub] - Shift to apps[Hub] - Switching to rival[Hub], Initial kirana households * Hub share[Hub])
+	~	household
+	~	kirana households by hub
+	|
+
+App households[Hub] = INTEG(Shift to apps[Hub] - Drift back to kiranas[Hub], Native app households[Hub])
+	~	household
+	~	app households by hub
+	|
+
+Rival households[Hub] = INTEG(Switching to rival[Hub] - Rival return[Hub], 0)
+	~	household
+	~	households lost to the rival by hub
+	|
+
+Reefer fleet = 28
+	~	truck
+	~	[team figure] T1
+	|
+
+Reefer load = 2500
+	~	units/truck/Day
+	~	[plan] one trip a day, 2,500 model units a load
+	|
+
+Ordinary truck capacity = 8000
+	~	units/Day
+	~	[assumed] T4
+	|
+
+Repair time = 5
+	~	Day
+	~	[assumed] T3
+	|
+
+Reefer failures = Working reefers * Reefer failure rate
+	~	truck/Day
+	~	T2
+	|
+
+Reefer repairs = Broken reefers / Repair time
+	~	truck/Day
+	~	T3
+	|
+
+Working reefers = INTEG(Reefer repairs - Reefer failures, Reefer fleet)
+	~	truck
+	~	
+	|
+
+Broken reefers = INTEG(Reefer failures - Reefer repairs, 0)
+	~	truck
+	~	
+	|
+
+Mumbai allocated[Product] = Mumbai request[Product] * Mumbai fill rate[Product]
+	~	units/Day
+	~	P3
+	|
+
+Truck capacity = Working reefers * Reefer load + Ordinary truck capacity
+	~	units/Day
+	~	T1, T4: beyond this, loads wait at the plant
+	|
+
+Truck share = MIN(1, Truck capacity / MAX(1, SUM(Mumbai allocated[Product!])))
+	~	dmnl
+	~	
+	|
+
+Mumbai dispatch[Product] = Mumbai allocated[Product] * Truck share
+	~	units/Day
+	~	<Mumbai load> leaving the plant
+	|
+
+Refrigerated share = MIN(1, Working reefers * Reefer load / MAX(1, SUM(Mumbai dispatch[Product!])))
+	~	dmnl
+	~	T4: the rest rides in ordinary trucks
+	|
+
+Old highway cut days = 2
+	~	Day
+	~	[assumed] W3
+	|
+
+Old highway share = 0.6
+	~	dmnl
+	~	[assumed] W1: share of loads the old highway can take
+	|
+
+Route capacity share = IF THEN ELSE(Flood = 0, 1, IF THEN ELSE(Time < Flood start + Old highway cut days, 0, Old highway share))
+	~	dmnl
+	~	W1, W3: expressway, else old highway at 60%, else nothing moves
+	|
+
+Held load spoilage rate = 0.08
+	~	1/Day
+	~	[assumed] W1
+	|
+
+Mumbai arrivals[Product] = In transit to Mumbai[Product] * Route capacity share / One day
+	~	units/Day
+	~	W2: shelved the next morning
+	|
+
+Held load spoilage[Product] = In transit to Mumbai[Product] * (1 - Route capacity share) * Held load spoilage rate
+	~	units/Day
+	~	W1: loads waiting for the road
+	|
+
+Reference Mumbai demand[Product] = Initial Mumbai households * Per household units[Product]
+	~	units/Day
+	~	
+	|
+
+In transit to Mumbai[Product] = INTEG(Mumbai dispatch[Product] - Mumbai arrivals[Product] - Held load spoilage[Product], Reference Mumbai demand[Product] * One day)
+	~	units
+	~	loaded trucks on the road or held at the plant
+	|
+
+Drive time = IF THEN ELSE(Flood = 0, 0.15, 0.25)
+	~	Day
+	~	[plan] expressway 3-4 h, old highway 5-6 h
+	|
+
+Days held[Product] = MIN(7, MAX(0, In transit to Mumbai[Product] / MAX(1, Mumbai arrivals[Product] * One day) - 1)) * One day
+	~	Day
+	~	average wait of a load held by a flood
+	|
+
+Age at dispatch = 1
+	~	Day
+	~	[plan] W2: made the day before
+	|
+
+Unrefrigerated life loss = 1
+	~	Day
+	~	[assumed] T4
+	|
+
+Age on arrival[Product] = Age at dispatch + Drive time + Days held[Product] + Unrefrigerated life loss * (1 - Refrigerated share)
+	~	Day
+	~	W2
+	|
+
+Mumbai shelf life left[Product] = MAX(0.5, Shelf life[Product] - Age on arrival[Product])
+	~	Day
+	~	
+	|
+
+Initial Mumbai households = 76100
+	~	household
+	~	[team figure] 761,000 real from 3.5 lakh L a day
+	|
+
+Mumbai heat damping = 0.5
+	~	dmnl
+	~	[assumed] X2: half of Pune's heat and festival swing
+	|
+
+Mumbai demand[Product] = Mumbai loyal households * Per household units[Product] * (1 + Mumbai heat damping * (Demand multiplier[Product] - 1))
+	~	units/Day
+	~	X2
+	|
+
+Mumbai sales[Product] = MIN(Mumbai demand[Product], (Mumbai shelf[Product] + Mumbai arrivals[Product] * One day) / One day)
+	~	units/Day
+	~	X2
+	|
+
+Mumbai lost sales[Product] = Mumbai demand[Product] - Mumbai sales[Product]
+	~	units/Day
+	~	X2
+	|
+
+Mumbai left[Product] = Mumbai shelf[Product] + (Mumbai arrivals[Product] - Mumbai sales[Product]) * One day
+	~	units
+	~	
+	|
+
+Mumbai waste[Product] = Mumbai left[Product] * MIN(1, (Mumbai left[Product] / (Mumbai shelf life left[Product] * Reference Mumbai demand[Product] * One day)) ^ Expiry exponent) / Mumbai shelf life left[Product]
+	~	units/Day
+	~	X3: older arrivals expire sooner
+	|
+
+Mumbai shelf[Product] = INTEG(Mumbai arrivals[Product] - Mumbai sales[Product] - Mumbai waste[Product], 0.3 * Reference Mumbai demand[Product] * One day)
+	~	units
+	~	Mumbai retail stock, one aggregate
+	|
+
+Mumbai cover = 1.3
+	~	Day
+	~	[plan] X4
+	|
+
+Mumbai road days = 1
+	~	Day
+	~	a load ordered tonight is on the road a day before it is shelved
+	|
+
+Mumbai counts road stock = 1
+	~	dmnl
+	~	1 = Mumbai's order counts loads already on the road (final rule); 0 = the shelf-only rule, kept to show its oscillation
+	|
+
+Mumbai smoothed demand[Product] = SMOOTHI(Mumbai demand[Product], 2, Reference Mumbai demand[Product])
+	~	units/Day
+	~	X4
+	|
+
+Mumbai orders[Product] = MAX(0, (Mumbai cover + Mumbai road days * Mumbai counts road stock) * Mumbai smoothed demand[Product] - (Mumbai left[Product] - Mumbai waste[Product] * One day) - Mumbai counts road stock * (In transit to Mumbai[Product] + (Mumbai dispatch[Product] - Mumbai arrivals[Product] - Held load spoilage[Product]) * One day)) / One day
+	~	units/Day
+	~	X4: cover 1.3 days on the shelf plus the day on the road, net of shelf and road stock
+	|
+
+To rival chance Mumbai = 0.0045
+	~	dmnl
+	~	[assumed] X3, faster than Pune
+	|
+
+To loose milk chance = 0.001
+	~	dmnl
+	~	[assumed] X3
+	|
+
+Loose milk return rate = 0.001
+	~	1/Day
+	~	[assumed] X3
+	|
+
+Mumbai disappointed visits = SUM(Mumbai lost sales[Product!]) / Units per visit
+	~	household/Day
+	~	X3
+	|
+
+Mumbai switching to rival = Mumbai disappointed visits * To rival chance Mumbai * (1 + Rival promotion)
+	~	household/Day
+	~	X3
+	|
+
+Mumbai switching to loose milk = Mumbai disappointed visits * To loose milk chance
+	~	household/Day
+	~	X3
+	|
+
+Mumbai rival return = Mumbai rival households * Rival return rate
+	~	household/Day
+	~	X3
+	|
+
+Loose milk return = Mumbai loose milk households * Loose milk return rate
+	~	household/Day
+	~	X3
+	|
+
+Mumbai loyal households = INTEG(Mumbai rival return + Loose milk return - Mumbai switching to rival - Mumbai switching to loose milk, Initial Mumbai households)
+	~	household
+	~	
+	|
+
+Mumbai rival households = INTEG(Mumbai switching to rival - Mumbai rival return, 0)
+	~	household
+	~	
+	|
+
+Mumbai loose milk households = INTEG(Mumbai switching to loose milk - Loose milk return, 0)
+	~	household
+	~	our households lost to loose milk
+	|
+
+Wholesale price[Product] = 297.5, 283.1
+	~	rupees/units
+	~	[engine] 85% of MRP x 10 packs (curd 35; other unit-weighted 30, 90, 58)
+	|
+
+Processing cost[Product] = 50, 34.66
+	~	rupees/units
+	~	[engine] x 10 packs
+	|
+
+Milk cost = 400
+	~	rupees/litre
+	~	[engine] 40 a real litre; one model litre is 10 real litres
+	|
+
+Kirana routes per hub = 22
+	~	dmnl
+	~	[assumed] 110 routes, 5,000 packs a van
+	|
+
+Route trip cost = 1800
+	~	rupees/Day
+	~	[engine] a route a drop
+	|
+
+Dark store trip cost = 72000
+	~	rupees/Day
+	~	[engine] 30 van runs x 2 drops x 1,200
+	|
+
+Modern trade trip cost = 3000
+	~	rupees/Day
+	~	[engine]
+	|
+
+Reefer trip cost = 15000
+	~	rupees/truck
+	~	[assumed] a trip
+	|
+
+Ordinary trip cost = 10000
+	~	rupees/truck
+	~	[assumed] a trip
+	|
+
+Battery fridge cost = 23
+	~	rupees/Day
+	~	[engine] a shop a day
+	|
+
+Real shops = 4800
+	~	dmnl
+	~	
+	|
+
+Holding cost = 0.5
+	~	rupees/units/Day
+	~	[engine] 0.05 a pack x 10
+	|
+
+Opening cash = 50000000
+	~	rupees
+	~	[assumed]
+	|
+
+Kirana expired total[Product] = SUM(Kirana expired[Hub!,Product])
+	~	units/Day
+	~	
+	|
+
+Pune deliveries total[Product] = SUM(Kirana deliveries[Hub!,Product]) + SUM(Dark store deliveries[Hub!,Product]) + Modern trade deliveries[Product]
+	~	units/Day
+	~	
+	|
+
+Returns credit = SUM(Wholesale price[Product!] * (Returns policy * Kirana expired total[Product!] + Modern trade waste[Product!]))
+	~	rupees/Day
+	~	P6
+	|
+
+Revenue = SUM(Wholesale price[Product!] * (Pune deliveries total[Product!] + Mumbai arrivals[Product!])) - Returns credit
+	~	rupees/Day
+	~	P7: wholesale sales booked on delivery
+	|
+
+Reefer trips = MIN(SUM(Mumbai dispatch[Product!]), Working reefers * Reefer load) / Reefer load
+	~	truck/Day
+	~	
+	|
+
+Ordinary trips = MAX(0, SUM(Mumbai dispatch[Product!]) - Working reefers * Reefer load) / Reefer load
+	~	truck/Day
+	~	
+	|
+
+Operating cost = SUM(Production[Product!] * (Milk per unit[Product!] * Milk cost + Processing cost[Product!])) + Kirana routes per hub * Route trip cost * SUM((1 + Second drop on[Hub!]) * (1 - Hub failed[Hub!])) + Dark store trip cost + Modern trade trip cost + Reefer trips * Reefer trip cost + Ordinary trips * Ordinary trip cost + Battery fridge share * Real shops * Battery fridge cost + Holding cost * SUM(Plant stock[Product!])
+	~	rupees/Day
+	~	P7
+	|
+
+Cash = INTEG(Revenue - Operating cost, Opening cash)
+	~	rupees
+	~	money on hand (real rupees)
+	|
+
+Gross margin[Product] = Wholesale price[Product] - Milk per unit[Product] * Milk cost - Processing cost[Product]
+	~	rupees/units
+	~	lambda_p in the reward
+	|
+
+All lost sales[Product] = (1 - Spill share) * SUM(Kirana lost sales[Hub!,Product]) + SUM(Dark store lost sales[Hub!,Product]) + Modern trade lost sales[Product] + Mumbai lost sales[Product]
+	~	units/Day
+	~	
+	|
+
+Reward rate = Revenue - Operating cost - SUM(Gross margin[Product!] * All lost sales[Product!])
+	~	rupees/Day
+	~	the learner's reward per day: profit minus lambda_p x lost units
+	|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 364
+	~	Day
+	~	One 364-day year, day 0 a Monday in the flush season.
+	|
+
+INITIAL TIME  = 0
+	~	Day
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  =
+        TIME STEP
+	~	Day [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Day [0,?]
+	~	One day: the engine's daily cycle (19 ticks) is one step here.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*Dairy stock and flow
+$192-192-192,0,Times New Roman|12||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,100,0
+10,1,Collection shortfall,648,221,48,29,3,3,0,0,0,0,0,0
+10,2,Powder stock,648,520,48,29,3,3,0,0,0,0,0,0
+10,3,Working reefers,3038,221,55,49,3,3,0,0,0,0,0,0
+10,4,Broken reefers,3578,221,55,49,3,3,0,0,0,0,0,0
+10,5,In transit to Mumbai,1485,832,52,31,3,3,0,0,0,0,0,0
+10,6,Mumbai shelf,2106,832,48,31,3,3,0,0,0,0,0,0
+10,7,Mumbai loose milk households,4388,221,60,39,3,3,0,0,0,0,0,0
+10,8,Mumbai loyal households,4388,728,60,49,3,3,0,0,0,0,0,0
+10,9,Mumbai rival households,4995,728,60,49,3,3,0,0,0,0,0,0
+10,10,Plant stock,1485,1365,120,34,3,3,0,0,0,0,0,0
+10,11,Kirana stock age 1,2106,1365,48,31,3,3,0,0,0,0,0,0
+10,12,Kirana stock age 2,2632,1365,48,31,3,3,0,0,0,0,0,0
+10,13,Kirana stock age 3,3159,1365,48,31,3,3,0,0,0,0,0,0
+10,14,Kirana stock age 4,3686,1365,48,31,3,3,0,0,0,0,0,0
+10,15,Loyal households,4388,1365,60,49,3,3,0,0,0,0,0,0
+10,16,App households,4995,1365,60,49,3,3,0,0,0,0,0,0
+10,17,Rival households,4388,1924,60,39,3,3,0,0,0,0,0,0
+10,18,Dark store stock,1390,1846,48,31,3,3,0,0,0,0,0,0
+10,19,Modern trade stock,1586,1846,48,31,3,3,0,0,0,0,0,0
+10,20,Caution,2902,2210,48,31,3,3,0,0,0,0,0,0
+10,21,Cash,648,2535,48,31,3,3,0,0,0,0,0,0
+12,22,48,230,221,10,8,0,3,0,0,-1,0,0,0
+1,23,25,1,4,0,0,22,0,0,0,-1--1--1,,1|(526,221)|
+1,24,25,22,100,0,0,22,0,0,0,-1--1--1,,1|(317,221)|
+11,25,48,405,221,6,8,34,3,0,0,1,0,0,0
+10,26,Flood collection hit,405,245,60,12,40,3,0,0,-1,0,0,0
+12,27,48,1066,221,10,8,0,3,0,0,-1,0,0,0
+1,28,30,27,4,0,0,22,0,0,0,-1--1--1,,1|(978,221)|
+1,29,30,1,100,0,0,22,0,0,0,-1--1--1,,1|(769,221)|
+11,30,48,891,221,6,8,34,3,0,0,1,0,0,0
+10,31,Collection recovery,891,245,60,12,40,3,0,0,-1,0,0,0
+12,32,48,230,520,10,8,0,3,0,0,-1,0,0,0
+1,33,35,2,4,0,0,22,0,0,0,-1--1--1,,1|(526,520)|
+1,34,35,32,100,0,0,22,0,0,0,-1--1--1,,1|(317,520)|
+11,35,48,405,520,6,8,34,3,0,0,1,0,0,0
+10,36,Powder dried,405,544,60,12,40,3,0,0,-1,0,0,0
+12,37,48,1066,520,10,8,0,3,0,0,-1,0,0,0
+1,38,40,37,4,0,0,22,0,0,0,-1--1--1,,1|(978,520)|
+1,39,40,2,100,0,0,22,0,0,0,-1--1--1,,1|(769,520)|
+11,40,48,891,520,6,8,34,3,0,0,1,0,0,0
+10,41,Powder reconstituted,891,544,60,12,40,3,0,0,-1,0,0,0
+12,42,48,972,1365,10,8,0,3,0,0,-1,0,0,0
+1,43,45,10,4,0,0,22,0,0,0,-1--1--1,,1|(1329,1365)|
+1,44,45,42,100,0,0,22,0,0,0,-1--1--1,,1|(1073,1365)|
+11,45,48,1174,1365,6,8,34,3,0,0,1,0,0,0
+10,46,Production,1174,1389,60,12,40,3,0,0,-1,0,0,0
+12,47,48,1586,1092,10,8,0,3,0,0,-1,0,0,0
+1,48,50,47,4,0,0,22,0,0,0,-1--1--1,,1|(1586,1144)|
+1,49,50,10,100,0,0,22,0,0,0,-1--1--1,,1|(1586,1280)|
+11,50,48,1586,1196,6,8,34,3,0,0,1,0,0,0
+10,51,Plant waste,1655,1196,60,12,40,3,0,0,-1,0,0,0
+1,52,54,5,4,0,0,22,0,0,0,-1--1--1,,1|(1485,968)|
+1,53,54,10,100,0,0,22,0,0,0,-1--1--1,,1|(1485,1235)|
+11,54,48,1485,1105,6,8,34,3,0,0,1,0,0,0
+10,55,Mumbai dispatch,1401,1105,60,12,40,3,0,0,-1,0,0,0
+1,56,58,11,4,0,0,22,0,0,0,-1--1--1,,1|(1951,1365)|
+1,57,58,10,100,0,0,22,0,0,0,-1--1--1,,1|(1640,1365)|
+11,58,48,1796,1365,6,8,34,3,0,0,1,0,0,0
+10,59,Kirana deliveries,1796,1389,60,12,40,3,0,0,-1,0,0,0
+1,60,62,18,4,0,0,22,0,0,0,-1--1--1,,1|(1390,1729)|
+1,61,62,10,100,0,0,22,0,0,0,-1--1--1,,1|(1390,1488)|
+11,62,48,1390,1612,6,8,34,3,0,0,1,0,0,0
+10,63,Dark store deliveries,1306,1612,60,12,40,3,0,0,-1,0,0,0
+1,64,66,19,4,0,0,22,0,0,0,-1--1--1,,1|(1586,1729)|
+1,65,66,10,100,0,0,22,0,0,0,-1--1--1,,1|(1586,1488)|
+11,66,48,1586,1612,6,8,34,3,0,0,1,0,0,0
+10,67,Modern trade deliveries,1670,1612,60,12,40,3,0,0,-1,0,0,0
+12,68,48,1485,520,10,8,0,3,0,0,-1,0,0,0
+1,69,71,68,4,0,0,22,0,0,0,-1--1--1,,1|(1485,585)|
+1,70,71,5,100,0,0,22,0,0,0,-1--1--1,,1|(1485,741)|
+11,71,48,1485,650,6,8,34,3,0,0,1,0,0,0
+10,72,Held load spoilage,1569,650,60,12,40,3,0,0,-1,0,0,0
+1,73,75,6,4,0,0,22,0,0,0,-1--1--1,,1|(1951,832)|
+1,74,75,5,100,0,0,22,0,0,0,-1--1--1,,1|(1640,832)|
+11,75,48,1796,832,6,8,34,3,0,0,1,0,0,0
+10,76,Mumbai arrivals,1796,856,60,12,40,3,0,0,-1,0,0,0
+12,77,48,2606,832,10,8,0,3,0,0,-1,0,0,0
+1,78,80,77,4,0,0,22,0,0,0,-1--1--1,,1|(2511,832)|
+1,79,80,6,100,0,0,22,0,0,0,-1--1--1,,1|(2261,832)|
+11,80,48,2416,832,6,8,34,3,0,0,1,0,0,0
+10,81,Mumbai sales,2416,856,60,12,40,3,0,0,-1,0,0,0
+12,82,48,2106,520,10,8,0,3,0,0,-1,0,0,0
+1,83,85,82,4,0,0,22,0,0,0,-1--1--1,,1|(2106,585)|
+1,84,85,6,100,0,0,22,0,0,0,-1--1--1,,1|(2106,741)|
+11,85,48,2106,650,6,8,34,3,0,0,1,0,0,0
+10,86,Mumbai waste,2175,650,60,12,40,3,0,0,-1,0,0,0
+12,87,48,2106,1703,10,8,0,3,0,0,-1,0,0,0
+1,88,90,87,4,0,0,22,0,0,0,-1--1--1,,1|(2106,1631)|
+1,89,90,11,100,0,0,22,0,0,0,-1--1--1,,1|(2106,1462)|
+11,90,48,2106,1560,6,8,34,3,0,0,1,0,0,0
+10,91,Kirana sales age 1,2190,1560,60,12,40,3,0,0,-1,0,0,0
+12,92,48,2106,1027,10,8,0,3,0,0,-1,0,0,0
+1,93,95,92,4,0,0,22,0,0,0,-1--1--1,,1|(2106,1098)|
+1,94,95,11,100,0,0,22,0,0,0,-1--1--1,,1|(2106,1267)|
+11,95,48,2106,1170,6,8,34,3,0,0,1,0,0,0
+10,96,Kirana waste age 1,2190,1170,60,12,40,3,0,0,-1,0,0,0
+1,97,99,12,4,0,0,22,0,0,0,-1--1--1,,1|(2500,1365)|
+1,98,99,11,100,0,0,22,0,0,0,-1--1--1,,1|(2237,1365)|
+11,99,48,2369,1365,6,8,34,3,0,0,1,0,0,0
+10,100,Ageing 1 to 2,2369,1389,60,12,40,3,0,0,-1,0,0,0
+12,101,48,2632,1703,10,8,0,3,0,0,-1,0,0,0
+1,102,104,101,4,0,0,22,0,0,0,-1--1--1,,1|(2632,1631)|
+1,103,104,12,100,0,0,22,0,0,0,-1--1--1,,1|(2632,1462)|
+11,104,48,2632,1560,6,8,34,3,0,0,1,0,0,0
+10,105,Kirana sales age 2,2716,1560,60,12,40,3,0,0,-1,0,0,0
+12,106,48,2632,1027,10,8,0,3,0,0,-1,0,0,0
+1,107,109,106,4,0,0,22,0,0,0,-1--1--1,,1|(2632,1098)|
+1,108,109,12,100,0,0,22,0,0,0,-1--1--1,,1|(2632,1267)|
+11,109,48,2632,1170,6,8,34,3,0,0,1,0,0,0
+10,110,Kirana waste age 2,2716,1170,60,12,40,3,0,0,-1,0,0,0
+1,111,113,13,4,0,0,22,0,0,0,-1--1--1,,1|(3027,1365)|
+1,112,113,12,100,0,0,22,0,0,0,-1--1--1,,1|(2764,1365)|
+11,113,48,2896,1365,6,8,34,3,0,0,1,0,0,0
+10,114,Ageing 2 to 3,2896,1389,60,12,40,3,0,0,-1,0,0,0
+12,115,48,3159,1703,10,8,0,3,0,0,-1,0,0,0
+1,116,118,115,4,0,0,22,0,0,0,-1--1--1,,1|(3159,1631)|
+1,117,118,13,100,0,0,22,0,0,0,-1--1--1,,1|(3159,1462)|
+11,118,48,3159,1560,6,8,34,3,0,0,1,0,0,0
+10,119,Kirana sales age 3,3243,1560,60,12,40,3,0,0,-1,0,0,0
+12,120,48,3159,1027,10,8,0,3,0,0,-1,0,0,0
+1,121,123,120,4,0,0,22,0,0,0,-1--1--1,,1|(3159,1098)|
+1,122,123,13,100,0,0,22,0,0,0,-1--1--1,,1|(3159,1267)|
+11,123,48,3159,1170,6,8,34,3,0,0,1,0,0,0
+10,124,Kirana waste age 3,3243,1170,60,12,40,3,0,0,-1,0,0,0
+1,125,127,14,4,0,0,22,0,0,0,-1--1--1,,1|(3554,1365)|
+1,126,127,13,100,0,0,22,0,0,0,-1--1--1,,1|(3290,1365)|
+11,127,48,3422,1365,6,8,34,3,0,0,1,0,0,0
+10,128,Ageing 3 to 4,3422,1389,60,12,40,3,0,0,-1,0,0,0
+12,129,48,3686,1703,10,8,0,3,0,0,-1,0,0,0
+1,130,132,129,4,0,0,22,0,0,0,-1--1--1,,1|(3686,1631)|
+1,131,132,14,100,0,0,22,0,0,0,-1--1--1,,1|(3686,1462)|
+11,132,48,3686,1560,6,8,34,3,0,0,1,0,0,0
+10,133,Kirana sales age 4,3770,1560,60,12,40,3,0,0,-1,0,0,0
+12,134,48,3686,1027,10,8,0,3,0,0,-1,0,0,0
+1,135,137,134,4,0,0,22,0,0,0,-1--1--1,,1|(3686,1098)|
+1,136,137,14,100,0,0,22,0,0,0,-1--1--1,,1|(3686,1267)|
+11,137,48,3686,1170,6,8,34,3,0,0,1,0,0,0
+10,138,Kirana waste age 4,3770,1170,60,12,40,3,0,0,-1,0,0,0
+12,139,48,972,1846,10,8,0,3,0,0,-1,0,0,0
+1,140,142,139,4,0,0,22,0,0,0,-1--1--1,,1|(1060,1846)|
+1,141,142,18,100,0,0,22,0,0,0,-1--1--1,,1|(1269,1846)|
+11,142,48,1148,1846,6,8,34,3,0,0,1,0,0,0
+10,143,Dark store sales,1148,1870,60,12,40,3,0,0,-1,0,0,0
+12,144,48,1390,2184,10,8,0,3,0,0,-1,0,0,0
+1,145,147,144,4,0,0,22,0,0,0,-1--1--1,,1|(1390,2112)|
+1,146,147,18,100,0,0,22,0,0,0,-1--1--1,,1|(1390,1943)|
+11,147,48,1390,2041,6,8,34,3,0,0,1,0,0,0
+10,148,Dark store waste,1306,2041,60,12,40,3,0,0,-1,0,0,0
+12,149,48,2012,1846,10,8,0,3,0,0,-1,0,0,0
+1,150,152,149,4,0,0,22,0,0,0,-1--1--1,,1|(1924,1846)|
+1,151,152,19,100,0,0,22,0,0,0,-1--1--1,,1|(1711,1846)|
+11,152,48,1836,1846,6,8,34,3,0,0,1,0,0,0
+10,153,Modern trade sales,1836,1870,60,12,40,3,0,0,-1,0,0,0
+12,154,48,1586,2184,10,8,0,3,0,0,-1,0,0,0
+1,155,157,154,4,0,0,22,0,0,0,-1--1--1,,1|(1586,2112)|
+1,156,157,19,100,0,0,22,0,0,0,-1--1--1,,1|(1586,1943)|
+11,157,48,1586,2041,6,8,34,3,0,0,1,0,0,0
+10,158,Modern trade waste,1670,2041,60,12,40,3,0,0,-1,0,0,0
+12,159,48,2511,2210,10,8,0,3,0,0,-1,0,0,0
+1,160,162,20,4,0,0,22,0,0,0,-1--1--1,,1|(2794,2210)|
+1,161,162,159,100,0,0,22,0,0,0,-1--1--1,,1|(2598,2210)|
+11,162,48,2686,2210,6,8,34,3,0,0,1,0,0,0
+10,163,Caution raise,2686,2234,60,12,40,3,0,0,-1,0,0,0
+12,164,48,3294,2210,10,8,0,3,0,0,-1,0,0,0
+1,165,167,164,4,0,0,22,0,0,0,-1--1--1,,1|(3206,2210)|
+1,166,167,20,100,0,0,22,0,0,0,-1--1--1,,1|(3010,2210)|
+11,167,48,3118,2210,6,8,34,3,0,0,1,0,0,0
+10,168,Caution cut,3118,2234,60,12,40,3,0,0,-1,0,0,0
+12,169,48,2902,2535,10,8,0,3,0,0,-1,0,0,0
+1,170,172,169,4,0,0,22,0,0,0,-1--1--1,,1|(2902,2463)|
+1,171,172,20,100,0,0,22,0,0,0,-1--1--1,,1|(2902,2301)|
+11,172,48,2902,2392,6,8,34,3,0,0,1,0,0,0
+10,173,Caution drift,2971,2392,60,12,40,3,0,0,-1,0,0,0
+1,174,176,16,4,0,0,22,0,0,0,-1--1--1,,1|(4843,1339)|
+1,175,176,15,100,0,0,22,0,0,0,-1--1--1,,1|(4539,1339)|
+11,176,48,4691,1339,6,8,34,3,0,0,1,0,0,0
+10,177,Shift to apps,4691,1315,60,12,40,3,0,0,-1,0,0,0
+1,178,180,15,4,0,0,22,0,0,0,-1--1--1,,1|(4539,1398)|
+1,179,180,16,100,0,0,22,0,0,0,-1--1--1,,1|(4843,1398)|
+11,180,48,4691,1398,6,8,34,3,0,0,1,0,0,0
+10,181,Drift back to kiranas,4691,1422,60,12,40,3,0,0,-1,0,0,0
+1,182,184,17,4,0,0,22,0,0,0,-1--1--1,,1|(4347,1784)|
+1,183,184,15,100,0,0,22,0,0,0,-1--1--1,,1|(4347,1504)|
+11,184,48,4347,1644,6,8,34,3,0,0,1,0,0,0
+10,185,Switching to rival,4263,1644,60,12,40,3,0,0,-1,0,0,0
+1,186,188,15,4,0,0,22,0,0,0,-1--1--1,,1|(4435,1504)|
+1,187,188,17,100,0,0,22,0,0,0,-1--1--1,,1|(4435,1784)|
+11,188,48,4435,1644,6,8,34,3,0,0,1,0,0,0
+10,189,Rival return,4504,1644,60,12,40,3,0,0,-1,0,0,0
+1,190,192,9,4,0,0,22,0,0,0,-1--1--1,,1|(4843,702)|
+1,191,192,8,100,0,0,22,0,0,0,-1--1--1,,1|(4539,702)|
+11,192,48,4691,702,6,8,34,3,0,0,1,0,0,0
+10,193,Mumbai switching to rival,4691,678,60,12,40,3,0,0,-1,0,0,0
+1,194,196,8,4,0,0,22,0,0,0,-1--1--1,,1|(4539,760)|
+1,195,196,9,100,0,0,22,0,0,0,-1--1--1,,1|(4843,760)|
+11,196,48,4691,760,6,8,34,3,0,0,1,0,0,0
+10,197,Mumbai rival return,4691,784,60,12,40,3,0,0,-1,0,0,0
+1,198,200,7,4,0,0,22,0,0,0,-1--1--1,,1|(4347,347)|
+1,199,200,8,100,0,0,22,0,0,0,-1--1--1,,1|(4347,601)|
+11,200,48,4347,474,6,8,34,3,0,0,1,0,0,0
+10,201,Mumbai switching to loose milk,4260,474,60,12,40,3,0,0,-1,0,0,0
+1,202,204,8,4,0,0,22,0,0,0,-1--1--1,,1|(4435,601)|
+1,203,204,7,100,0,0,22,0,0,0,-1--1--1,,1|(4435,347)|
+11,204,48,4435,474,6,8,34,3,0,0,1,0,0,0
+10,205,Loose milk return,4519,474,60,12,40,3,0,0,-1,0,0,0
+1,206,208,4,4,0,0,22,0,0,0,-1--1--1,,1|(3443,195)|
+1,207,208,3,100,0,0,22,0,0,0,-1--1--1,,1|(3173,195)|
+11,208,48,3308,195,6,8,34,3,0,0,1,0,0,0
+10,209,Reefer failures,3308,171,60,12,40,3,0,0,-1,0,0,0
+1,210,212,3,4,0,0,22,0,0,0,-1--1--1,,1|(3173,254)|
+1,211,212,4,100,0,0,22,0,0,0,-1--1--1,,1|(3443,254)|
+11,212,48,3308,254,6,8,34,3,0,0,1,0,0,0
+10,213,Reefer repairs,3308,278,60,12,40,3,0,0,-1,0,0,0
+12,214,48,230,2535,10,8,0,3,0,0,-1,0,0,0
+1,215,217,21,4,0,0,22,0,0,0,-1--1--1,,1|(526,2535)|
+1,216,217,214,100,0,0,22,0,0,0,-1--1--1,,1|(317,2535)|
+11,217,48,405,2535,6,8,34,3,0,0,1,0,0,0
+10,218,Revenue,405,2559,60,12,40,3,0,0,-1,0,0,0
+12,219,48,1066,2535,10,8,0,3,0,0,-1,0,0,0
+1,220,222,219,4,0,0,22,0,0,0,-1--1--1,,1|(978,2535)|
+1,221,222,21,100,0,0,22,0,0,0,-1--1--1,,1|(769,2535)|
+11,222,48,891,2535,6,8,34,3,0,0,1,0,0,0
+10,223,Operating cost,891,2559,60,12,40,3,0,0,-1,0,0,0
+10,224,Milk collected,700,406,46,18,8,3,0,0,0,0,0,0
+10,225,Ordinary trips,1820,1276,46,18,8,3,0,0,0,0,0,0
+10,226,Reefer trips,1820,1218,40,18,8,3,0,0,0,0,0,0
+10,227,Refrigerated share,2240,696,60,18,8,3,0,0,0,0,0,0
+10,228,Truck capacity,3080,116,46,18,8,3,0,0,0,0,0,0
+10,229,Days held,1680,754,40,18,8,3,0,0,0,0,0,0
+10,230,Mumbai orders,1680,928,42,18,8,3,0,0,0,0,0,0
+10,231,Reference Mumbai demand,1960,754,75,26,8,3,0,0,0,0,0,0
+10,232,Mumbai left,1960,870,40,18,8,3,0,0,0,0,0,0
+10,233,Mumbai demand,3360,754,42,18,8,3,0,0,0,0,0,0
+10,234,Available to ship,1400,1276,57,18,8,3,0,0,0,0,0,0
+10,235,Production wanted,1260,1450,57,18,8,3,0,0,0,0,0,0
+10,236,Kirana shelf stock,2940,1450,60,18,8,3,0,0,0,0,0,0
+10,237,Left age 1,2240,1276,40,18,8,3,0,0,0,0,0,0
+10,238,Sales from age 1,2800,1450,53,18,8,3,0,0,0,0,0,0
+10,239,Left age 2,2800,1276,40,18,8,3,0,0,0,0,0,0
+10,240,Left age 3,3220,1450,40,18,8,3,0,0,0,0,0,0
+10,241,Left age 4,3780,1450,40,18,8,3,0,0,0,0,0,0
+10,242,App demand,5040,1450,40,18,8,3,0,0,0,0,0,0
+10,243,Native app households,4900,1450,71,18,8,3,0,0,0,0,0,0
+10,244,Dark store drop room,1260,1740,68,18,8,3,0,0,0,0,0,0
+10,245,Dark store left,1260,1798,50,18,8,3,0,0,0,0,0,0
+10,246,Reference app demand,2240,1798,68,18,8,3,0,0,0,0,0,0
+10,247,Modern trade left,1680,1914,57,18,8,3,0,0,0,0,0,0
+10,248,Reference modern trade demand,1820,1972,75,26,8,3,0,0,0,0,0,0
+10,249,Kirana target stock,2940,2146,64,18,8,3,0,0,0,0,0,0
+10,250,Flood,700,290,40,18,8,3,0,0,0,0,0,0
+10,251,Milk available,840,696,46,18,8,3,0,0,0,0,0,0
+10,252,Milk needed,840,812,40,18,8,3,0,0,0,0,0,0
+10,253,Average production,1400,1218,60,18,8,3,0,0,0,0,0,0
+10,254,Kiranas first,1120,1450,42,18,8,3,0,0,0,0,0,0
+10,255,Milk fill,980,986,40,18,8,3,0,0,0,0,0,0
+10,256,Milk taken by staples,1120,1160,71,18,8,3,0,0,0,0,0,0
+10,257,Mumbai allocated,1400,1160,53,18,8,3,0,0,0,0,0,0
+10,258,Truck share,1960,696,40,18,8,3,0,0,0,0,0,0
+10,259,After cut fit,1820,1450,42,18,8,3,0,0,0,0,0,0
+10,260,After cut load,1820,1508,46,18,8,3,0,0,0,0,0,0
+10,261,Afternoon stock on shelf,1960,1450,75,26,8,3,0,0,0,0,0,0
+10,262,Dawn accepted,1960,1508,42,18,8,3,0,0,0,0,0,0
+10,263,Hub waste share,2520,1682,50,18,8,3,0,0,0,0,0,0
+10,264,Left new,2240,1450,40,18,8,3,0,0,0,0,0,0
+10,265,Pune deliveries total,1260,1682,71,18,8,3,0,0,0,0,0,0
+10,266,Refused deliveries,1680,1450,60,18,8,3,0,0,0,0,0,0
+10,267,Dark store fill rate,1260,1508,68,18,8,3,0,0,0,0,0,0
+10,268,Dark store request,1820,1682,60,18,8,3,0,0,0,0,0,0
+10,269,Modern trade fill rate,1260,1566,75,18,8,3,0,0,0,0,0,0
+10,270,Modern trade request,1680,1740,68,18,8,3,0,0,0,0,0,0
+10,271,Route capacity share,1260,580,68,18,8,3,0,0,0,0,0,0
+10,272,Mumbai lost sales,2940,812,57,18,8,3,0,0,0,0,0,0
+10,273,Mumbai shelf life left,1960,638,75,18,8,3,0,0,0,0,0,0
+10,274,Kirana waste,2800,1218,40,18,8,3,0,0,0,0,0,0
+10,275,Souring share,2940,1276,42,18,8,3,0,0,0,0,0,0
+10,276,Dark store demand,2520,1624,57,18,8,3,0,0,0,0,0,0
+10,277,Dark store lost sales,1820,1798,71,18,8,3,0,0,0,0,0,0
+10,278,Dark store orders,1260,1914,57,18,8,3,0,0,0,0,0,0
+10,279,Power cut share,1260,2088,50,18,8,3,0,0,0,0,0,0
+10,280,Modern trade demand,1820,1914,64,18,8,3,0,0,0,0,0,0
+10,281,Modern trade lost sales,1960,1740,75,26,8,3,0,0,0,0,0,0
+10,282,Modern trade smoothed sales,2100,1914,75,26,8,3,0,0,0,0,0,0
+10,283,Modern trade orders,1820,2030,64,18,8,3,0,0,0,0,0,0
+10,284,Returns credit,980,2262,46,18,8,3,0,0,0,0,0,0
+10,285,Hub fill share,2660,2146,46,18,8,3,0,0,0,0,0,0
+10,286,Late deliveries,2660,2320,50,18,8,3,0,0,0,0,0,0
+10,287,Kirana disappointed visits,4620,1508,75,26,8,3,0,0,0,0,0,0
+10,288,App disappointed visits,3500,1566,75,26,8,3,0,0,0,0,0,0
+10,289,Winback strength,4760,1276,53,18,8,3,0,0,0,0,0,0
+10,290,Rival promotion,4480,1160,50,18,8,3,0,0,0,0,0,0
+10,291,Mumbai disappointed visits,4060,638,75,26,8,3,0,0,0,0,0,0
+10,292,Reefer failure rate,3360,116,64,18,8,3,0,0,0,0,0,0
+10,293,Reward rate,700,2610,40,18,8,3,0,0,0,0,0,0
+10,294,Hub failed,840,2494,40,18,8,3,0,0,0,0,0,0
+10,295,Second drop on,1120,2204,46,18,8,3,0,0,0,0,0,0
+10,296,Flush season,700,348,40,18,8,3,0,0,0,0,0,0
+10,297,Lean season,700,464,40,18,8,3,0,0,0,0,0,0
+10,298,Supply stress,560,406,42,18,8,3,0,0,0,0,0,0
+10,299,Age on arrival,1960,580,46,18,8,3,0,0,0,0,0,0
+10,300,Mumbai request,1680,986,46,18,8,3,0,0,0,0,0,0
+10,301,Mumbai smoothed demand,2380,754,75,18,8,3,0,0,0,0,0,0
+10,302,Total orders to plant,1680,1566,71,18,8,3,0,0,0,0,0,0
+10,303,Demand multiplier,3360,1450,57,18,8,3,0,0,0,0,0,0
+10,304,Kirana fill rate,1260,1276,53,18,8,3,0,0,0,0,0,0
+10,305,Left after kiranas,1260,1218,60,18,8,3,0,0,0,0,0,0
+10,306,Pro rata fill,1120,1508,42,18,8,3,0,0,0,0,0,0
+10,307,Weekly plan,1120,1566,40,18,8,3,0,0,0,0,0,0
+10,308,Free fridge room,2940,1508,53,18,8,3,0,0,0,0,0,0
+10,309,Morning stock on shelf,2520,1740,75,18,8,3,0,0,0,0,0,0
+10,310,Morning z late,2940,1566,46,18,8,3,0,0,0,0,0,0
+10,311,Morning z on time,2520,1508,57,18,8,3,0,0,0,0,0,0
+10,312,Stock after morning,2240,1508,64,18,8,3,0,0,0,0,0,0
+10,313,Kirana stock at close,2520,1276,71,18,8,3,0,0,0,0,0,0
+10,314,Kirana expired,3080,1276,46,18,8,3,0,0,0,0,0,0
+10,315,Afternoon demand sd,1960,1276,64,18,8,3,0,0,0,0,0,0
+10,316,Afternoon kirana sales,1960,1566,75,18,8,3,0,0,0,0,0,0
+10,317,Afternoon z,1960,1218,40,18,8,3,0,0,0,0,0,0
+10,318,Hub kirana fill,4760,1218,50,18,8,3,0,0,0,0,0,0
+10,319,Kirana lost sales,3500,1508,57,18,8,3,0,0,0,0,0,0
+10,320,Morning demand sd,2800,1508,57,18,8,3,0,0,0,0,0,0
+10,321,Morning kirana sales,2380,1624,68,18,8,3,0,0,0,0,0,0
+10,322,Pune kirana fill,1960,1160,53,18,8,3,0,0,0,0,0,0
+10,323,Dark store smoothed demand,1960,1624,75,26,8,3,0,0,0,0,0,0
+10,324,Kirana forecast,2940,2088,50,18,8,3,0,0,0,0,0,0
+10,325,Kirana order wanted,2800,1740,64,18,8,3,0,0,0,0,0,0
+10,326,Drive time,1400,464,40,18,8,3,0,0,0,0,0,0
+10,327,Monday kiranas first,980,1450,68,18,8,3,0,0,0,0,0,0
+10,328,Mumbai fill rate,1260,1160,53,18,8,3,0,0,0,0,0,0
+10,329,Thursday check,1120,1798,46,18,8,3,0,0,0,0,0,0
+10,330,After cut room,1960,1682,46,18,8,3,0,0,0,0,0,0
+10,331,Kirana shipments,1680,1682,53,18,8,3,0,0,0,0,0,0
+10,332,Dead fridge souring,2380,1450,64,18,8,3,0,0,0,0,0,0
+10,333,Dawn fit,2380,1508,40,18,8,3,0,0,0,0,0,0
+10,334,Dawn load,1820,1740,40,18,8,3,0,0,0,0,0,0
+10,335,Dark store requests total,1120,1624,75,26,8,3,0,0,0,0,0,0
+10,336,Left after dark stores,980,1508,75,18,8,3,0,0,0,0,0,0
+10,337,Left after supermarkets,980,1276,75,26,8,3,0,0,0,0,0,0
+10,338,Total requests,1680,1508,46,18,8,3,0,0,0,0,0,0
+10,339,All lost sales,2240,1682,46,18,8,3,0,0,0,0,0,0
+10,340,Kirana seen demand,3220,1798,60,18,8,3,0,0,0,0,0,0
+10,341,Heat at Monday,980,1566,46,18,8,3,0,0,0,0,0,0
+10,342,Heat wave last week,1960,1102,64,18,8,3,0,0,0,0,0,0
+10,343,Heat wave started this week,1960,1044,75,26,8,3,0,0,0,0,0,0
+10,344,Unprotected kirana hours,1820,2088,75,26,8,3,0,0,0,0,0,0
+10,345,Kirana expired total,2240,1740,68,18,8,3,0,0,0,0,0,0
+10,346,Hub orders yesterday,2660,2088,68,18,8,3,0,0,0,0,0,0
+10,347,Morning shortfall,2660,1798,57,18,8,3,0,0,0,0,0,0
+10,348,Gross margin,700,2668,40,18,8,3,0,0,0,0,0,0
+10,349,Kirana request,1680,2088,46,18,8,3,0,0,0,0,0,0
+10,350,Free room for orders,2240,1856,68,18,8,3,0,0,0,0,0,0
+10,351,Monday second drop hubs,980,1914,75,26,8,3,0,0,0,0,0,0
+10,352,Day of year,840,406,40,18,8,3,0,0,0,0,0,0
+10,353,Mumbai request multiplier,1820,928,75,26,8,3,0,0,0,0,0,0
+10,354,Hub orders to plant,2100,1972,64,18,8,3,0,0,0,0,0,0
+10,355,Smoothed plant orders,1680,1276,71,18,8,3,0,0,0,0,0,0
+10,356,Curd spike,3360,1508,40,18,8,3,0,0,0,0,0,0
+10,357,Demand multiplier last week,3360,1276,75,26,8,3,0,0,0,0,0,0
+10,358,Festival,3500,1450,40,18,8,3,0,0,0,0,0,0
+10,359,Plan forecast,2380,1276,42,18,8,3,0,0,0,0,0,0
+10,360,Kirana requests total,1260,1972,71,18,8,3,0,0,0,0,0,0
+10,361,Margin in force,1120,1682,50,18,8,3,0,0,0,0,0,0
+10,362,Monday,980,1624,40,18,8,3,0,0,0,0,0,0
+10,363,Fridge capacity,2380,1682,50,18,8,3,0,0,0,0,0,0
+10,364,Kiranas in hub,2520,1450,46,18,8,3,0,0,0,0,0,0
+10,365,Afternoon shortfall,2240,1218,64,18,8,3,0,0,0,0,0,0
+10,366,Pune kirana fill 3 day,1960,986,75,18,8,3,0,0,0,0,0,0
+10,367,Kirana sales memory,3080,1972,64,18,8,3,0,0,0,0,0,0
+10,368,Kirana orders,2520,1856,42,18,8,3,0,0,0,0,0,0
+10,369,Order volume wanted,2800,1682,64,18,8,3,0,0,0,0,0,0
+10,370,Day of week,1120,1740,40,18,8,3,0,0,0,0,0,0
+10,371,Thursday sample,980,1740,50,18,8,3,0,0,0,0,0,0
+10,372,Thursday trigger,1680,1102,53,18,8,3,0,0,0,0,0,0
+10,373,Reference kirana demand,2660,1914,75,26,8,3,0,0,0,0,0,0
+10,374,Fridge order cap,2520,1798,53,18,8,3,0,0,0,0,0,0
+10,375,Weather forecast on,2380,1160,64,18,8,3,0,0,0,0,0,0
+10,376,Morning share,2240,1624,42,18,8,3,0,0,0,0,0,0
+10,377,Per household units,2800,1624,64,18,8,3,0,0,0,0,0,0
+10,378,Fridge volume per unit,2380,1566,75,18,8,3,0,0,0,0,0,0
+10,379,Hub share,3220,1624,40,18,8,3,0,0,0,0,0,0
+10,380,Milk per unit,980,1682,42,18,8,3,0,0,0,0,0,0
+10,381,Heat aware rule,1120,1276,50,18,8,3,0,0,0,0,0,0
+10,382,Continues past age 2,2940,1218,68,18,8,3,0,0,0,0,0,0
+10,383,Shelf life,1820,1566,40,18,8,3,0,0,0,0,0,0
+10,384,Reefer load,2240,870,40,18,8,3,0,0,0,0,0,0
+10,385,Litres per kg powder,700,580,68,18,8,3,0,0,0,0,0,0
+10,386,Initial orders,1260,1102,46,18,8,3,0,0,0,0,0,0
+10,387,Battery fridge share,1820,2146,68,18,8,3,0,0,0,0,0,0
+10,388,One unit,2520,1566,40,18,8,3,0,0,0,0,0,0
+10,389,Expiry exponent,1820,1624,50,18,8,3,0,0,0,0,0,0
+10,390,Units per visit,4060,1218,50,18,8,3,0,0,0,0,0,0
+10,391,Wholesale price,700,2436,50,18,8,3,0,0,0,0,0,0
+10,392,Flood start,980,464,40,18,8,3,0,0,0,0,0,0
+10,393,Initial kirana households,3500,1682,75,26,8,3,0,0,0,0,0,0
+10,394,Powder plant capacity,560,464,71,18,8,3,0,0,0,0,0,0
+10,395,Kiranas,2800,1798,40,18,8,3,0,0,0,0,0,0
+10,396,Second drop share,2100,1798,57,18,8,3,0,0,0,0,0,0
+10,397,Spoil per 4 hours,2100,1856,57,18,8,3,0,0,0,0,0,0
+10,398,Four hours,1960,1798,40,18,8,3,0,0,0,0,0,0
+10,399,Demand spread,2380,1218,42,18,8,3,0,0,0,0,0,0
+10,400,Base caution,2800,2320,40,18,8,3,0,0,0,0,0,0
+10,401,Returns policy,1960,2320,46,18,8,3,0,0,0,0,0,0
+10,402,Rival return rate,4620,1218,57,18,8,3,0,0,0,0,0,0
+10,403,Initial Mumbai households,3220,754,75,26,8,3,0,0,0,0,0,0
+10,404,Processing cost,840,2610,50,18,8,3,0,0,0,0,0,0
+10,405,Milk cost,840,2668,40,18,8,3,0,0,0,0,0,0
+10,406,Heat wave start,1820,1160,50,18,8,3,0,0,0,0,0,0
+10,407,Heat wave length,1820,1102,53,18,8,3,0,0,0,0,0,0
+10,408,Festival start,3500,1276,46,18,8,3,0,0,0,0,0,0
+10,409,Festival length,3500,1624,50,18,8,3,0,0,0,0,0,0
+10,410,Curd spike start,3360,1624,53,18,8,3,0,0,0,0,0,0
+10,411,Curd spike length,3360,1740,57,18,8,3,0,0,0,0,0,0
+10,412,Supply stress start,560,348,64,18,8,3,0,0,0,0,0,0
+10,413,Supply stress length,560,290,68,18,8,3,0,0,0,0,0,0
+10,414,Flood length,840,290,40,18,8,3,0,0,0,0,0,0
+10,415,Rival promotion start,4480,1102,71,18,8,3,0,0,0,0,0,0
+10,416,Rival promotion length,4480,1044,75,18,8,3,0,0,0,0,0,0
+10,417,Reefer crunch start,3360,58,64,18,8,3,0,0,0,0,0,0
+10,418,Reefer crunch length,3360,348,68,18,8,3,0,0,0,0,0,0
+10,419,Normal reefer failure rate,3640,116,75,26,8,3,0,0,0,0,0,0
+10,420,Crunch reefer failure rate,3080,58,75,26,8,3,0,0,0,0,0,0
+10,421,Failed hub,840,2436,40,18,8,3,0,0,0,0,0,0
+10,422,Hub failure start,840,2378,57,18,8,3,0,0,0,0,0,0
+10,423,Hub failure length,980,2494,60,18,8,3,0,0,0,0,0,0
+10,424,Hub number,980,2436,40,18,8,3,0,0,0,0,0,0
+10,425,Heat demand multiplier,3360,1218,75,18,8,3,0,0,0,0,0,0
+10,426,Festival demand multiplier,3500,1160,75,26,8,3,0,0,0,0,0,0
+10,427,Spike applies,3360,1682,42,18,8,3,0,0,0,0,0,0
+10,428,Native app households total,4900,1508,75,26,8,3,0,0,0,0,0,0
+10,429,Supermarket households,1820,2204,75,18,8,3,0,0,0,0,0,0
+10,430,Forecast mode,2380,1102,42,18,8,3,0,0,0,0,0,0
+10,431,Volume margin,980,1798,42,18,8,3,0,0,0,0,0,0
+10,432,Kiranas first lever,840,1392,64,18,8,3,0,0,0,0,0,0
+10,433,Second drop hubs,980,1972,53,18,8,3,0,0,0,0,0,0
+10,434,Mumbai divert,1820,986,42,18,8,3,0,0,0,0,0,0
+10,435,Thursday check on,1120,2030,57,18,8,3,0,0,0,0,0,0
+10,436,Thursday fill threshold,1260,1044,75,26,8,3,0,0,0,0,0,0
+10,437,Mumbai divert share,1680,1044,64,18,8,3,0,0,0,0,0,0
+10,438,Hub risk rank,1120,2146,42,18,8,3,0,0,0,0,0,0
+10,439,Base milk collection,840,348,68,18,8,3,0,0,0,0,0,0
+10,440,Lean milk multiplier,840,464,68,18,8,3,0,0,0,0,0,0
+10,441,Flush milk multiplier,700,638,71,18,8,3,0,0,0,0,0,0
+10,442,Heat milk multiplier,840,174,68,18,8,3,0,0,0,0,0,0
+10,443,Stress milk multiplier,420,406,75,18,8,3,0,0,0,0,0,0
+10,444,Flood milk retained,420,174,64,18,8,3,0,0,0,0,0,0
+10,445,Collection recovery time,840,116,75,26,8,3,0,0,0,0,0,0
+10,446,Plant capacity,1120,1218,46,18,8,3,0,0,0,0,0,0
+10,447,Staples ahead,1120,1102,42,18,8,3,0,0,0,0,0,0
+10,448,Initial plant stock,1400,986,64,18,8,3,0,0,0,0,0,0
+10,449,Fridge cover,2380,1740,40,18,8,3,0,0,0,0,0,0
+10,450,Battery capacity gain,2380,1914,71,18,8,3,0,0,0,0,0,0
+10,451,Normal late share,2660,2378,57,18,8,3,0,0,0,0,0,0
+10,452,Heat late share,2660,2436,50,18,8,3,0,0,0,0,0,0
+10,453,Lateness multiplier,2520,2320,64,18,8,3,0,0,0,0,0,0
+10,454,Normal cut chance,1260,2146,57,18,8,3,0,0,0,0,0,0
+10,455,Heat cut chance,1260,2204,50,18,8,3,0,0,0,0,0,0
+10,456,Ward weakness,1120,2088,42,18,8,3,0,0,0,0,0,0
+10,457,Normal cut hours,1680,2146,53,18,8,3,0,0,0,0,0,0
+10,458,Heat cut hours,1960,2088,46,18,8,3,0,0,0,0,0,0
+10,459,Heat hours beyond battery,1820,2262,75,26,8,3,0,0,0,0,0,0
+10,460,Initial age 1 stock,2240,1102,64,18,8,3,0,0,0,0,0,0
+10,461,Lost weight,3220,1856,40,18,8,3,0,0,0,0,0,0
+10,462,Memory time,3080,1914,40,18,8,3,0,0,0,0,0,0
+10,463,Cover days,2940,2030,40,18,8,3,0,0,0,0,0,0
+10,464,Buffer sd,2800,2146,40,18,8,3,0,0,0,0,0,0
+10,465,Fridge cap sharpness,2660,1856,68,18,8,3,0,0,0,0,0,0
+10,466,Returns caution bonus,2800,2436,71,18,8,3,0,0,0,0,0,0
+10,467,Late raise,2800,2262,40,18,8,3,0,0,0,0,0,0
+10,468,Rationing raise,2800,2088,50,18,8,3,0,0,0,0,0,0
+10,469,Waste cut,3080,2146,40,18,8,3,0,0,0,0,0,0
+10,470,Heavy waste share,3080,2320,57,18,8,3,0,0,0,0,0,0
+10,471,Caution decay,2800,2378,42,18,8,3,0,0,0,0,0,0
+10,472,Spill share,2380,1798,40,18,8,3,0,0,0,0,0,0
+10,473,Dark store room,1120,1914,50,18,8,3,0,0,0,0,0,0
+10,474,Dark store cover,1120,1972,53,18,8,3,0,0,0,0,0,0
+10,475,Dark store smoothing time,2100,2030,75,26,8,3,0,0,0,0,0,0
+10,476,Heat hours beyond backup,1400,2262,75,26,8,3,0,0,0,0,0,0
+10,477,Shelf release,1960,1914,42,18,8,3,0,0,0,0,0,0
+10,478,Modern trade smoothing time,2100,2146,75,26,8,3,0,0,0,0,0,0
+10,479,Modern trade cover,2100,2088,60,18,8,3,0,0,0,0,0,0
+10,480,To app chance,4620,1276,42,18,8,3,0,0,0,0,0,0
+10,481,To rival chance,4200,1566,50,18,8,3,0,0,0,0,0,0
+10,482,App return chance,4760,1566,57,18,8,3,0,0,0,0,0,0
+10,483,Winback rate,4760,1508,40,18,8,3,0,0,0,0,0,0
+10,484,Winback fill,4760,1160,40,18,8,3,0,0,0,0,0,0
+10,485,Winback width,4900,1276,42,18,8,3,0,0,0,0,0,0
+10,486,Reefer fleet,3080,348,40,18,8,3,0,0,0,0,0,0
+10,487,Ordinary truck capacity,2940,348,75,26,8,3,0,0,0,0,0,0
+10,488,Repair time,3220,348,40,18,8,3,0,0,0,0,0,0
+10,489,Old highway cut days,1260,522,68,18,8,3,0,0,0,0,0,0
+10,490,Old highway share,1260,638,57,18,8,3,0,0,0,0,0,0
+10,491,Held load spoilage rate,1540,464,75,26,8,3,0,0,0,0,0,0
+10,492,Age at dispatch,1960,522,50,18,8,3,0,0,0,0,0,0
+10,493,Unrefrigerated life loss,1960,464,75,26,8,3,0,0,0,0,0,0
+10,494,Mumbai heat damping,3360,696,64,18,8,3,0,0,0,0,0,0
+10,495,Mumbai cover,1820,1044,40,18,8,3,0,0,0,0,0,0
+10,496,Mumbai road days,1680,696,53,18,8,3,0,0,0,0,0,0
+10,497,Mumbai counts road stock,1680,580,75,26,8,3,0,0,0,0,0,0
+10,498,To rival chance Mumbai,4760,638,75,18,8,3,0,0,0,0,0,0
+10,499,To loose milk chance,4200,522,68,18,8,3,0,0,0,0,0,0
+10,500,Loose milk return rate,4620,522,75,18,8,3,0,0,0,0,0,0
+10,501,Kirana routes per hub,980,2610,71,18,8,3,0,0,0,0,0,0
+10,502,Route trip cost,980,2668,50,18,8,3,0,0,0,0,0,0
+10,503,Dark store trip cost,980,2378,68,18,8,3,0,0,0,0,0,0
+10,504,Modern trade trip cost,840,2726,75,18,8,3,0,0,0,0,0,0
+10,505,Reefer trip cost,840,2320,53,18,8,3,0,0,0,0,0,0
+10,506,Ordinary trip cost,1120,2494,60,18,8,3,0,0,0,0,0,0
+10,507,Battery fridge cost,980,2320,64,18,8,3,0,0,0,0,0,0
+10,508,Real shops,980,2726,40,18,8,3,0,0,0,0,0,0
+10,509,Holding cost,1120,2610,40,18,8,3,0,0,0,0,0,0
+10,510,Opening cash,560,2610,40,18,8,3,0,0,0,0,0,0
+10,511,Heat wave,1680,1972,40,18,8,3,0,0,0,0,0,0
+10,512,Kirana demand,2520,1218,42,18,8,3,0,0,0,0,0,0
+10,513,Kirana sales,3080,1508,40,18,8,3,0,0,0,0,0,0
+10,514,One day,2240,1044,40,18,8,3,0,0,0,0,0,0
+10,515,Time,3640,986,40,20,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,516,Time,1260,2262,40,20,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,517,Time,980,406,40,20,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,518,Heat wave,3080,1856,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,519,Kirana demand,4200,1392,42,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,520,Kirana sales,3920,1450,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,521,One day,560,580,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,522,One day,1820,754,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,523,One day,980,1218,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,524,One day,2800,2030,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,525,One day,2100,986,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,526,One day,2940,1624,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,527,One day,3500,1218,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,528,One day,2380,1856,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,529,One day,980,2030,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,530,One day,1960,1972,40,18,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+1,531,370,362,1,0,0,0,0,64,0,-1--1--1,,1|(1044,1689)|
+1,532,407,511,1,0,0,0,0,64,0,-1--1--1,,1|(1779,1541)|
+1,533,406,511,1,0,0,0,0,64,0,-1--1--1,,1|(1779,1571)|
+1,534,409,358,1,0,0,0,0,64,0,-1--1--1,,1|(3491,1537)|
+1,535,408,358,1,0,0,0,0,64,0,-1--1--1,,1|(3508,1363)|
+1,536,411,356,1,0,0,0,0,64,0,-1--1--1,,1|(3348,1624)|
+1,537,410,356,1,0,0,0,0,64,0,-1--1--1,,1|(3354,1566)|
+1,538,352,297,1,0,0,0,0,64,0,-1--1--1,,1|(772,442)|
+1,539,352,296,1,0,0,0,0,64,0,-1--1--1,,1|(767,384)|
+1,540,413,298,1,0,0,0,0,64,0,-1--1--1,,1|(566,348)|
+1,541,412,298,1,0,0,0,0,64,0,-1--1--1,,1|(566,377)|
+1,542,414,250,1,0,0,0,0,64,0,-1--1--1,,1|(770,297)|
+1,543,392,250,1,0,0,0,0,64,0,-1--1--1,,1|(831,391)|
+1,544,416,290,1,0,0,0,0,64,0,-1--1--1,,1|(4486,1102)|
+1,545,415,290,1,0,0,0,0,64,0,-1--1--1,,1|(4486,1131)|
+1,546,420,292,1,0,0,0,0,64,0,-1--1--1,,1|(3222,73)|
+1,547,419,292,1,0,0,0,0,64,0,-1--1--1,,1|(3500,130)|
+1,548,418,292,1,0,0,0,0,64,0,-1--1--1,,1|(3348,232)|
+1,549,417,292,1,0,0,0,0,64,0,-1--1--1,,1|(3366,87)|
+1,550,421,294,1,0,0,0,0,64,0,-1--1--1,,1|(846,2465)|
+1,551,423,294,1,0,0,0,0,64,0,-1--1--1,,1|(910,2501)|
+1,552,422,294,1,0,0,0,0,64,0,-1--1--1,,1|(846,2436)|
+1,553,424,294,1,0,0,0,0,64,0,-1--1--1,,1|(912,2472)|
+1,554,356,303,1,0,0,0,0,64,0,-1--1--1,,1|(3354,1479)|
+1,555,358,303,1,0,0,0,0,64,0,-1--1--1,,1|(3430,1457)|
+1,556,426,303,1,0,0,0,0,64,0,-1--1--1,,1|(3444,1312)|
+1,557,425,303,1,0,0,0,0,64,0,-1--1--1,,1|(3371,1334)|
+1,558,518,303,1,0,0,0,0,64,0,-1--1--1,,1|(3199,1639)|
+1,559,427,303,1,0,0,0,0,64,0,-1--1--1,,1|(3348,1566)|
+1,560,379,243,1,0,0,0,0,64,0,-1--1--1,,1|(4056,1507)|
+1,561,428,243,1,0,0,0,0,64,0,-1--1--1,,1|(4894,1479)|
+1,562,511,341,1,0,0,0,0,64,0,-1--1--1,,1|(1314,1794)|
+1,563,362,341,1,0,0,0,0,64,0,-1--1--1,,1|(974,1595)|
+1,564,430,375,1,0,0,0,0,64,0,-1--1--1,,1|(2386,1131)|
+1,565,381,375,1,0,0,0,0,64,0,-1--1--1,,1|(1747,1188)|
+1,566,381,361,1,0,0,0,0,64,0,-1--1--1,,1|(1140,1479)|
+1,567,431,361,1,0,0,0,0,64,0,-1--1--1,,1|(1044,1733)|
+1,568,341,351,1,0,0,0,0,64,0,-1--1--1,,1|(997,1740)|
+1,569,381,351,1,0,0,0,0,64,0,-1--1--1,,1|(1079,1601)|
+1,570,433,351,1,0,0,0,0,64,0,-1--1--1,,1|(974,1943)|
+1,571,341,327,1,0,0,0,0,64,0,-1--1--1,,1|(974,1508)|
+1,572,381,327,1,0,0,0,0,64,0,-1--1--1,,1|(1058,1370)|
+1,573,432,327,1,0,0,0,0,64,0,-1--1--1,,1|(912,1414)|
+1,574,512,322,1,0,0,0,0,64,0,-1--1--1,,1|(2237,1217)|
+1,575,513,322,1,0,0,0,0,64,0,-1--1--1,,1|(2511,1362)|
+1,576,322,366,1,0,0,0,0,64,0,-1--1--1,,1|(1951,1073)|
+1,577,511,342,1,0,0,0,0,64,0,-1--1--1,,1|(1791,1527)|
+1,578,511,343,1,0,0,0,0,64,0,-1--1--1,,1|(1791,1499)|
+1,579,342,343,1,0,0,0,0,64,0,-1--1--1,,1|(1954,1073)|
+1,580,343,372,1,0,0,0,0,64,0,-1--1--1,,1|(1822,1087)|
+1,581,366,372,1,0,0,0,0,64,0,-1--1--1,,1|(1825,1058)|
+1,582,436,372,1,0,0,0,0,64,0,-1--1--1,,1|(1472,1052)|
+1,583,370,371,1,0,0,0,0,64,0,-1--1--1,,1|(1050,1747)|
+1,584,372,371,1,0,0,0,0,64,0,-1--1--1,,1|(1350,1443)|
+1,585,370,329,1,0,0,0,0,64,0,-1--1--1,,1|(1126,1769)|
+1,586,435,329,1,0,0,0,0,64,0,-1--1--1,,1|(1108,1914)|
+1,587,371,329,1,0,0,0,0,64,0,-1--1--1,,1|(1052,1762)|
+1,588,294,295,1,0,0,0,0,64,0,-1--1--1,,1|(965,2335)|
+1,589,438,295,1,0,0,0,0,64,0,-1--1--1,,1|(1126,2175)|
+1,590,351,295,1,0,0,0,0,64,0,-1--1--1,,1|(1064,2052)|
+1,591,329,295,1,0,0,0,0,64,0,-1--1--1,,1|(1140,2001)|
+1,592,327,254,1,0,0,0,0,64,0,-1--1--1,,1|(1050,1443)|
+1,593,329,254,1,0,0,0,0,64,0,-1--1--1,,1|(1102,1624)|
+1,594,434,353,1,0,0,0,0,64,0,-1--1--1,,1|(1814,957)|
+1,595,437,353,1,0,0,0,0,64,0,-1--1--1,,1|(1744,979)|
+1,596,1,26,1,0,0,0,0,64,0,-1--1--1,,1|(526,233)|
+1,597,250,26,1,0,0,0,0,64,0,-1--1--1,,1|(549,270)|
+1,598,444,26,1,0,0,0,0,64,0,-1--1--1,,1|(418,199)|
+1,599,521,26,1,0,0,0,0,64,0,-1--1--1,,1|(464,408)|
+1,600,445,31,1,0,0,0,0,64,0,-1--1--1,,1|(870,165)|
+1,601,1,31,1,0,0,0,0,64,0,-1--1--1,,1|(769,208)|
+1,602,250,31,1,0,0,0,0,64,0,-1--1--1,,1|(792,245)|
+1,603,439,224,1,0,0,0,0,64,0,-1--1--1,,1|(772,384)|
+1,604,1,224,1,0,0,0,0,64,0,-1--1--1,,1|(683,310)|
+1,605,441,224,1,0,0,0,0,64,0,-1--1--1,,1|(688,522)|
+1,606,296,224,1,0,0,0,0,64,0,-1--1--1,,1|(706,377)|
+1,607,442,224,1,0,0,0,0,64,0,-1--1--1,,1|(781,297)|
+1,608,511,224,1,0,0,0,0,64,0,-1--1--1,,1|(1164,1204)|
+1,609,440,224,1,0,0,0,0,64,0,-1--1--1,,1|(767,442)|
+1,610,297,224,1,0,0,0,0,64,0,-1--1--1,,1|(694,435)|
+1,611,443,224,1,0,0,0,0,64,0,-1--1--1,,1|(560,392)|
+1,612,298,224,1,0,0,0,0,64,0,-1--1--1,,1|(630,399)|
+1,613,523,235,1,0,0,0,0,64,0,-1--1--1,,1|(1131,1320)|
+1,614,446,235,1,0,0,0,0,64,0,-1--1--1,,1|(1201,1327)|
+1,615,10,235,1,0,0,0,0,64,0,-1--1--1,,1|(1376,1418)|
+1,616,307,235,1,0,0,0,0,64,0,-1--1--1,,1|(1184,1501)|
+1,617,380,252,1,0,0,0,0,64,0,-1--1--1,,1|(880,1251)|
+1,618,235,252,1,0,0,0,0,64,0,-1--1--1,,1|(1024,1147)|
+1,619,385,36,1,0,0,0,0,64,0,-1--1--1,,1|(549,564)|
+1,620,224,36,1,0,0,0,0,64,0,-1--1--1,,1|(558,477)|
+1,621,252,36,1,0,0,0,0,64,0,-1--1--1,,1|(607,687)|
+1,622,394,36,1,0,0,0,0,64,0,-1--1--1,,1|(485,499)|
+1,623,385,41,1,0,0,0,0,64,0,-1--1--1,,1|(792,540)|
+1,624,224,41,1,0,0,0,0,64,0,-1--1--1,,1|(801,453)|
+1,625,252,41,1,0,0,0,0,64,0,-1--1--1,,1|(850,663)|
+1,626,521,41,1,0,0,0,0,64,0,-1--1--1,,1|(722,533)|
+1,627,394,41,1,0,0,0,0,64,0,-1--1--1,,1|(728,475)|
+1,628,2,41,1,0,0,0,0,64,0,-1--1--1,,1|(769,507)|
+1,629,385,251,1,0,0,0,0,64,0,-1--1--1,,1|(775,631)|
+1,630,224,251,1,0,0,0,0,64,0,-1--1--1,,1|(784,544)|
+1,631,36,251,1,0,0,0,0,64,0,-1--1--1,,1|(631,586)|
+1,632,41,251,1,0,0,0,0,64,0,-1--1--1,,1|(874,610)|
+1,633,251,255,1,0,0,0,0,64,0,-1--1--1,,1|(924,834)|
+1,634,252,255,1,0,0,0,0,64,0,-1--1--1,,1|(918,892)|
+1,635,251,256,1,0,0,0,0,64,0,-1--1--1,,1|(1003,914)|
+1,636,380,256,1,0,0,0,0,64,0,-1--1--1,,1|(1023,1414)|
+1,637,235,256,1,0,0,0,0,64,0,-1--1--1,,1|(1175,1312)|
+1,638,447,256,1,0,0,0,0,64,0,-1--1--1,,1|(1126,1131)|
+1,639,254,46,1,0,0,0,0,64,0,-1--1--1,,1|(1141,1404)|
+1,640,251,46,1,0,0,0,0,64,0,-1--1--1,,1|(1033,1017)|
+1,641,255,46,1,0,0,0,0,64,0,-1--1--1,,1|(1095,1165)|
+1,642,380,46,1,0,0,0,0,64,0,-1--1--1,,1|(1061,1513)|
+1,643,256,46,1,0,0,0,0,64,0,-1--1--1,,1|(1157,1259)|
+1,644,235,46,1,0,0,0,0,64,0,-1--1--1,,1|(1212,1411)|
+1,645,278,302,1,0,0,0,0,64,0,-1--1--1,,1|(1452,1719)|
+1,646,354,302,1,0,0,0,0,64,0,-1--1--1,,1|(1869,1790)|
+1,647,283,302,1,0,0,0,0,64,0,-1--1--1,,1|(1726,1805)|
+1,648,230,302,1,0,0,0,0,64,0,-1--1--1,,1|(1710,1247)|
+1,649,353,302,1,0,0,0,0,64,0,-1--1--1,,1|(1779,1253)|
+1,650,386,355,1,0,0,0,0,64,0,-1--1--1,,1|(1478,1168)|
+1,651,302,355,1,0,0,0,0,64,0,-1--1--1,,1|(1665,1421)|
+1,652,303,357,1,0,0,0,0,64,0,-1--1--1,,1|(3351,1363)|
+1,653,303,359,1,0,0,0,0,64,0,-1--1--1,,1|(2864,1392)|
+1,654,357,359,1,0,0,0,0,64,0,-1--1--1,,1|(2870,1306)|
+1,655,355,359,1,0,0,0,0,64,0,-1--1--1,,1|(2030,1246)|
+1,656,375,359,1,0,0,0,0,64,0,-1--1--1,,1|(2386,1218)|
+1,657,386,307,1,0,0,0,0,64,0,-1--1--1,,1|(1213,1341)|
+1,658,361,307,1,0,0,0,0,64,0,-1--1--1,,1|(1114,1624)|
+1,659,362,307,1,0,0,0,0,64,0,-1--1--1,,1|(1047,1588)|
+1,660,359,307,1,0,0,0,0,64,0,-1--1--1,,1|(1756,1450)|
+1,661,523,234,1,0,0,0,0,64,0,-1--1--1,,1|(1192,1226)|
+1,662,10,234,1,0,0,0,0,64,0,-1--1--1,,1|(1438,1324)|
+1,663,46,234,1,0,0,0,0,64,0,-1--1--1,,1|(1282,1309)|
+1,664,354,346,1,0,0,0,0,64,0,-1--1--1,,1|(2385,2002)|
+1,665,524,346,1,0,0,0,0,64,0,-1--1--1,,1|(2732,2066)|
+1,666,373,346,1,0,0,0,0,64,0,-1--1--1,,1|(2668,2001)|
+1,667,294,349,1,0,0,0,0,64,0,-1--1--1,,1|(1246,2263)|
+1,668,346,349,1,0,0,0,0,64,0,-1--1--1,,1|(2170,2118)|
+1,669,278,268,1,0,0,0,0,64,0,-1--1--1,,1|(1528,1770)|
+1,670,530,268,1,0,0,0,0,64,0,-1--1--1,,1|(1875,1834)|
+1,671,246,268,1,0,0,0,0,64,0,-1--1--1,,1|(2024,1761)|
+1,672,283,270,1,0,0,0,0,64,0,-1--1--1,,1|(1735,1892)|
+1,673,530,270,1,0,0,0,0,64,0,-1--1--1,,1|(1808,1870)|
+1,674,248,270,1,0,0,0,0,64,0,-1--1--1,,1|(1738,1863)|
+1,675,230,300,1,0,0,0,0,64,0,-1--1--1,,1|(1686,957)|
+1,676,353,300,1,0,0,0,0,64,0,-1--1--1,,1|(1752,964)|
+1,677,522,300,1,0,0,0,0,64,0,-1--1--1,,1|(1761,877)|
+1,678,231,300,1,0,0,0,0,64,0,-1--1--1,,1|(1831,884)|
+1,679,349,360,1,0,0,0,0,64,0,-1--1--1,,1|(1464,2051)|
+1,680,268,335,1,0,0,0,0,64,0,-1--1--1,,1|(1467,1682)|
+1,681,335,338,1,0,0,0,0,64,0,-1--1--1,,1|(1394,1538)|
+1,682,360,338,1,0,0,0,0,64,0,-1--1--1,,1|(1447,1719)|
+1,683,270,338,1,0,0,0,0,64,0,-1--1--1,,1|(1668,1624)|
+1,684,300,338,1,0,0,0,0,64,0,-1--1--1,,1|(1706,1247)|
+1,685,234,306,1,0,0,0,0,64,0,-1--1--1,,1|(1271,1406)|
+1,686,523,306,1,0,0,0,0,64,0,-1--1--1,,1|(1064,1356)|
+1,687,338,306,1,0,0,0,0,64,0,-1--1--1,,1|(1400,1536)|
+1,688,234,305,1,0,0,0,0,64,0,-1--1--1,,1|(1327,1254)|
+1,689,360,305,1,0,0,0,0,64,0,-1--1--1,,1|(1230,1595)|
+1,690,523,305,1,0,0,0,0,64,0,-1--1--1,,1|(1120,1204)|
+1,691,335,336,1,0,0,0,0,64,0,-1--1--1,,1|(1044,1573)|
+1,692,305,336,1,0,0,0,0,64,0,-1--1--1,,1|(1134,1377)|
+1,693,523,336,1,0,0,0,0,64,0,-1--1--1,,1|(994,1363)|
+1,694,336,337,1,0,0,0,0,64,0,-1--1--1,,1|(968,1392)|
+1,695,270,337,1,0,0,0,0,64,0,-1--1--1,,1|(1313,1533)|
+1,696,523,337,1,0,0,0,0,64,0,-1--1--1,,1|(986,1247)|
+1,697,234,304,1,0,0,0,0,64,0,-1--1--1,,1|(1330,1283)|
+1,698,360,304,1,0,0,0,0,64,0,-1--1--1,,1|(1230,1624)|
+1,699,254,304,1,0,0,0,0,64,0,-1--1--1,,1|(1181,1356)|
+1,700,523,304,1,0,0,0,0,64,0,-1--1--1,,1|(1122,1233)|
+1,701,306,304,1,0,0,0,0,64,0,-1--1--1,,1|(1178,1385)|
+1,702,335,267,1,0,0,0,0,64,0,-1--1--1,,1|(1184,1559)|
+1,703,254,267,1,0,0,0,0,64,0,-1--1--1,,1|(1192,1472)|
+1,704,305,267,1,0,0,0,0,64,0,-1--1--1,,1|(1274,1363)|
+1,705,523,267,1,0,0,0,0,64,0,-1--1--1,,1|(1134,1349)|
+1,706,306,267,1,0,0,0,0,64,0,-1--1--1,,1|(1190,1501)|
+1,707,254,269,1,0,0,0,0,64,0,-1--1--1,,1|(1195,1501)|
+1,708,336,269,1,0,0,0,0,64,0,-1--1--1,,1|(1122,1523)|
+1,709,270,269,1,0,0,0,0,64,0,-1--1--1,,1|(1461,1674)|
+1,710,523,269,1,0,0,0,0,64,0,-1--1--1,,1|(1137,1378)|
+1,711,306,269,1,0,0,0,0,64,0,-1--1--1,,1|(1192,1530)|
+1,712,254,328,1,0,0,0,0,64,0,-1--1--1,,1|(1175,1298)|
+1,713,337,328,1,0,0,0,0,64,0,-1--1--1,,1|(1114,1204)|
+1,714,300,328,1,0,0,0,0,64,0,-1--1--1,,1|(1478,1094)|
+1,715,523,328,1,0,0,0,0,64,0,-1--1--1,,1|(1117,1175)|
+1,716,306,328,1,0,0,0,0,64,0,-1--1--1,,1|(1172,1327)|
+1,717,304,331,1,0,0,0,0,64,0,-1--1--1,,1|(1490,1458)|
+1,718,349,331,1,0,0,0,0,64,0,-1--1--1,,1|(1659,1885)|
+1,719,346,285,1,0,0,0,0,64,0,-1--1--1,,1|(2666,2117)|
+1,720,331,285,1,0,0,0,0,64,0,-1--1--1,,1|(2182,1886)|
+1,721,386,253,1,0,0,0,0,64,0,-1--1--1,,1|(1335,1153)|
+1,722,46,253,1,0,0,0,0,64,0,-1--1--1,,1|(1279,1280)|
+1,723,234,51,1,0,0,0,0,64,0,-1--1--1,,1|(1489,1226)|
+1,724,253,51,1,0,0,0,0,64,0,-1--1--1,,1|(1491,1197)|
+1,725,63,51,1,0,0,0,0,64,0,-1--1--1,,1|(1467,1394)|
+1,726,59,51,1,0,0,0,0,64,0,-1--1--1,,1|(1682,1291)|
+1,727,67,51,1,0,0,0,0,64,0,-1--1--1,,1|(1565,1404)|
+1,728,55,51,1,0,0,0,0,64,0,-1--1--1,,1|(1540,1145)|
+1,729,522,51,1,0,0,0,0,64,0,-1--1--1,,1|(1725,986)|
+1,730,383,51,1,0,0,0,0,64,0,-1--1--1,,1|(1684,1392)|
+1,731,448,10,1,0,0,0,0,64,0,-1--1--1,,1|(1461,1171)|
+1,732,379,373,1,0,0,0,0,64,0,-1--1--1,,1|(2953,1795)|
+1,733,393,373,1,0,0,0,0,64,0,-1--1--1,,1|(3087,1826)|
+1,734,377,373,1,0,0,0,0,64,0,-1--1--1,,1|(2744,1776)|
+1,735,450,363,1,0,0,0,0,64,0,-1--1--1,,1|(2368,1798)|
+1,736,387,363,1,0,0,0,0,64,0,-1--1--1,,1|(2080,1890)|
+1,737,449,363,1,0,0,0,0,64,0,-1--1--1,,1|(2374,1711)|
+1,738,378,363,1,0,0,0,0,64,0,-1--1--1,,1|(2386,1624)|
+1,739,373,363,1,0,0,0,0,64,0,-1--1--1,,1|(2508,1812)|
+1,740,452,286,1,0,0,0,0,64,0,-1--1--1,,1|(2654,2378)|
+1,741,518,286,1,0,0,0,0,64,0,-1--1--1,,1|(2892,2108)|
+1,742,453,286,1,0,0,0,0,64,0,-1--1--1,,1|(2590,2313)|
+1,743,451,286,1,0,0,0,0,64,0,-1--1--1,,1|(2654,2349)|
+1,744,455,279,1,0,0,0,0,64,0,-1--1--1,,1|(1254,2146)|
+1,745,511,279,1,0,0,0,0,64,0,-1--1--1,,1|(1475,2051)|
+1,746,454,279,1,0,0,0,0,64,0,-1--1--1,,1|(1254,2117)|
+1,747,456,279,1,0,0,0,0,64,0,-1--1--1,,1|(1190,2081)|
+1,748,387,344,1,0,0,0,0,64,0,-1--1--1,,1|(1814,2117)|
+1,749,458,344,1,0,0,0,0,64,0,-1--1--1,,1|(1890,2095)|
+1,750,459,344,1,0,0,0,0,64,0,-1--1--1,,1|(1811,2175)|
+1,751,511,344,1,0,0,0,0,64,0,-1--1--1,,1|(1755,2023)|
+1,752,457,344,1,0,0,0,0,64,0,-1--1--1,,1|(1747,2110)|
+1,753,279,344,1,0,0,0,0,64,0,-1--1--1,,1|(1540,2060)|
+1,754,303,512,1,0,0,0,0,64,0,-1--1--1,,1|(2932,1362)|
+1,755,15,512,1,0,0,0,0,64,0,-1--1--1,,1|(3451,1321)|
+1,756,377,512,1,0,0,0,0,64,0,-1--1--1,,1|(2639,1435)|
+1,757,11,236,1,0,0,0,0,64,0,-1--1--1,,1|(2526,1377)|
+1,758,12,236,1,0,0,0,0,64,0,-1--1--1,,1|(2790,1392)|
+1,759,13,236,1,0,0,0,0,64,0,-1--1--1,,1|(3053,1418)|
+1,760,14,236,1,0,0,0,0,64,0,-1--1--1,,1|(3316,1437)|
+1,761,331,334,1,0,0,0,0,64,0,-1--1--1,,1|(1752,1704)|
+1,762,295,334,1,0,0,0,0,64,0,-1--1--1,,1|(1453,1946)|
+1,763,396,334,1,0,0,0,0,64,0,-1--1--1,,1|(1957,1783)|
+1,764,331,260,1,0,0,0,0,64,0,-1--1--1,,1|(1741,1588)|
+1,765,295,260,1,0,0,0,0,64,0,-1--1--1,,1|(1448,1834)|
+1,766,396,260,1,0,0,0,0,64,0,-1--1--1,,1|(1945,1667)|
+1,767,363,308,1,0,0,0,0,64,0,-1--1--1,,1|(2651,1567)|
+1,768,378,308,1,0,0,0,0,64,0,-1--1--1,,1|(2657,1509)|
+1,769,236,308,1,0,0,0,0,64,0,-1--1--1,,1|(2946,1479)|
+1,770,334,333,1,0,0,0,0,64,0,-1--1--1,,1|(2088,1596)|
+1,771,308,333,1,0,0,0,0,64,0,-1--1--1,,1|(2660,1536)|
+1,772,378,333,1,0,0,0,0,64,0,-1--1--1,,1|(2374,1537)|
+1,773,528,333,1,0,0,0,0,64,0,-1--1--1,,1|(2362,1682)|
+1,774,333,262,1,0,0,0,0,64,0,-1--1--1,,1|(2170,1529)|
+1,775,334,262,1,0,0,0,0,64,0,-1--1--1,,1|(1878,1617)|
+1,776,379,364,1,0,0,0,0,64,0,-1--1--1,,1|(2862,1566)|
+1,777,395,364,1,0,0,0,0,64,0,-1--1--1,,1|(2642,1638)|
+1,778,262,309,1,0,0,0,0,64,0,-1--1--1,,1|(2251,1596)|
+1,779,236,309,1,0,0,0,0,64,0,-1--1--1,,1|(2744,1616)|
+1,780,286,309,1,0,0,0,0,64,0,-1--1--1,,1|(2561,2037)|
+1,781,526,309,1,0,0,0,0,64,0,-1--1--1,,1|(2735,1703)|
+1,782,399,320,1,0,0,0,0,64,0,-1--1--1,,1|(2604,1342)|
+1,783,512,320,1,0,0,0,0,64,0,-1--1--1,,1|(2674,1349)|
+1,784,364,320,1,0,0,0,0,64,0,-1--1--1,,1|(2662,1465)|
+1,785,376,320,1,0,0,0,0,64,0,-1--1--1,,1|(2514,1538)|
+1,786,526,320,1,0,0,0,0,64,0,-1--1--1,,1|(2864,1573)|
+1,787,388,320,1,0,0,0,0,64,0,-1--1--1,,1|(2657,1523)|
+1,788,262,311,1,0,0,0,0,64,0,-1--1--1,,1|(2240,1480)|
+1,789,512,311,1,0,0,0,0,64,0,-1--1--1,,1|(2534,1363)|
+1,790,236,311,1,0,0,0,0,64,0,-1--1--1,,1|(2732,1500)|
+1,791,364,311,1,0,0,0,0,64,0,-1--1--1,,1|(2526,1479)|
+1,792,320,311,1,0,0,0,0,64,0,-1--1--1,,1|(2660,1522)|
+1,793,376,311,1,0,0,0,0,64,0,-1--1--1,,1|(2374,1552)|
+1,794,526,311,1,0,0,0,0,64,0,-1--1--1,,1|(2724,1587)|
+1,795,512,310,1,0,0,0,0,64,0,-1--1--1,,1|(2747,1371)|
+1,796,236,310,1,0,0,0,0,64,0,-1--1--1,,1|(2946,1508)|
+1,797,364,310,1,0,0,0,0,64,0,-1--1--1,,1|(2735,1487)|
+1,798,320,310,1,0,0,0,0,64,0,-1--1--1,,1|(2872,1530)|
+1,799,376,310,1,0,0,0,0,64,0,-1--1--1,,1|(2587,1565)|
+1,800,526,310,1,0,0,0,0,64,0,-1--1--1,,1|(2934,1595)|
+1,801,364,347,1,0,0,0,0,64,0,-1--1--1,,1|(2607,1617)|
+1,802,286,347,1,0,0,0,0,64,0,-1--1--1,,1|(2633,2059)|
+1,803,320,347,1,0,0,0,0,64,0,-1--1--1,,1|(2744,1660)|
+1,804,310,347,1,0,0,0,0,64,0,-1--1--1,,1|(2811,1696)|
+1,805,311,347,1,0,0,0,0,64,0,-1--1--1,,1|(2604,1646)|
+1,806,524,347,1,0,0,0,0,64,0,-1--1--1,,1|(2718,1921)|
+1,807,512,321,1,0,0,0,0,64,0,-1--1--1,,1|(2470,1428)|
+1,808,376,321,1,0,0,0,0,64,0,-1--1--1,,1|(2310,1617)|
+1,809,347,321,1,0,0,0,0,64,0,-1--1--1,,1|(2511,1725)|
+1,810,309,321,1,0,0,0,0,64,0,-1--1--1,,1|(2444,1689)|
+1,811,528,321,1,0,0,0,0,64,0,-1--1--1,,1|(2368,1740)|
+1,812,262,312,1,0,0,0,0,64,0,-1--1--1,,1|(2100,1494)|
+1,813,236,312,1,0,0,0,0,64,0,-1--1--1,,1|(2592,1508)|
+1,814,321,312,1,0,0,0,0,64,0,-1--1--1,,1|(2304,1573)|
+1,815,528,312,1,0,0,0,0,64,0,-1--1--1,,1|(2292,1689)|
+1,816,398,332,1,0,0,0,0,64,0,-1--1--1,,1|(2152,1603)|
+1,817,528,332,1,0,0,0,0,64,0,-1--1--1,,1|(2359,1653)|
+1,818,397,332,1,0,0,0,0,64,0,-1--1--1,,1|(2219,1639)|
+1,819,312,332,1,0,0,0,0,64,0,-1--1--1,,1|(2307,1472)|
+1,820,344,332,1,0,0,0,0,64,0,-1--1--1,,1|(2077,1749)|
+1,821,332,330,1,0,0,0,0,64,0,-1--1--1,,1|(2181,1587)|
+1,822,363,330,1,0,0,0,0,64,0,-1--1--1,,1|(2170,1703)|
+1,823,378,330,1,0,0,0,0,64,0,-1--1--1,,1|(2175,1645)|
+1,824,528,330,1,0,0,0,0,64,0,-1--1--1,,1|(2161,1790)|
+1,825,312,330,1,0,0,0,0,64,0,-1--1--1,,1|(2108,1609)|
+1,826,260,259,1,0,0,0,0,64,0,-1--1--1,,1|(1814,1479)|
+1,827,330,259,1,0,0,0,0,64,0,-1--1--1,,1|(1878,1573)|
+1,828,378,259,1,0,0,0,0,64,0,-1--1--1,,1|(2094,1536)|
+1,829,525,259,1,0,0,0,0,64,0,-1--1--1,,1|(1983,1232)|
+1,830,259,59,1,0,0,0,0,64,0,-1--1--1,,1|(1802,1409)|
+1,831,260,59,1,0,0,0,0,64,0,-1--1--1,,1|(1800,1437)|
+1,832,262,59,1,0,0,0,0,64,0,-1--1--1,,1|(1870,1444)|
+1,833,59,266,1,0,0,0,0,64,0,-1--1--1,,1|(1742,1413)|
+1,834,331,266,1,0,0,0,0,64,0,-1--1--1,,1|(1668,1566)|
+1,835,262,261,1,0,0,0,0,64,0,-1--1--1,,1|(1954,1479)|
+1,836,332,261,1,0,0,0,0,64,0,-1--1--1,,1|(2170,1471)|
+1,837,59,261,1,0,0,0,0,64,0,-1--1--1,,1|(1882,1399)|
+1,838,525,261,1,0,0,0,0,64,0,-1--1--1,,1|(2053,1225)|
+1,839,312,261,1,0,0,0,0,64,0,-1--1--1,,1|(2097,1493)|
+1,840,399,315,1,0,0,0,0,64,0,-1--1--1,,1|(2172,1268)|
+1,841,512,315,1,0,0,0,0,64,0,-1--1--1,,1|(2242,1275)|
+1,842,364,315,1,0,0,0,0,64,0,-1--1--1,,1|(2231,1391)|
+1,843,376,315,1,0,0,0,0,64,0,-1--1--1,,1|(2082,1464)|
+1,844,525,315,1,0,0,0,0,64,0,-1--1--1,,1|(2044,1138)|
+1,845,388,315,1,0,0,0,0,64,0,-1--1--1,,1|(2226,1447)|
+1,846,315,317,1,0,0,0,0,64,0,-1--1--1,,1|(1954,1247)|
+1,847,261,317,1,0,0,0,0,64,0,-1--1--1,,1|(1948,1334)|
+1,848,512,317,1,0,0,0,0,64,0,-1--1--1,,1|(2240,1246)|
+1,849,364,317,1,0,0,0,0,64,0,-1--1--1,,1|(2228,1361)|
+1,850,376,317,1,0,0,0,0,64,0,-1--1--1,,1|(2079,1435)|
+1,851,525,317,1,0,0,0,0,64,0,-1--1--1,,1|(2041,1109)|
+1,852,315,365,1,0,0,0,0,64,0,-1--1--1,,1|(2097,1233)|
+1,853,317,365,1,0,0,0,0,64,0,-1--1--1,,1|(2100,1204)|
+1,854,364,365,1,0,0,0,0,64,0,-1--1--1,,1|(2368,1348)|
+1,855,525,365,1,0,0,0,0,64,0,-1--1--1,,1|(2181,1095)|
+1,856,365,316,1,0,0,0,0,64,0,-1--1--1,,1|(2117,1406)|
+1,857,261,316,1,0,0,0,0,64,0,-1--1--1,,1|(1966,1508)|
+1,858,512,316,1,0,0,0,0,64,0,-1--1--1,,1|(2255,1417)|
+1,859,376,316,1,0,0,0,0,64,0,-1--1--1,,1|(2097,1609)|
+1,860,528,316,1,0,0,0,0,64,0,-1--1--1,,1|(2155,1732)|
+1,861,316,513,1,0,0,0,0,64,0,-1--1--1,,1|(2518,1507)|
+1,862,321,513,1,0,0,0,0,64,0,-1--1--1,,1|(2725,1536)|
+1,863,519,319,1,0,0,0,0,64,0,-1--1--1,,1|(3854,1479)|
+1,864,520,319,1,0,0,0,0,64,0,-1--1--1,,1|(3712,1500)|
+1,865,520,133,1,0,0,0,0,64,0,-1--1--1,,1|(3808,1516)|
+1,866,14,133,1,0,0,0,0,64,0,-1--1--1,,1|(3695,1462)|
+1,867,527,133,1,0,0,0,0,64,0,-1--1--1,,1|(3610,1379)|
+1,868,513,119,1,0,0,0,0,64,0,-1--1--1,,1|(3122,1528)|
+1,869,133,119,1,0,0,0,0,64,0,-1--1--1,,1|(3422,1586)|
+1,870,13,119,1,0,0,0,0,64,0,-1--1--1,,1|(3168,1462)|
+1,871,527,119,1,0,0,0,0,64,0,-1--1--1,,1|(3346,1406)|
+1,872,513,105,1,0,0,0,0,64,0,-1--1--1,,1|(2858,1556)|
+1,873,119,105,1,0,0,0,0,64,0,-1--1--1,,1|(2895,1586)|
+1,874,133,105,1,0,0,0,0,64,0,-1--1--1,,1|(3159,1590)|
+1,875,12,105,1,0,0,0,0,64,0,-1--1--1,,1|(2641,1462)|
+1,876,526,105,1,0,0,0,0,64,0,-1--1--1,,1|(2782,1607)|
+1,877,513,238,1,0,0,0,0,64,0,-1--1--1,,1|(2937,1493)|
+1,878,105,238,1,0,0,0,0,64,0,-1--1--1,,1|(2710,1496)|
+1,879,119,238,1,0,0,0,0,64,0,-1--1--1,,1|(2974,1522)|
+1,880,133,238,1,0,0,0,0,64,0,-1--1--1,,1|(3239,1534)|
+1,881,11,238,1,0,0,0,0,64,0,-1--1--1,,1|(2456,1377)|
+1,882,526,238,1,0,0,0,0,64,0,-1--1--1,,1|(2861,1544)|
+1,883,513,91,1,0,0,0,0,64,0,-1--1--1,,1|(2594,1563)|
+1,884,105,91,1,0,0,0,0,64,0,-1--1--1,,1|(2369,1586)|
+1,885,119,91,1,0,0,0,0,64,0,-1--1--1,,1|(2632,1590)|
+1,886,133,91,1,0,0,0,0,64,0,-1--1--1,,1|(2896,1590)|
+1,887,59,264,1,0,0,0,0,64,0,-1--1--1,,1|(2022,1385)|
+1,888,91,264,1,0,0,0,0,64,0,-1--1--1,,1|(2167,1498)|
+1,889,528,264,1,0,0,0,0,64,0,-1--1--1,,1|(2289,1660)|
+1,890,238,264,1,0,0,0,0,64,0,-1--1--1,,1|(2520,1478)|
+1,891,11,237,1,0,0,0,0,64,0,-1--1--1,,1|(2168,1313)|
+1,892,525,237,1,0,0,0,0,64,0,-1--1--1,,1|(2184,1124)|
+1,893,238,237,1,0,0,0,0,64,0,-1--1--1,,1|(2511,1391)|
+1,894,105,239,1,0,0,0,0,64,0,-1--1--1,,1|(2701,1409)|
+1,895,12,239,1,0,0,0,0,64,0,-1--1--1,,1|(2711,1312)|
+1,896,526,239,1,0,0,0,0,64,0,-1--1--1,,1|(2852,1457)|
+1,897,119,240,1,0,0,0,0,64,0,-1--1--1,,1|(3184,1501)|
+1,898,13,240,1,0,0,0,0,64,0,-1--1--1,,1|(3194,1404)|
+1,899,527,240,1,0,0,0,0,64,0,-1--1--1,,1|(3371,1348)|
+1,900,133,241,1,0,0,0,0,64,0,-1--1--1,,1|(3727,1500)|
+1,901,14,241,1,0,0,0,0,64,0,-1--1--1,,1|(3737,1402)|
+1,902,527,241,1,0,0,0,0,64,0,-1--1--1,,1|(3651,1320)|
+1,903,332,275,1,0,0,0,0,64,0,-1--1--1,,1|(2651,1335)|
+1,904,237,275,1,0,0,0,0,64,0,-1--1--1,,1|(2590,1246)|
+1,905,239,275,1,0,0,0,0,64,0,-1--1--1,,1|(2870,1269)|
+1,906,240,275,1,0,0,0,0,64,0,-1--1--1,,1|(3071,1377)|
+1,907,241,275,1,0,0,0,0,64,0,-1--1--1,,1|(3353,1392)|
+1,908,264,275,1,0,0,0,0,64,0,-1--1--1,,1|(2582,1333)|
+1,909,526,275,1,0,0,0,0,64,0,-1--1--1,,1|(2922,1450)|
+1,910,237,96,1,0,0,0,0,64,0,-1--1--1,,1|(2167,1229)|
+1,911,264,96,1,0,0,0,0,64,0,-1--1--1,,1|(2159,1316)|
+1,912,525,96,1,0,0,0,0,64,0,-1--1--1,,1|(2112,1077)|
+1,913,275,96,1,0,0,0,0,64,0,-1--1--1,,1|(2519,1252)|
+1,914,382,110,1,0,0,0,0,64,0,-1--1--1,,1|(2783,1209)|
+1,915,239,110,1,0,0,0,0,64,0,-1--1--1,,1|(2710,1231)|
+1,916,526,110,1,0,0,0,0,64,0,-1--1--1,,1|(2763,1412)|
+1,917,275,110,1,0,0,0,0,64,0,-1--1--1,,1|(2780,1238)|
+1,918,240,124,1,0,0,0,0,64,0,-1--1--1,,1|(3175,1313)|
+1,919,527,124,1,0,0,0,0,64,0,-1--1--1,,1|(3327,1211)|
+1,920,275,124,1,0,0,0,0,64,0,-1--1--1,,1|(3044,1212)|
+1,921,241,138,1,0,0,0,0,64,0,-1--1--1,,1|(3719,1314)|
+1,922,527,138,1,0,0,0,0,64,0,-1--1--1,,1|(3590,1184)|
+1,923,237,100,1,0,0,0,0,64,0,-1--1--1,,1|(2308,1314)|
+1,924,528,100,1,0,0,0,0,64,0,-1--1--1,,1|(2349,1611)|
+1,925,275,100,1,0,0,0,0,64,0,-1--1--1,,1|(2658,1349)|
+1,926,382,114,1,0,0,0,0,64,0,-1--1--1,,1|(2925,1293)|
+1,927,239,114,1,0,0,0,0,64,0,-1--1--1,,1|(2852,1315)|
+1,928,526,114,1,0,0,0,0,64,0,-1--1--1,,1|(2905,1496)|
+1,929,275,114,1,0,0,0,0,64,0,-1--1--1,,1|(2923,1323)|
+1,930,240,128,1,0,0,0,0,64,0,-1--1--1,,1|(3316,1397)|
+1,931,527,128,1,0,0,0,0,64,0,-1--1--1,,1|(3468,1295)|
+1,932,275,128,1,0,0,0,0,64,0,-1--1--1,,1|(3185,1296)|
+1,933,379,11,1,0,0,0,0,64,0,-1--1--1,,1|(2656,1523)|
+1,934,460,11,1,0,0,0,0,64,0,-1--1--1,,1|(2186,1240)|
+1,935,96,274,1,0,0,0,0,64,0,-1--1--1,,1|(2455,1164)|
+1,936,110,274,1,0,0,0,0,64,0,-1--1--1,,1|(2718,1185)|
+1,937,124,274,1,0,0,0,0,64,0,-1--1--1,,1|(2981,1211)|
+1,938,138,274,1,0,0,0,0,64,0,-1--1--1,,1|(3244,1223)|
+1,939,382,314,1,0,0,0,0,64,0,-1--1--1,,1|(3012,1240)|
+1,940,239,314,1,0,0,0,0,64,0,-1--1--1,,1|(2940,1262)|
+1,941,241,314,1,0,0,0,0,64,0,-1--1--1,,1|(3422,1392)|
+1,942,527,314,1,0,0,0,0,64,0,-1--1--1,,1|(3292,1268)|
+1,943,275,314,1,0,0,0,0,64,0,-1--1--1,,1|(3010,1269)|
+1,944,382,313,1,0,0,0,0,64,0,-1--1--1,,1|(2732,1268)|
+1,945,237,313,1,0,0,0,0,64,0,-1--1--1,,1|(2380,1262)|
+1,946,239,313,1,0,0,0,0,64,0,-1--1--1,,1|(2660,1290)|
+1,947,240,313,1,0,0,0,0,64,0,-1--1--1,,1|(2862,1392)|
+1,948,264,313,1,0,0,0,0,64,0,-1--1--1,,1|(2371,1349)|
+1,949,275,313,1,0,0,0,0,64,0,-1--1--1,,1|(2730,1297)|
+1,950,319,340,1,0,0,0,0,64,0,-1--1--1,,1|(3374,1667)|
+1,951,513,340,1,0,0,0,0,64,0,-1--1--1,,1|(3164,1646)|
+1,952,461,340,1,0,0,0,0,64,0,-1--1--1,,1|(3214,1827)|
+1,953,340,367,1,0,0,0,0,64,0,-1--1--1,,1|(3158,1892)|
+1,954,462,367,1,0,0,0,0,64,0,-1--1--1,,1|(3086,1943)|
+1,955,373,367,1,0,0,0,0,64,0,-1--1--1,,1|(2872,1922)|
+1,956,367,324,1,0,0,0,0,64,0,-1--1--1,,1|(3015,2037)|
+1,957,340,324,1,0,0,0,0,64,0,-1--1--1,,1|(3094,1957)|
+1,958,464,249,1,0,0,0,0,64,0,-1--1--1,,1|(2870,2139)|
+1,959,20,249,1,0,0,0,0,64,0,-1--1--1,,1|(2915,2174)|
+1,960,463,249,1,0,0,0,0,64,0,-1--1--1,,1|(2946,2088)|
+1,961,379,249,1,0,0,0,0,64,0,-1--1--1,,1|(3106,1899)|
+1,962,324,249,1,0,0,0,0,64,0,-1--1--1,,1|(2946,2117)|
+1,963,395,249,1,0,0,0,0,64,0,-1--1--1,,1|(2887,1965)|
+1,964,388,249,1,0,0,0,0,64,0,-1--1--1,,1|(2754,1838)|
+1,965,313,325,1,0,0,0,0,64,0,-1--1--1,,1|(2683,1494)|
+1,966,249,325,1,0,0,0,0,64,0,-1--1--1,,1|(2849,1950)|
+1,967,526,325,1,0,0,0,0,64,0,-1--1--1,,1|(2875,1689)|
+1,968,363,350,1,0,0,0,0,64,0,-1--1--1,,1|(2318,1776)|
+1,969,378,350,1,0,0,0,0,64,0,-1--1--1,,1|(2324,1718)|
+1,970,313,350,1,0,0,0,0,64,0,-1--1--1,,1|(2407,1579)|
+1,971,321,350,1,0,0,0,0,64,0,-1--1--1,,1|(2321,1747)|
+1,972,528,350,1,0,0,0,0,64,0,-1--1--1,,1|(2310,1863)|
+1,973,295,350,1,0,0,0,0,64,0,-1--1--1,,1|(1671,2001)|
+1,974,378,369,1,0,0,0,0,64,0,-1--1--1,,1|(2595,1603)|
+1,975,325,369,1,0,0,0,0,64,0,-1--1--1,,1|(2794,1711)|
+1,976,526,369,1,0,0,0,0,64,0,-1--1--1,,1|(2872,1660)|
+1,977,350,374,1,0,0,0,0,64,0,-1--1--1,,1|(2377,1813)|
+1,978,465,374,1,0,0,0,0,64,0,-1--1--1,,1|(2587,1834)|
+1,979,369,374,1,0,0,0,0,64,0,-1--1--1,,1|(2665,1754)|
+1,980,374,368,1,0,0,0,0,64,0,-1--1--1,,1|(2526,1827)|
+1,981,325,368,1,0,0,0,0,64,0,-1--1--1,,1|(2665,1812)|
+1,982,368,354,1,0,0,0,0,64,0,-1--1--1,,1|(2315,1935)|
+1,983,59,263,1,0,0,0,0,64,0,-1--1--1,,1|(2170,1496)|
+1,984,236,263,1,0,0,0,0,64,0,-1--1--1,,1|(2741,1587)|
+1,985,274,263,1,0,0,0,0,64,0,-1--1--1,,1|(2683,1464)|
+1,986,526,263,1,0,0,0,0,64,0,-1--1--1,,1|(2732,1674)|
+1,987,285,163,1,0,0,0,0,64,0,-1--1--1,,1|(2678,2175)|
+1,988,286,163,1,0,0,0,0,64,0,-1--1--1,,1|(2667,2263)|
+1,989,467,163,1,0,0,0,0,64,0,-1--1--1,,1|(2740,2241)|
+1,990,524,163,1,0,0,0,0,64,0,-1--1--1,,1|(2752,2125)|
+1,991,468,163,1,0,0,0,0,64,0,-1--1--1,,1|(2749,2154)|
+1,992,470,168,1,0,0,0,0,64,0,-1--1--1,,1|(3093,2263)|
+1,993,263,168,1,0,0,0,0,64,0,-1--1--1,,1|(2838,1923)|
+1,994,524,168,1,0,0,0,0,64,0,-1--1--1,,1|(2968,2104)|
+1,995,469,168,1,0,0,0,0,64,0,-1--1--1,,1|(3104,2174)|
+1,996,400,173,1,0,0,0,0,64,0,-1--1--1,,1|(2854,2350)|
+1,997,20,173,1,0,0,0,0,64,0,-1--1--1,,1|(2911,2301)|
+1,998,471,173,1,0,0,0,0,64,0,-1--1--1,,1|(2851,2379)|
+1,999,466,173,1,0,0,0,0,64,0,-1--1--1,,1|(2848,2408)|
+1,1000,401,173,1,0,0,0,0,64,0,-1--1--1,,1|(2433,2326)|
+1,1001,400,20,1,0,0,0,0,64,0,-1--1--1,,1|(2845,2259)|
+1,1002,519,318,1,0,0,0,0,64,0,-1--1--1,,1|(4471,1277)|
+1,1003,520,318,1,0,0,0,0,64,0,-1--1--1,,1|(4332,1305)|
+1,1004,243,246,1,0,0,0,0,64,0,-1--1--1,,1|(3573,1653)|
+1,1005,377,246,1,0,0,0,0,64,0,-1--1--1,,1|(2528,1739)|
+1,1006,16,242,1,0,0,0,0,64,0,-1--1--1,,1|(5022,1404)|
+1,1007,303,242,1,0,0,0,0,64,0,-1--1--1,,1|(4200,1420)|
+1,1008,377,242,1,0,0,0,0,64,0,-1--1--1,,1|(3917,1507)|
+1,1009,242,276,1,0,0,0,0,64,0,-1--1--1,,1|(3782,1566)|
+1,1010,319,276,1,0,0,0,0,64,0,-1--1--1,,1|(3013,1595)|
+1,1011,472,276,1,0,0,0,0,64,0,-1--1--1,,1|(2441,1704)|
+1,1012,276,244,1,0,0,0,0,64,0,-1--1--1,,1|(1892,1711)|
+1,1013,473,244,1,0,0,0,0,64,0,-1--1--1,,1|(1181,1820)|
+1,1014,18,244,1,0,0,0,0,64,0,-1--1--1,,1|(1319,1799)|
+1,1015,376,244,1,0,0,0,0,64,0,-1--1--1,,1|(1753,1711)|
+1,1016,529,244,1,0,0,0,0,64,0,-1--1--1,,1|(1105,1871)|
+1,1017,246,244,1,0,0,0,0,64,0,-1--1--1,,1|(1748,1798)|
+1,1018,244,63,1,0,0,0,0,64,0,-1--1--1,,1|(1318,1669)|
+1,1019,267,63,1,0,0,0,0,64,0,-1--1--1,,1|(1330,1553)|
+1,1020,268,63,1,0,0,0,0,64,0,-1--1--1,,1|(1601,1668)|
+1,1021,63,143,1,0,0,0,0,64,0,-1--1--1,,1|(1280,1741)|
+1,1022,276,143,1,0,0,0,0,64,0,-1--1--1,,1|(1838,1764)|
+1,1023,18,143,1,0,0,0,0,64,0,-1--1--1,,1|(1269,1858)|
+1,1024,529,143,1,0,0,0,0,64,0,-1--1--1,,1|(1054,1929)|
+1,1025,276,277,1,0,0,0,0,64,0,-1--1--1,,1|(2177,1740)|
+1,1026,143,277,1,0,0,0,0,64,0,-1--1--1,,1|(1481,1792)|
+1,1027,63,245,1,0,0,0,0,64,0,-1--1--1,,1|(1334,1711)|
+1,1028,143,245,1,0,0,0,0,64,0,-1--1--1,,1|(1201,1816)|
+1,1029,18,245,1,0,0,0,0,64,0,-1--1--1,,1|(1322,1828)|
+1,1030,529,245,1,0,0,0,0,64,0,-1--1--1,,1|(1108,1900)|
+1,1031,245,148,1,0,0,0,0,64,0,-1--1--1,,1|(1337,1913)|
+1,1032,389,148,1,0,0,0,0,64,0,-1--1--1,,1|(1625,1854)|
+1,1033,398,148,1,0,0,0,0,64,0,-1--1--1,,1|(1686,1947)|
+1,1034,476,148,1,0,0,0,0,64,0,-1--1--1,,1|(1383,2152)|
+1,1035,511,148,1,0,0,0,0,64,0,-1--1--1,,1|(1538,2021)|
+1,1036,529,148,1,0,0,0,0,64,0,-1--1--1,,1|(1185,2015)|
+1,1037,279,148,1,0,0,0,0,64,0,-1--1--1,,1|(1322,2058)|
+1,1038,246,148,1,0,0,0,0,64,0,-1--1--1,,1|(1823,1948)|
+1,1039,383,148,1,0,0,0,0,64,0,-1--1--1,,1|(1627,1823)|
+1,1040,397,148,1,0,0,0,0,64,0,-1--1--1,,1|(1752,1977)|
+1,1041,529,18,1,0,0,0,0,64,0,-1--1--1,,1|(1175,1917)|
+1,1042,246,18,1,0,0,0,0,64,0,-1--1--1,,1|(1816,1851)|
+1,1043,276,323,1,0,0,0,0,64,0,-1--1--1,,1|(2240,1652)|
+1,1044,475,323,1,0,0,0,0,64,0,-1--1--1,,1|(2009,1834)|
+1,1045,246,323,1,0,0,0,0,64,0,-1--1--1,,1|(2091,1725)|
+1,1046,474,278,1,0,0,0,0,64,0,-1--1--1,,1|(1187,1936)|
+1,1047,245,278,1,0,0,0,0,64,0,-1--1--1,,1|(1266,1856)|
+1,1048,323,278,1,0,0,0,0,64,0,-1--1--1,,1|(1621,1796)|
+1,1049,148,278,1,0,0,0,0,64,0,-1--1--1,,1|(1318,1984)|
+1,1050,529,278,1,0,0,0,0,64,0,-1--1--1,,1|(1114,1958)|
+1,1051,377,248,1,0,0,0,0,64,0,-1--1--1,,1|(2320,1826)|
+1,1052,429,248,1,0,0,0,0,64,0,-1--1--1,,1|(1808,2088)|
+1,1053,303,280,1,0,0,0,0,64,0,-1--1--1,,1|(2598,1710)|
+1,1054,248,280,1,0,0,0,0,64,0,-1--1--1,,1|(1814,1943)|
+1,1055,269,67,1,0,0,0,0,64,0,-1--1--1,,1|(1425,1572)|
+1,1056,270,67,1,0,0,0,0,64,0,-1--1--1,,1|(1626,1680)|
+1,1057,67,153,1,0,0,0,0,64,0,-1--1--1,,1|(1722,1716)|
+1,1058,280,153,1,0,0,0,0,64,0,-1--1--1,,1|(1822,1878)|
+1,1059,19,153,1,0,0,0,0,64,0,-1--1--1,,1|(1711,1833)|
+1,1060,530,153,1,0,0,0,0,64,0,-1--1--1,,1|(1891,1915)|
+1,1061,477,153,1,0,0,0,0,64,0,-1--1--1,,1|(1894,1886)|
+1,1062,280,281,1,0,0,0,0,64,0,-1--1--1,,1|(1881,1820)|
+1,1063,153,281,1,0,0,0,0,64,0,-1--1--1,,1|(1892,1786)|
+1,1064,67,247,1,0,0,0,0,64,0,-1--1--1,,1|(1648,1758)|
+1,1065,153,247,1,0,0,0,0,64,0,-1--1--1,,1|(1761,1887)|
+1,1066,19,247,1,0,0,0,0,64,0,-1--1--1,,1|(1636,1875)|
+1,1067,530,247,1,0,0,0,0,64,0,-1--1--1,,1|(1817,1957)|
+1,1068,389,158,1,0,0,0,0,64,0,-1--1--1,,1|(1723,1844)|
+1,1069,247,158,1,0,0,0,0,64,0,-1--1--1,,1|(1639,1982)|
+1,1070,530,158,1,0,0,0,0,64,0,-1--1--1,,1|(1776,2025)|
+1,1071,248,158,1,0,0,0,0,64,0,-1--1--1,,1|(1706,2018)|
+1,1072,383,158,1,0,0,0,0,64,0,-1--1--1,,1|(1726,1815)|
+1,1073,530,19,1,0,0,0,0,64,0,-1--1--1,,1|(1766,1927)|
+1,1074,248,19,1,0,0,0,0,64,0,-1--1--1,,1|(1696,1920)|
+1,1075,281,282,1,0,0,0,0,64,0,-1--1--1,,1|(2038,1820)|
+1,1076,153,282,1,0,0,0,0,64,0,-1--1--1,,1|(1971,1866)|
+1,1077,478,282,1,0,0,0,0,64,0,-1--1--1,,1|(2088,2030)|
+1,1078,248,282,1,0,0,0,0,64,0,-1--1--1,,1|(1957,1929)|
+1,1079,479,283,1,0,0,0,0,64,0,-1--1--1,,1|(1957,2073)|
+1,1080,247,283,1,0,0,0,0,64,0,-1--1--1,,1|(1755,1965)|
+1,1081,282,283,1,0,0,0,0,64,0,-1--1--1,,1|(1965,1986)|
+1,1082,158,283,1,0,0,0,0,64,0,-1--1--1,,1|(1702,2023)|
+1,1083,530,283,1,0,0,0,0,64,0,-1--1--1,,1|(1892,2008)|
+1,1084,319,287,1,0,0,0,0,64,0,-1--1--1,,1|(4060,1478)|
+1,1085,390,287,1,0,0,0,0,64,0,-1--1--1,,1|(4353,1336)|
+1,1086,242,288,1,0,0,0,0,64,0,-1--1--1,,1|(4272,1537)|
+1,1087,276,288,1,0,0,0,0,64,0,-1--1--1,,1|(3008,1565)|
+1,1088,277,288,1,0,0,0,0,64,0,-1--1--1,,1|(2655,1652)|
+1,1089,390,288,1,0,0,0,0,64,0,-1--1--1,,1|(3795,1417)|
+1,1090,287,177,1,0,0,0,0,64,0,-1--1--1,,1|(4647,1419)|
+1,1091,480,177,1,0,0,0,0,64,0,-1--1--1,,1|(4659,1303)|
+1,1092,287,185,1,0,0,0,0,64,0,-1--1--1,,1|(4490,1589)|
+1,1093,290,185,1,0,0,0,0,64,0,-1--1--1,,1|(4437,1408)|
+1,1094,481,185,1,0,0,0,0,64,0,-1--1--1,,1|(4277,1597)|
+1,1095,318,289,1,0,0,0,0,64,0,-1--1--1,,1|(4766,1247)|
+1,1096,484,289,1,0,0,0,0,64,0,-1--1--1,,1|(4766,1218)|
+1,1097,485,289,1,0,0,0,0,64,0,-1--1--1,,1|(4830,1283)|
+1,1098,288,181,1,0,0,0,0,64,0,-1--1--1,,1|(4091,1452)|
+1,1099,16,181,1,0,0,0,0,64,0,-1--1--1,,1|(4844,1396)|
+1,1100,482,181,1,0,0,0,0,64,0,-1--1--1,,1|(4717,1485)|
+1,1101,243,181,1,0,0,0,0,64,0,-1--1--1,,1|(4792,1434)|
+1,1102,483,181,1,0,0,0,0,64,0,-1--1--1,,1|(4720,1456)|
+1,1103,289,181,1,0,0,0,0,64,0,-1--1--1,,1|(4731,1340)|
+1,1104,17,189,1,0,0,0,0,64,0,-1--1--1,,1|(4397,1781)|
+1,1105,402,189,1,0,0,0,0,64,0,-1--1--1,,1|(4548,1440)|
+1,1106,379,15,1,0,0,0,0,64,0,-1--1--1,,1|(3797,1465)|
+1,1107,393,15,1,0,0,0,0,64,0,-1--1--1,,1|(3933,1495)|
+1,1108,243,16,1,0,0,0,0,64,0,-1--1--1,,1|(4943,1402)|
+1,1109,292,209,1,0,0,0,0,64,0,-1--1--1,,1|(3339,158)|
+1,1110,3,209,1,0,0,0,0,64,0,-1--1--1,,1|(3171,194)|
+1,1111,4,213,1,0,0,0,0,64,0,-1--1--1,,1|(3444,251)|
+1,1112,488,213,1,0,0,0,0,64,0,-1--1--1,,1|(3259,296)|
+1,1113,486,3,1,0,0,0,0,64,0,-1--1--1,,1|(3052,286)|
+1,1114,328,257,1,0,0,0,0,64,0,-1--1--1,,1|(1330,1153)|
+1,1115,300,257,1,0,0,0,0,64,0,-1--1--1,,1|(1548,1087)|
+1,1116,487,228,1,0,0,0,0,64,0,-1--1--1,,1|(2998,225)|
+1,1117,384,228,1,0,0,0,0,64,0,-1--1--1,,1|(2639,470)|
+1,1118,3,228,1,0,0,0,0,64,0,-1--1--1,,1|(3053,166)|
+1,1119,257,258,1,0,0,0,0,64,0,-1--1--1,,1|(1660,904)|
+1,1120,228,258,1,0,0,0,0,64,0,-1--1--1,,1|(2533,432)|
+1,1121,257,55,1,0,0,0,0,64,0,-1--1--1,,1|(1439,1127)|
+1,1122,258,55,1,0,0,0,0,64,0,-1--1--1,,1|(1742,923)|
+1,1123,55,227,1,0,0,0,0,64,0,-1--1--1,,1|(1848,874)|
+1,1124,384,227,1,0,0,0,0,64,0,-1--1--1,,1|(2231,783)|
+1,1125,3,227,1,0,0,0,0,64,0,-1--1--1,,1|(2654,484)|
+1,1126,250,271,1,0,0,0,0,64,0,-1--1--1,,1|(993,408)|
+1,1127,392,271,1,0,0,0,0,64,0,-1--1--1,,1|(1125,508)|
+1,1128,489,271,1,0,0,0,0,64,0,-1--1--1,,1|(1266,551)|
+1,1129,490,271,1,0,0,0,0,64,0,-1--1--1,,1|(1254,609)|
+1,1130,5,76,1,0,0,0,0,64,0,-1--1--1,,1|(1640,816)|
+1,1131,522,76,1,0,0,0,0,64,0,-1--1--1,,1|(1813,794)|
+1,1132,271,76,1,0,0,0,0,64,0,-1--1--1,,1|(1540,679)|
+1,1133,491,72,1,0,0,0,0,64,0,-1--1--1,,1|(1521,559)|
+1,1134,5,72,1,0,0,0,0,64,0,-1--1--1,,1|(1475,741)|
+1,1135,271,72,1,0,0,0,0,64,0,-1--1--1,,1|(1376,603)|
+1,1136,403,231,1,0,0,0,0,64,0,-1--1--1,,1|(2590,784)|
+1,1137,377,231,1,0,0,0,0,64,0,-1--1--1,,1|(2358,1209)|
+1,1138,522,5,1,0,0,0,0,64,0,-1--1--1,,1|(1656,809)|
+1,1139,231,5,1,0,0,0,0,64,0,-1--1--1,,1|(1726,816)|
+1,1140,250,326,1,0,0,0,0,64,0,-1--1--1,,1|(1057,347)|
+1,1141,5,229,1,0,0,0,0,64,0,-1--1--1,,1|(1578,783)|
+1,1142,76,229,1,0,0,0,0,64,0,-1--1--1,,1|(1734,798)|
+1,1143,522,229,1,0,0,0,0,64,0,-1--1--1,,1|(1750,761)|
+1,1144,492,299,1,0,0,0,0,64,0,-1--1--1,,1|(1966,551)|
+1,1145,229,299,1,0,0,0,0,64,0,-1--1--1,,1|(1811,653)|
+1,1146,326,299,1,0,0,0,0,64,0,-1--1--1,,1|(1685,494)|
+1,1147,227,299,1,0,0,0,0,64,0,-1--1--1,,1|(2094,652)|
+1,1148,493,299,1,0,0,0,0,64,0,-1--1--1,,1|(1966,522)|
+1,1149,299,273,1,0,0,0,0,64,0,-1--1--1,,1|(1966,609)|
+1,1150,383,273,1,0,0,0,0,64,0,-1--1--1,,1|(1860,1097)|
+1,1151,303,233,1,0,0,0,0,64,0,-1--1--1,,1|(3330,1102)|
+1,1152,494,233,1,0,0,0,0,64,0,-1--1--1,,1|(3366,725)|
+1,1153,8,233,1,0,0,0,0,64,0,-1--1--1,,1|(3874,770)|
+1,1154,377,233,1,0,0,0,0,64,0,-1--1--1,,1|(3054,1172)|
+1,1155,76,81,1,0,0,0,0,64,0,-1--1--1,,1|(2106,802)|
+1,1156,233,81,1,0,0,0,0,64,0,-1--1--1,,1|(2890,822)|
+1,1157,6,81,1,0,0,0,0,64,0,-1--1--1,,1|(2261,816)|
+1,1158,514,81,1,0,0,0,0,64,0,-1--1--1,,1|(2317,929)|
+1,1159,233,272,1,0,0,0,0,64,0,-1--1--1,,1|(3152,804)|
+1,1160,81,272,1,0,0,0,0,64,0,-1--1--1,,1|(2677,795)|
+1,1161,76,232,1,0,0,0,0,64,0,-1--1--1,,1|(1879,842)|
+1,1162,81,232,1,0,0,0,0,64,0,-1--1--1,,1|(2189,873)|
+1,1163,6,232,1,0,0,0,0,64,0,-1--1--1,,1|(2034,858)|
+1,1164,514,232,1,0,0,0,0,64,0,-1--1--1,,1|(2091,971)|
+1,1165,389,86,1,0,0,0,0,64,0,-1--1--1,,1|(1934,1128)|
+1,1166,232,86,1,0,0,0,0,64,0,-1--1--1,,1|(2022,752)|
+1,1167,273,86,1,0,0,0,0,64,0,-1--1--1,,1|(2033,636)|
+1,1168,514,86,1,0,0,0,0,64,0,-1--1--1,,1|(2153,853)|
+1,1169,231,86,1,0,0,0,0,64,0,-1--1--1,,1|(2027,694)|
+1,1170,514,6,1,0,0,0,0,64,0,-1--1--1,,1|(2162,944)|
+1,1171,231,6,1,0,0,0,0,64,0,-1--1--1,,1|(2036,785)|
+1,1172,233,301,1,0,0,0,0,64,0,-1--1--1,,1|(2870,784)|
+1,1173,231,301,1,0,0,0,0,64,0,-1--1--1,,1|(2170,733)|
+1,1174,72,230,1,0,0,0,0,64,0,-1--1--1,,1|(1596,779)|
+1,1175,5,230,1,0,0,0,0,64,0,-1--1--1,,1|(1587,870)|
+1,1176,76,230,1,0,0,0,0,64,0,-1--1--1,,1|(1742,885)|
+1,1177,497,230,1,0,0,0,0,64,0,-1--1--1,,1|(1697,754)|
+1,1178,495,230,1,0,0,0,0,64,0,-1--1--1,,1|(1744,993)|
+1,1179,55,230,1,0,0,0,0,64,0,-1--1--1,,1|(1573,1006)|
+1,1180,232,230,1,0,0,0,0,64,0,-1--1--1,,1|(1822,913)|
+1,1181,496,230,1,0,0,0,0,64,0,-1--1--1,,1|(1691,812)|
+1,1182,301,230,1,0,0,0,0,64,0,-1--1--1,,1|(2037,870)|
+1,1183,86,230,1,0,0,0,0,64,0,-1--1--1,,1|(1906,810)|
+1,1184,522,230,1,0,0,0,0,64,0,-1--1--1,,1|(1758,848)|
+1,1185,272,291,1,0,0,0,0,64,0,-1--1--1,,1|(3495,695)|
+1,1186,390,291,1,0,0,0,0,64,0,-1--1--1,,1|(4031,928)|
+1,1187,291,193,1,0,0,0,0,64,0,-1--1--1,,1|(4378,640)|
+1,1188,290,193,1,0,0,0,0,64,0,-1--1--1,,1|(4562,920)|
+1,1189,498,193,1,0,0,0,0,64,0,-1--1--1,,1|(4729,674)|
+1,1190,291,201,1,0,0,0,0,64,0,-1--1--1,,1|(4195,541)|
+1,1191,499,201,1,0,0,0,0,64,0,-1--1--1,,1|(4271,490)|
+1,1192,9,197,1,0,0,0,0,64,0,-1--1--1,,1|(4844,759)|
+1,1193,402,197,1,0,0,0,0,64,0,-1--1--1,,1|(4632,985)|
+1,1194,500,205,1,0,0,0,0,64,0,-1--1--1,,1|(4525,507)|
+1,1195,7,205,1,0,0,0,0,64,0,-1--1--1,,1|(4424,345)|
+1,1196,403,8,1,0,0,0,0,64,0,-1--1--1,,1|(3803,711)|
+1,1197,314,345,1,0,0,0,0,64,0,-1--1--1,,1|(2674,1534)|
+1,1198,63,265,1,0,0,0,0,64,0,-1--1--1,,1|(1328,1653)|
+1,1199,59,265,1,0,0,0,0,64,0,-1--1--1,,1|(1543,1549)|
+1,1200,67,265,1,0,0,0,0,64,0,-1--1--1,,1|(1426,1663)|
+1,1201,345,284,1,0,0,0,0,64,0,-1--1--1,,1|(1621,2028)|
+1,1202,158,284,1,0,0,0,0,64,0,-1--1--1,,1|(1293,2179)|
+1,1203,401,284,1,0,0,0,0,64,0,-1--1--1,,1|(1468,2320)|
+1,1204,391,284,1,0,0,0,0,64,0,-1--1--1,,1|(831,2335)|
+1,1205,76,218,1,0,0,0,0,64,0,-1--1--1,,1|(1123,1702)|
+1,1206,265,218,1,0,0,0,0,64,0,-1--1--1,,1|(853,2129)|
+1,1207,284,218,1,0,0,0,0,64,0,-1--1--1,,1|(705,2425)|
+1,1208,391,218,1,0,0,0,0,64,0,-1--1--1,,1|(557,2500)|
+1,1209,55,226,1,0,0,0,0,64,0,-1--1--1,,1|(1658,1144)|
+1,1210,384,226,1,0,0,0,0,64,0,-1--1--1,,1|(2047,1065)|
+1,1211,3,226,1,0,0,0,0,64,0,-1--1--1,,1|(2448,742)|
+1,1212,55,225,1,0,0,0,0,64,0,-1--1--1,,1|(1661,1173)|
+1,1213,384,225,1,0,0,0,0,64,0,-1--1--1,,1|(2050,1094)|
+1,1214,3,225,1,0,0,0,0,64,0,-1--1--1,,1|(2448,771)|
+1,1215,507,223,1,0,0,0,0,64,0,-1--1--1,,1|(946,2431)|
+1,1216,387,223,1,0,0,0,0,64,0,-1--1--1,,1|(1367,2368)|
+1,1217,503,223,1,0,0,0,0,64,0,-1--1--1,,1|(943,2460)|
+1,1218,509,223,1,0,0,0,0,64,0,-1--1--1,,1|(1001,2583)|
+1,1219,294,223,1,0,0,0,0,64,0,-1--1--1,,1|(869,2509)|
+1,1220,501,223,1,0,0,0,0,64,0,-1--1--1,,1|(931,2577)|
+1,1221,405,223,1,0,0,0,0,64,0,-1--1--1,,1|(858,2598)|
+1,1222,380,223,1,0,0,0,0,64,0,-1--1--1,,1|(965,2111)|
+1,1223,504,223,1,0,0,0,0,64,0,-1--1--1,,1|(855,2627)|
+1,1224,506,223,1,0,0,0,0,64,0,-1--1--1,,1|(1007,2525)|
+1,1225,225,223,1,0,0,0,0,64,0,-1--1--1,,1|(1379,1923)|
+1,1226,10,223,1,0,0,0,0,64,0,-1--1--1,,1|(1214,1963)|
+1,1227,404,223,1,0,0,0,0,64,0,-1--1--1,,1|(860,2569)|
+1,1228,46,223,1,0,0,0,0,64,0,-1--1--1,,1|(1061,1957)|
+1,1229,508,223,1,0,0,0,0,64,0,-1--1--1,,1|(925,2634)|
+1,1230,505,223,1,0,0,0,0,64,0,-1--1--1,,1|(876,2424)|
+1,1231,226,223,1,0,0,0,0,64,0,-1--1--1,,1|(1380,1893)|
+1,1232,502,223,1,0,0,0,0,64,0,-1--1--1,,1|(928,2605)|
+1,1233,295,223,1,0,0,0,0,64,0,-1--1--1,,1|(1022,2380)|
+1,1234,510,21,1,0,0,0,0,64,0,-1--1--1,,1|(600,2567)|
+1,1235,405,348,1,0,0,0,0,64,0,-1--1--1,,1|(770,2675)|
+1,1236,380,348,1,0,0,0,0,64,0,-1--1--1,,1|(868,2183)|
+1,1237,404,348,1,0,0,0,0,64,0,-1--1--1,,1|(772,2646)|
+1,1238,391,348,1,0,0,0,0,64,0,-1--1--1,,1|(711,2552)|
+1,1239,277,339,1,0,0,0,0,64,0,-1--1--1,,1|(2024,1719)|
+1,1240,319,339,1,0,0,0,0,64,0,-1--1--1,,1|(2874,1624)|
+1,1241,281,339,1,0,0,0,0,64,0,-1--1--1,,1|(2097,1697)|
+1,1242,272,339,1,0,0,0,0,64,0,-1--1--1,,1|(2613,1265)|
+1,1243,339,293,1,0,0,0,0,64,0,-1--1--1,,1|(1485,2171)|
+1,1244,348,293,1,0,0,0,0,64,0,-1--1--1,,1|(694,2639)|
+1,1245,223,293,1,0,0,0,0,64,0,-1--1--1,,1|(799,2582)|
+1,1246,218,293,1,0,0,0,0,64,0,-1--1--1,,1|(556,2557)|
+1,1247,515,356,1,0,0,0,0,64,0,-1--1--1,,1|(3526,1261)|
+1,1248,515,358,1,0,0,0,0,64,0,-1--1--1,,1|(3593,1225)|
+1,1249,515,292,1,0,0,0,0,64,0,-1--1--1,,1|(3471,560)|
+1,1250,515,290,1,0,0,0,0,64,0,-1--1--1,,1|(4066,1043)|
+1,1251,516,370,1,0,0,0,0,64,0,-1--1--1,,1|(1163,2008)|
+1,1252,516,511,1,0,0,0,0,64,0,-1--1--1,,1|(1455,2096)|
+1,1253,516,294,1,0,0,0,0,64,0,-1--1--1,,1|(1061,2399)|
+1,1254,517,352,1,0,0,0,0,64,0,-1--1--1,,1|(910,413)|
+1,1255,517,250,1,0,0,0,0,64,0,-1--1--1,,1|(834,362)|
+1,1256,517,271,1,0,0,0,0,64,0,-1--1--1,,1|(1128,479)|
+1,1257,517,298,1,0,0,0,0,64,0,-1--1--1,,1|(770,427)|
+12,1258,0,648,91,80,10,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|13|B|0-0-128
+Milk shed and powder
+12,1260,0,2889,988,152,10,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|13|B|0-0-128
+Pune kiranas by hub: FIFO ageing chain
+12,1262,0,4698,2054,88,10,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|13|B|0-0-128
+Pune households by hub
+///---\\\
+:L<%^E!@
+1:Current.vdf
+9:Current
+15:0,0,0,0,0,0
+19:100,0
+27:2,
+34:0,
+4:Time
+5:Pune kirana fill
+24:0
+25:364
+26:364

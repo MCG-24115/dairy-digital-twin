@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+.early.coverage/
+
+# Live city merge: the source zip and the regenerable per-run live tables (scripts/build_live.py / run_all.py)
+dt_updated.zip
+outputs/live/
+.DS_Store
+.qodo/
+.DS_Store
+.qodo/

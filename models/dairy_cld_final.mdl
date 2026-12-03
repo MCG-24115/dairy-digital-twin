@@ -1,0 +1,849 @@
+{UTF-8}
+Heat wave = 0
+	~	dmnl
+	~	heat regime (C1), week-aligned like the engine's weekly chain. Outside driver. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Festival = 0
+	~	dmnl
+	~	festival regime (C3). Outside driver. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Flood = 0
+	~	dmnl
+	~	flood days (S1). Outside driver. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Lean season = 0
+	~	dmnl
+	~	[engine] weeks 13-25. Outside driver. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Supply stress = 0
+	~	dmnl
+	~	supply regime (C2). Outside driver. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Rival promotion = 0
+	~	dmnl
+	~	promotion on or off (V2). Outside driver. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Reefer failure rate = 0
+	~	1/Day
+	~	T2. Outside driver. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Hub failed = 0
+	~	dmnl
+	~	U9: no vans leave this hub. Outside driver. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Heat aware rule = 0
+	~	dmnl
+	~	POLICY 0 = use the five Monday levers below as set (Habit by default); 1 = Heat-aware rule (weather forecast, +8%, in a heat wave kiranas first and all 5 hubs get a second drop). Lever. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Volume margin = 0
+	~	dmnl
+	~	MONDAY LEVER 2: menu 0, 0.05, 0.08, 0.16; Habit 0.05. Lever. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Forecast mode = 0
+	~	dmnl
+	~	MONDAY LEVER 1: 0 = last week's orders, 1 = weather-adjusted. Lever. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kiranas first lever = 0
+	~	dmnl
+	~	MONDAY LEVER 3: 0 = pro rata, 1 = kiranas and staples first. Lever. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Second drop hubs = 0
+	~	dmnl
+	~	MONDAY LEVER 4: 0 = none, 2 = the 2 riskiest hubs, 5 = all. Lever. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai divert = 0
+	~	dmnl
+	~	MONDAY LEVER 5: 0 = hold, 1 = divert 10% of Mumbai's request to Pune. Lever. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Battery fridge share = 0
+	~	dmnl
+	~	WHAT-IF (B5): share of shops with a brand battery fridge, fixed for the run. Lever. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Returns policy = 0
+	~	dmnl
+	~	WHAT-IF (B5): 1 = brand takes back expired kirana stock. Lever. Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Demand multiplier = A FUNCTION OF( Festival, Heat wave )
+	~	dmnl
+	~	heat and festival multipliers on demand, shared by every Pune channel (H0). Auxiliary. Caused by: Festival (+); Heat wave (+). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Milk collected = A FUNCTION OF( Flood, Heat wave, Lean season, Supply stress )
+	~	litre/Day
+	~	P1 without the lognormal noise. Auxiliary. Caused by: Flood (-); Heat wave (-); Lean season (-); Supply stress (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Powder stock = A FUNCTION OF( Milk collected, Plant stock, Weekly plan )
+	~	kg
+	~	skim milk powder; keeps a year. Stock. Caused by: Milk collected (+); Plant stock (+); Weekly plan (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Milk available = A FUNCTION OF( Milk collected, Plant stock, Powder stock, Weekly plan )
+	~	litre/Day
+	~	milk the plant can process today. Auxiliary. Caused by: Milk collected (+); Plant stock (+); Powder stock (+); Weekly plan (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Production = A FUNCTION OF( Kiranas first, Milk available, Plant stock, Weekly plan )
+	~	units/Day
+	~	P2: staples first under the kiranas-first rule, else every product scaled down evenly. Auxiliary. Caused by: Kiranas first (sign depends on the regime); Milk available (+); Plant stock (-); Weekly plan (+). In loops: B9 (plant makes the plan minus stock on hand), B13 (weekly plan supply line: orders set the plan, the plan fills shelves, full shelves order less). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Plant stock = A FUNCTION OF( Available to ship, Dark store deliveries, Kirana deliveries, Modern trade deliveries, Mumbai dispatch, Production )
+	~	units
+	~	cold store shared by both cities; refused kirana units never leave it (P5 same day). Stock. Caused by: Available to ship (-); Dark store deliveries (-); Kirana deliveries (-); Modern trade deliveries (-); Mumbai dispatch (-); Production (+). In loops: B9 (plant makes the plan minus stock on hand). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Available to ship = A FUNCTION OF( Plant stock, Production )
+	~	units
+	~	stock on hand plus the morning's production (P3). Auxiliary. Caused by: Plant stock (+); Production (+). In loops: B13 (weekly plan supply line: orders set the plan, the plan fills shelves, full shelves order less). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Dark store deliveries = A FUNCTION OF( Dark store demand, Dark store fill rate, Dark store orders, Dark store stock )
+	~	units/Day
+	~	Q1: what does not fit never leaves the plant. Auxiliary. Caused by: Dark store demand (+); Dark store fill rate (+); Dark store orders (+, information delay); Dark store stock (-). In loops: B11 (dark stores order up to 1.3 days). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Modern trade deliveries = A FUNCTION OF( Available to ship, Dark store orders, Demand multiplier, Hub failed, Hub orders to plant, Kiranas first, Total requests )
+	~	units/Day
+	~	M1. Auxiliary. Caused by: Available to ship (+); Dark store orders (-, information delay); Demand multiplier (+); Hub failed (+); Hub orders to plant (-, information delay); Kiranas first (sign depends on the regime); Total requests (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Total orders to plant = A FUNCTION OF( Dark store orders, Demand multiplier, Hub orders to plant, Modern trade deliveries, Mumbai divert, Mumbai orders )
+	~	units/Day
+	~	all orders the plant sees tonight. Auxiliary. Caused by: Dark store orders (+); Demand multiplier (+); Hub orders to plant (+); Modern trade deliveries (-); Mumbai divert (-); Mumbai orders (+). In loops: B13 (weekly plan supply line: orders set the plan, the plan fills shelves, full shelves order less). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Weekly plan = A FUNCTION OF( Demand multiplier, Forecast mode, Heat aware rule, Total orders to plant, Volume margin )
+	~	units/Day
+	~	<plan>: set on Monday, held all week. Auxiliary. Caused by: Demand multiplier (+, information delay); Forecast mode (sign depends on the regime); Heat aware rule (sign depends on the regime); Total orders to plant (+, information delay); Volume margin (+). In loops: B13 (weekly plan supply line: orders set the plan, the plan fills shelves, full shelves order less). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Total requests = A FUNCTION OF( Dark store orders, Demand multiplier, Hub failed, Hub orders to plant, Modern trade deliveries, Mumbai divert, Mumbai orders )
+	~	units/Day
+	~	. Auxiliary. Caused by: Dark store orders (+, information delay); Demand multiplier (+); Hub failed (-); Hub orders to plant (+, information delay); Modern trade deliveries (-); Mumbai divert (-); Mumbai orders (+, information delay). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana fill rate = A FUNCTION OF( Available to ship, Hub failed, Hub orders to plant, Kiranas first, Total requests )
+	~	dmnl
+	~	share of kirana requests shipped. Auxiliary. Caused by: Available to ship (+); Hub failed (+); Hub orders to plant (-, information delay); Kiranas first (+); Total requests (-). In loops: B6 (Thursday rescue: low Pune fill turns on kiranas first for the rest of the week), B13 (weekly plan supply line: orders set the plan, the plan fills shelves, full shelves order less). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Dark store fill rate = A FUNCTION OF( Available to ship, Dark store orders, Hub failed, Hub orders to plant, Kiranas first, Total requests )
+	~	dmnl
+	~	. Auxiliary. Caused by: Available to ship (+); Dark store orders (-, information delay); Hub failed (+); Hub orders to plant (-, information delay); Kiranas first (sign depends on the regime); Total requests (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai fill rate = A FUNCTION OF( Available to ship, Dark store orders, Demand multiplier, Hub failed, Hub orders to plant, Kiranas first, Modern trade deliveries, Mumbai divert, Mumbai orders, Total requests )
+	~	dmnl
+	~	Mumbai is last in line under kiranas first. Auxiliary. Caused by: Available to ship (+); Dark store orders (-, information delay); Demand multiplier (-); Hub failed (+); Hub orders to plant (-, information delay); Kiranas first (-); Modern trade deliveries (-); Mumbai divert (+); Mumbai orders (-, information delay); Total requests (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Pune kirana fill = A FUNCTION OF( Kirana demand, Kirana sales )
+	~	dmnl
+	~	share of kirana demand served today, all hubs. Auxiliary. Caused by: Kirana demand (-); Kirana sales (+). In loops: B6 (Thursday rescue: low Pune fill turns on kiranas first for the rest of the week), B7 (Thursday second drop: low Pune fill gives every hub a second drop). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Thursday check = A FUNCTION OF( Heat wave, Pune kirana fill )
+	~	dmnl
+	~	B3: 1 from Thursday to Sunday when the trigger fired on Thursday. Auxiliary. Caused by: Heat wave (+); Pune kirana fill (-, information delay). In loops: B6 (Thursday rescue: low Pune fill turns on kiranas first for the rest of the week), B7 (Thursday second drop: low Pune fill gives every hub a second drop). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Second drop on = A FUNCTION OF( Heat aware rule, Heat wave, Hub failed, Second drop hubs, Thursday check )
+	~	dmnl
+	~	U5: 55% at dawn, 45% after the cut. Auxiliary. Caused by: Heat aware rule (+); Heat wave (+, information delay); Hub failed (-); Second drop hubs (+); Thursday check (+). In loops: B7 (Thursday second drop: low Pune fill gives every hub a second drop). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kiranas first = A FUNCTION OF( Heat aware rule, Heat wave, Kiranas first lever, Thursday check )
+	~	dmnl
+	~	short-supply rule in force: kiranas, dark stores, supermarkets, then Mumbai; staples first in production (P2, P3). Auxiliary. Caused by: Heat aware rule (+); Heat wave (+, information delay); Kiranas first lever (+); Thursday check (+). In loops: B6 (Thursday rescue: low Pune fill turns on kiranas first for the rest of the week). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana demand = A FUNCTION OF( Demand multiplier, Loyal households )
+	~	units/Day
+	~	H0. Auxiliary. Caused by: Demand multiplier (+); Loyal households (+). In loops: B3 (rival takes shoppers: stockouts send households to the rival, demand falls, stockouts ease), B4 (spill to apps for good: stockouts move households to apps), R3 (spill overloads apps and pushes their shoppers back to the short kiranas). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana shipments = A FUNCTION OF( Hub failed, Hub orders to plant, Kirana fill rate )
+	~	units/Day
+	~	<shipment> to each hub. Auxiliary. Caused by: Hub failed (-); Hub orders to plant (+, information delay); Kirana fill rate (+). In loops: B1 (ran out, order more: lost sales raise the shop forecast, orders, deliveries and sales), B2 (wasted, be careful: heavy waste cuts caution, so shops order less and waste less), B6 (Thursday rescue: low Pune fill turns on kiranas first for the rest of the week), B13 (weekly plan supply line: orders set the plan, the plan fills shelves, full shelves order less), R2 (sales feed the forecast: active while the shelf limits sales). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana deliveries = A FUNCTION OF( Battery fridge share, Dead fridge souring, Free fridge room, Kirana demand, Kirana shelf stock, Kirana shipments, Late deliveries, Second drop on )
+	~	units/Day
+	~	units taken into the shops (R1). Auxiliary. Caused by: Battery fridge share (+); Dead fridge souring (+); Free fridge room (+); Kirana demand (+); Kirana shelf stock (-); Kirana shipments (+); Late deliveries (-); Second drop on (+). In loops: B1 (ran out, order more: lost sales raise the shop forecast, orders, deliveries and sales), B2 (wasted, be careful: heavy waste cuts caution, so shops order less and waste less), B6 (Thursday rescue: low Pune fill turns on kiranas first for the rest of the week), B7 (Thursday second drop: low Pune fill gives every hub a second drop), B10 (full fridges refuse vans), B13 (weekly plan supply line: orders set the plan, the plan fills shelves, full shelves order less), R2 (sales feed the forecast: active while the shelf limits sales). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Free fridge room = A FUNCTION OF( Battery fridge share, Kirana shelf stock )
+	~	pouch
+	~	. Auxiliary. Caused by: Battery fridge share (+); Kirana shelf stock (-). In loops: B10 (full fridges refuse vans). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana shelf stock = A FUNCTION OF( Dead fridge souring, Kirana deliveries, Kirana sales )
+	~	units
+	~	stock in kirana fridges at the start of the day, sum of the ageing chain. Auxiliary. Caused by: Dead fridge souring (-); Kirana deliveries (+); Kirana sales (-). In loops: B10 (full fridges refuse vans). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana sales = A FUNCTION OF( Dead fridge souring, Free fridge room, Kirana deliveries, Kirana demand, Kirana shelf stock, Kirana shipments, Late deliveries, Second drop on )
+	~	units/Day
+	~	R3. Auxiliary. Caused by: Dead fridge souring (-); Free fridge room (+); Kirana deliveries (+); Kirana demand (+); Kirana shelf stock (+); Kirana shipments (+); Late deliveries (-); Second drop on (+). In loops: B1 (ran out, order more: lost sales raise the shop forecast, orders, deliveries and sales), B6 (Thursday rescue: low Pune fill turns on kiranas first for the rest of the week), B7 (Thursday second drop: low Pune fill gives every hub a second drop), R2 (sales feed the forecast: active while the shelf limits sales). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana lost sales = A FUNCTION OF( Kirana demand, Kirana sales )
+	~	units/Day
+	~	R4: counted once, here. Auxiliary. Caused by: Kirana demand (+); Kirana sales (-). In loops: B1 (ran out, order more: lost sales raise the shop forecast, orders, deliveries and sales), B3 (rival takes shoppers: stockouts send households to the rival, demand falls, stockouts ease), B4 (spill to apps for good: stockouts move households to apps), R3 (spill overloads apps and pushes their shoppers back to the short kiranas). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana waste = A FUNCTION OF( Dead fridge souring, Kirana deliveries, Kirana sales )
+	~	units/Day
+	~	soured plus expired. Auxiliary. Caused by: Dead fridge souring (+); Kirana deliveries (+, material delay); Kirana sales (-). In loops: B2 (wasted, be careful: heavy waste cuts caution, so shops order less and waste less). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Dead fridge souring = A FUNCTION OF( Battery fridge share, Free fridge room, Heat wave, Kirana demand, Kirana shelf stock, Kirana shipments, Late deliveries, Power cut share, Second drop on )
+	~	units/Day
+	~	R10: stock lost in dead fridges at the midday cut. Auxiliary. Caused by: Battery fridge share (-); Free fridge room (+); Heat wave (+); Kirana demand (-); Kirana shelf stock (+); Kirana shipments (+); Late deliveries (+); Power cut share (+); Second drop on (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Power cut share = A FUNCTION OF( Heat wave )
+	~	dmnl
+	~	G1: share of the hub's feeders cut today, bounded below 1. Auxiliary. Caused by: Heat wave (+). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Late deliveries = A FUNCTION OF( Heat wave )
+	~	dmnl
+	~	share of routes missing 6 am (U4). Auxiliary. Caused by: Heat wave (+). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana forecast = A FUNCTION OF( Kirana lost sales, Kirana sales )
+	~	units/Day
+	~	R7: f = 0.5 seen + 0.5 memory. Auxiliary. Caused by: Kirana lost sales (+, information delay); Kirana sales (+, information delay). In loops: B1 (ran out, order more: lost sales raise the shop forecast, orders, deliveries and sales), R2 (sales feed the forecast: active while the shelf limits sales). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana orders = A FUNCTION OF( Battery fridge share, Caution, Free fridge room, Kirana demand, Kirana forecast, Kirana shelf stock, Kirana shipments, Kirana stock at close, Late deliveries, Second drop on )
+	~	units/Day
+	~	R7. Auxiliary. Caused by: Battery fridge share (+); Caution (+); Free fridge room (-); Kirana demand (+); Kirana forecast (+); Kirana shelf stock (-); Kirana shipments (-); Kirana stock at close (-); Late deliveries (+); Second drop on (+). In loops: B1 (ran out, order more: lost sales raise the shop forecast, orders, deliveries and sales), B2 (wasted, be careful: heavy waste cuts caution, so shops order less and waste less), B13 (weekly plan supply line: orders set the plan, the plan fills shelves, full shelves order less), R1 (rationing game: a rationed hub pads orders, so its share of a short plant falls further (R11)), R2 (sales feed the forecast: active while the shelf limits sales). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Hub orders to plant = A FUNCTION OF( Kirana orders )
+	~	units/Day
+	~	U1: the hub sums its shops' orders. Auxiliary. Caused by: Kirana orders (+). In loops: B1 (ran out, order more: lost sales raise the shop forecast, orders, deliveries and sales), B2 (wasted, be careful: heavy waste cuts caution, so shops order less and waste less), B13 (weekly plan supply line: orders set the plan, the plan fills shelves, full shelves order less), R1 (rationing game: a rationed hub pads orders, so its share of a short plant falls further (R11)), R2 (sales feed the forecast: active while the shelf limits sales). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Hub fill share = A FUNCTION OF( Hub orders to plant, Kirana shipments )
+	~	dmnl
+	~	U8: delivered over ordered, sent to shops in the hub notice. Auxiliary. Caused by: Hub orders to plant (-, information delay); Kirana shipments (+). In loops: R1 (rationing game: a rationed hub pads orders, so its share of a short plant falls further (R11)). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Caution = A FUNCTION OF( Hub fill share, Kirana deliveries, Kirana shelf stock, Kirana waste, Late deliveries, Returns policy )
+	~	dmnl
+	~	shopkeeper over-order factor k. Stock. Caused by: Hub fill share (-); Kirana deliveries (+); Kirana shelf stock (+); Kirana waste (-); Late deliveries (+); Returns policy (+). In loops: B2 (wasted, be careful: heavy waste cuts caution, so shops order less and waste less), R1 (rationing game: a rationed hub pads orders, so its share of a short plant falls further (R11)). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana stock at close = A FUNCTION OF( Dead fridge souring, Kirana deliveries, Kirana sales )
+	~	units
+	~	stock on hand when orders are set (R7); a delivery lands before the next order, so this is the inventory position. Auxiliary. Caused by: Dead fridge souring (-); Kirana deliveries (+); Kirana sales (-). In loops: B13 (weekly plan supply line: orders set the plan, the plan fills shelves, full shelves order less). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Kirana expired = A FUNCTION OF( Dead fridge souring, Kirana deliveries, Kirana sales )
+	~	units/Day
+	~	expired at close; returned to the brand when the returns policy is on (R9). Auxiliary. Caused by: Dead fridge souring (-); Kirana deliveries (+, material delay); Kirana sales (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Dark store demand = A FUNCTION OF( App households, Demand multiplier, Kirana lost sales )
+	~	units/Day
+	~	Q2: app customers plus kirana spill in the same hub. Auxiliary. Caused by: App households (+); Demand multiplier (+); Kirana lost sales (+). In loops: B8 (apps fill up: dark-store stockouts send app households back), R3 (spill overloads apps and pushes their shoppers back to the short kiranas). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Dark store stock = A FUNCTION OF( Dark store deliveries, Dark store demand, Heat wave, Power cut share )
+	~	units
+	~	6 dark-store actors per hub. Stock. Caused by: Dark store deliveries (+); Dark store demand (-); Heat wave (-); Power cut share (-). In loops: B11 (dark stores order up to 1.3 days). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Dark store lost sales = A FUNCTION OF( Dark store deliveries, Dark store demand, Dark store stock )
+	~	units/Day
+	~	. Auxiliary. Caused by: Dark store deliveries (-); Dark store demand (+); Dark store stock (-). In loops: B8 (apps fill up: dark-store stockouts send app households back), R3 (spill overloads apps and pushes their shoppers back to the short kiranas). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Dark store orders = A FUNCTION OF( Dark store deliveries, Dark store demand, Dark store stock, Heat wave, Power cut share )
+	~	units/Day
+	~	Q4. Auxiliary. Caused by: Dark store deliveries (-); Dark store demand (+); Dark store stock (-); Heat wave (+); Power cut share (+). In loops: B11 (dark stores order up to 1.3 days). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Loyal households = A FUNCTION OF( Drift back to kiranas, Rival households, Shift to apps, Switching to rival )
+	~	household
+	~	kirana households by hub. Stock. Caused by: Drift back to kiranas (+); Rival households (+); Shift to apps (-); Switching to rival (-). In loops: B3 (rival takes shoppers: stockouts send households to the rival, demand falls, stockouts ease), B4 (spill to apps for good: stockouts move households to apps), R3 (spill overloads apps and pushes their shoppers back to the short kiranas). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+App households = A FUNCTION OF( Drift back to kiranas, Shift to apps )
+	~	household
+	~	app households by hub. Stock. Caused by: Drift back to kiranas (-); Shift to apps (+). In loops: B8 (apps fill up: dark-store stockouts send app households back). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Rival households = A FUNCTION OF( Switching to rival )
+	~	household
+	~	households lost to the rival by hub. Stock. Caused by: Switching to rival (+). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Shift to apps = A FUNCTION OF( Kirana lost sales )
+	~	household/Day
+	~	H2. Auxiliary. Caused by: Kirana lost sales (+). In loops: B4 (spill to apps for good: stockouts move households to apps). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Switching to rival = A FUNCTION OF( Kirana lost sales, Rival promotion )
+	~	household/Day
+	~	H2. Auxiliary. Caused by: Kirana lost sales (+); Rival promotion (+). In loops: B3 (rival takes shoppers: stockouts send households to the rival, demand falls, stockouts ease). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Drift back to kiranas = A FUNCTION OF( App households, Dark store demand, Dark store lost sales, Demand multiplier, Kirana demand, Kirana sales )
+	~	household/Day
+	~	H3 and H4. Auxiliary. Caused by: App households (+); Dark store demand (-); Dark store lost sales (+); Demand multiplier (+); Kirana demand (-); Kirana sales (+). In loops: B8 (apps fill up: dark-store stockouts send app households back), R3 (spill overloads apps and pushes their shoppers back to the short kiranas). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Working reefers = A FUNCTION OF( Reefer failure rate )
+	~	truck
+	~	. Stock. Caused by: Reefer failure rate (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Route capacity share = A FUNCTION OF( Flood )
+	~	dmnl
+	~	W1, W3: expressway, else old highway at 60%, else nothing moves. Auxiliary. Caused by: Flood (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai dispatch = A FUNCTION OF( Mumbai divert, Mumbai fill rate, Mumbai orders, Working reefers )
+	~	units/Day
+	~	<Mumbai load> leaving the plant. Auxiliary. Caused by: Mumbai divert (-); Mumbai fill rate (+); Mumbai orders (+, information delay); Working reefers (+). In loops: B5 (Mumbai restocks: a short shelf raises the order, loads arrive a day later). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+In transit to Mumbai = A FUNCTION OF( Mumbai arrivals, Mumbai dispatch, Route capacity share )
+	~	units
+	~	loaded trucks on the road or held at the plant. Stock. Caused by: Mumbai arrivals (-); Mumbai dispatch (+); Route capacity share (-). In loops: B5 (Mumbai restocks: a short shelf raises the order, loads arrive a day later). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai arrivals = A FUNCTION OF( In transit to Mumbai, Route capacity share )
+	~	units/Day
+	~	W2: shelved the next morning. Auxiliary. Caused by: In transit to Mumbai (+, material delay); Route capacity share (+). In loops: B5 (Mumbai restocks: a short shelf raises the order, loads arrive a day later). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai shelf = A FUNCTION OF( Mumbai arrivals, Mumbai demand, Mumbai waste )
+	~	units
+	~	Mumbai retail stock, one aggregate. Stock. Caused by: Mumbai arrivals (+); Mumbai demand (-); Mumbai waste (-). In loops: B5 (Mumbai restocks: a short shelf raises the order, loads arrive a day later). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai demand = A FUNCTION OF( Demand multiplier, Mumbai loyal households )
+	~	units/Day
+	~	X2. Auxiliary. Caused by: Demand multiplier (+); Mumbai loyal households (+). In loops: B12 (Mumbai loses shoppers to the rival; loose milk works the same way). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai lost sales = A FUNCTION OF( Mumbai arrivals, Mumbai demand, Mumbai shelf )
+	~	units/Day
+	~	X2. Auxiliary. Caused by: Mumbai arrivals (-); Mumbai demand (+); Mumbai shelf (-). In loops: B12 (Mumbai loses shoppers to the rival; loose milk works the same way). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai waste = A FUNCTION OF( Flood, In transit to Mumbai, Mumbai arrivals, Mumbai demand, Mumbai dispatch, Mumbai shelf, Working reefers )
+	~	units/Day
+	~	X3: older arrivals expire sooner. Auxiliary. Caused by: Flood (+); In transit to Mumbai (+); Mumbai arrivals (+); Mumbai demand (-); Mumbai dispatch (-); Mumbai shelf (+); Working reefers (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai orders = A FUNCTION OF( In transit to Mumbai, Mumbai arrivals, Mumbai demand, Mumbai dispatch, Mumbai shelf, Mumbai waste, Route capacity share )
+	~	units/Day
+	~	X4: cover 1.3 days on the shelf plus the day on the road, net of shelf and road stock. Auxiliary. Caused by: In transit to Mumbai (-); Mumbai arrivals (-); Mumbai demand (+, information delay); Mumbai dispatch (-); Mumbai shelf (-); Mumbai waste (+); Route capacity share (+). In loops: B5 (Mumbai restocks: a short shelf raises the order, loads arrive a day later). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai loyal households = A FUNCTION OF( Mumbai loose milk households, Mumbai lost sales, Mumbai rival households, Rival promotion )
+	~	household
+	~	. Stock. Caused by: Mumbai loose milk households (+); Mumbai lost sales (-); Mumbai rival households (+); Rival promotion (-). In loops: B12 (Mumbai loses shoppers to the rival; loose milk works the same way). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai rival households = A FUNCTION OF( Mumbai lost sales, Rival promotion )
+	~	household
+	~	. Stock. Caused by: Mumbai lost sales (+); Rival promotion (+). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Mumbai loose milk households = A FUNCTION OF( Mumbai lost sales )
+	~	household
+	~	our households lost to loose milk. Stock. Caused by: Mumbai lost sales (+). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Revenue = A FUNCTION OF( Dark store deliveries, Demand multiplier, Kirana deliveries, Kirana expired, Modern trade deliveries, Mumbai arrivals, Returns policy )
+	~	rupees/Day
+	~	P7: wholesale sales booked on delivery. Auxiliary. Caused by: Dark store deliveries (+); Demand multiplier (-); Kirana deliveries (+); Kirana expired (-); Modern trade deliveries (+); Mumbai arrivals (+); Returns policy (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Operating cost = A FUNCTION OF( Battery fridge share, Hub failed, Mumbai dispatch, Plant stock, Production, Second drop on, Working reefers )
+	~	rupees/Day
+	~	P7. Auxiliary. Caused by: Battery fridge share (+); Hub failed (-); Mumbai dispatch (+); Plant stock (+); Production (+); Second drop on (+); Working reefers (-). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+Cash = A FUNCTION OF( Operating cost, Revenue )
+	~	rupees
+	~	money on hand (real rupees). Stock. Caused by: Operating cost (-); Revenue (+). Same name, units and meaning as in dairy_sfd.mdl, where the equation is.
+	|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 364
+	~	Day
+	~	One 364-day year, day 0 a Monday in the flush season.
+	|
+
+INITIAL TIME  = 0
+	~	Day
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  =
+        TIME STEP
+	~	Day [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Day [0,?]
+	~	One day: the engine's daily cycle (19 ticks) is one step here.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*Dairy CLD full
+$192-192-192,0,Times New Roman|12||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,100,0
+10,1,Heat wave,955,786,40,20,8,3,0,0,0,0,0,0
+10,2,Festival,655,1165,40,20,8,3,0,0,0,0,0,0
+10,3,Flood,909,1738,40,20,8,3,0,0,0,0,0,0
+10,4,Lean season,321,1256,40,20,8,3,0,0,0,0,0,0
+10,5,Supply stress,454,1526,44,20,8,3,0,0,0,0,0,0
+10,6,Rival promotion,120,1051,51,20,8,3,0,0,0,0,0,0
+10,7,Reefer failure rate,2074,1657,64,20,8,3,0,0,0,0,0,0
+10,8,Hub failed,1655,836,40,20,8,3,0,0,0,0,0,0
+10,9,Heat aware rule,1093,1119,51,20,8,3,0,0,0,0,0,0
+10,10,Volume margin,1619,1714,44,20,8,3,0,0,0,0,0,0
+10,11,Forecast mode,1348,1820,44,20,8,3,0,0,0,0,0,0
+10,12,Kiranas first lever,659,1065,64,20,8,3,0,0,0,0,0,0
+10,13,Second drop hubs,1946,474,54,20,8,3,0,0,0,0,0,0
+10,14,Mumbai divert,1810,1296,44,20,8,3,0,0,0,0,0,0
+10,15,Battery fridge share,1757,552,68,20,8,3,0,0,0,0,0,0
+10,16,Returns policy,1906,652,47,20,8,3,0,0,0,0,0,0
+10,17,Demand multiplier,908,1025,57,20,8,3,0,0,0,0,0,0
+10,18,Milk collected,775,1266,47,20,8,3,0,0,0,0,0,0
+10,19,Powder stock,970,1317,40,20,3,3,0,0,0,0,0,0
+10,20,Milk available,1124,1355,47,20,8,3,0,0,0,0,0,0
+10,21,Production,1522,1276,40,20,8,3,0,0,0,0,0,0
+10,22,Plant stock,1283,1044,40,20,3,3,0,0,0,0,0,0
+10,23,Available to ship,1807,1085,57,20,8,3,0,0,0,0,0,0
+10,24,Dark store deliveries,779,925,71,20,8,3,0,0,0,0,0,0
+10,25,Modern trade deliveries,1466,936,78,20,8,3,0,0,0,0,0,0
+10,26,Total orders to plant,1299,1244,71,20,8,3,0,0,0,0,0,0
+10,27,Weekly plan,1273,1373,40,20,8,3,0,0,0,0,0,0
+10,28,Total requests,1579,1037,47,20,8,3,0,0,0,0,0,0
+10,29,Kirana fill rate,1811,828,54,20,8,3,0,0,0,0,0,0
+10,30,Dark store fill rate,1459,827,68,20,8,3,0,0,0,0,0,0
+10,31,Mumbai fill rate,1430,1144,54,20,8,3,0,0,0,0,0,0
+10,32,Pune kirana fill,862,252,54,20,8,3,0,0,0,0,0,0
+10,33,Thursday check,1068,646,47,20,8,3,0,0,0,0,0,0
+10,34,Second drop on,1384,678,47,20,8,3,0,0,0,0,0,0
+10,35,Kiranas first,1141,957,44,20,8,3,0,0,0,0,0,0
+10,36,Kirana demand,917,558,44,20,8,3,0,0,0,0,0,0
+10,37,Kirana shipments,1568,459,54,20,8,3,0,0,0,0,0,0
+10,38,Kirana deliveries,1236,548,57,20,8,3,0,0,0,0,0,0
+10,39,Free fridge room,1463,262,54,20,8,3,0,0,0,0,0,0
+10,40,Kirana shelf stock,1248,228,61,20,8,3,0,0,0,0,0,0
+10,41,Kirana sales,1127,339,40,20,8,3,0,0,0,0,0,0
+10,42,Kirana lost sales,695,381,57,20,8,3,0,0,0,0,0,0
+10,43,Kirana waste,1134,126,40,20,8,3,0,0,0,0,0,0
+10,44,Dead fridge souring,1223,439,64,20,8,3,0,0,0,0,0,0
+10,45,Power cut share,763,580,51,20,8,3,0,0,0,0,0,0
+10,46,Late deliveries,998,439,51,20,8,3,0,0,0,0,0,0
+10,47,Kirana forecast,980,90,51,20,8,3,0,0,0,0,0,0
+10,48,Kirana orders,1405,367,44,20,8,3,0,0,0,0,0,0
+10,49,Hub orders to plant,1633,727,64,20,8,3,0,0,0,0,0,0
+10,50,Hub fill share,1887,374,47,20,8,3,0,0,0,0,0,0
+10,51,Caution,1619,258,40,20,3,3,0,0,0,0,0,0
+10,52,Kirana stock at close,1397,128,71,20,8,3,0,0,0,0,0,0
+10,53,Kirana expired,1404,483,47,20,8,3,0,0,0,0,0,0
+10,54,Dark store demand,585,825,57,20,8,3,0,0,0,0,0,0
+10,55,Dark store stock,797,735,54,20,3,3,0,0,0,0,0,0
+10,56,Dark store lost sales,385,757,71,20,8,3,0,0,0,0,0,0
+10,57,Dark store orders,977,886,57,20,8,3,0,0,0,0,0,0
+10,58,Loyal households,505,481,54,20,3,3,0,0,0,0,0,0
+10,59,App households,526,380,47,20,3,3,0,0,0,0,0,0
+10,60,Rival households,132,373,54,20,3,3,0,0,0,0,0,0
+10,61,Shift to apps,491,105,44,20,8,3,0,0,0,0,0,0
+10,62,Switching to rival,234,611,61,20,8,3,0,0,0,0,0,0
+10,63,Drift back to kiranas,600,680,71,20,8,3,0,0,0,0,0,0
+10,64,Working reefers,1760,1483,51,20,3,3,0,0,0,0,0,0
+10,65,Route capacity share,1171,1760,68,20,8,3,0,0,0,0,0,0
+10,66,Mumbai dispatch,1552,1377,51,20,8,3,0,0,0,0,0,0
+10,67,In transit to Mumbai,1443,1674,68,20,3,3,0,0,0,0,0,0
+10,68,Mumbai arrivals,1109,1455,51,20,8,3,0,0,0,0,0,0
+10,69,Mumbai shelf,972,1638,40,20,3,3,0,0,0,0,0,0
+10,70,Mumbai demand,824,1401,44,20,8,3,0,0,0,0,0,0
+10,71,Mumbai lost sales,641,1579,57,20,8,3,0,0,0,0,0,0
+10,72,Mumbai waste,1254,1619,40,20,8,3,0,0,0,0,0,0
+10,73,Mumbai orders,1333,1473,44,20,8,3,0,0,0,0,0,0
+10,74,Mumbai loyal households,428,1419,78,20,3,3,0,0,0,0,0,0
+10,75,Mumbai rival households,190,1425,78,20,3,3,0,0,0,0,0,0
+10,76,Mumbai loose milk households,361,1761,81,28,3,3,0,0,0,0,0,0
+10,77,Revenue,1282,866,40,20,8,3,0,0,0,0,0,0
+10,78,Operating cost,1734,985,47,20,8,3,0,0,0,0,0,0
+10,79,Cash,1952,985,40,20,3,3,0,0,0,0,0,0
+1,80,61,59,1,0,43,0,0,64,0,-1--1--1,,1|(533,239)|
+1,81,61,58,1,0,45,0,0,64,0,-1--1--1,,1|(531,291)|
+1,82,59,54,1,0,43,0,0,64,0,-1--1--1,,1|(595,597)|
+1,83,59,63,1,0,43,0,0,64,0,-1--1--1,,1|(590,523)|
+1,84,63,59,1,0,45,0,0,64,0,-1--1--1,,1|(536,536)|
+1,85,63,58,1,0,43,0,0,64,0,-1--1--1,,1|(534,589)|
+1,86,22,23,1,0,43,0,0,64,0,-1--1--1,,1|(1548,1019)|
+1,87,22,20,1,0,43,0,0,64,0,-1--1--1,,1|(1231,1213)|
+1,88,22,78,1,0,43,0,0,64,0,-1--1--1,,1|(1503,973)|
+1,89,22,19,1,0,43,0,0,64,0,-1--1--1,,1|(1151,1208)|
+1,90,22,21,1,0,45,0,0,64,0,-1--1--1,,1|(1423,1138)|
+1,91,23,30,1,0,43,0,0,64,0,-1--1--1,,1|(1609,987)|
+1,92,23,29,1,0,43,0,0,64,0,-1--1--1,,1|(1785,956)|
+1,93,23,25,1,0,43,0,0,64,0,-1--1--1,,1|(1623,1041)|
+1,94,23,31,1,0,43,0,0,64,0,-1--1--1,,1|(1623,1148)|
+1,95,23,22,1,0,45,0,0,64,0,-1--1--1,,1|(1541,1109)|
+1,96,21,23,1,0,43,0,0,64,0,-1--1--1,,1|(1647,1154)|
+1,97,21,78,1,0,43,0,0,64,0,-1--1--1,,1|(1601,1111)|
+1,98,21,22,1,0,43,0,0,64,0,-1--1--1,,1|(1381,1181)|
+1,99,77,79,1,0,43,0,0,64,0,-1--1--1,,1|(1624,881)|
+1,100,78,79,1,0,45,0,0,64,0,-1--1--1,,1|(1843,965)|
+1,101,50,51,1,0,45,0,0,64,0,-1--1--1,,1|(1742,340)|
+1,102,51,48,1,0,43,0,0,64,0,-1--1--1,,1|(1521,331)|
+1,103,46,51,1,0,43,0,0,64,0,-1--1--1,,1|(1295,305)|
+1,104,46,44,1,0,43,0,0,64,0,-1--1--1,,1|(1110,418)|
+1,105,46,38,1,0,45,0,0,64,0,-1--1--1,,1|(1126,472)|
+1,106,46,48,1,0,43,0,0,64,0,-1--1--1,,1|(1195,366)|
+1,107,46,41,1,0,45,0,0,64,0,-1--1--1,,1|(1053,377)|
+1,108,43,51,1,0,45,0,0,64,0,-1--1--1,,1|(1388,148)|
+1,109,38,51,1,0,43,0,0,64,0,-1--1--1,,1|(1401,368)|
+1,110,38,53,1,0,43,0,0,64,0,-1--1--1,,1|(1314,500)|
+1,111,38,41,1,0,43,0,0,64,0,-1--1--1,,1|(1162,453)|
+1,112,38,40,1,0,43,0,0,64,0,-1--1--1,,1|(1213,386)|
+1,113,38,52,1,0,43,0,0,64,0,-1--1--1,,1|(1278,323)|
+1,114,38,43,1,0,43,0,0,64,0,-1--1--1,,1|(1147,346)|
+1,115,38,22,1,0,45,0,0,64,0,-1--1--1,,1|(1304,791)|
+1,116,38,77,1,0,43,0,0,64,0,-1--1--1,,1|(1287,702)|
+1,117,40,51,1,0,43,0,0,64,0,-1--1--1,,1|(1436,209)|
+1,118,40,44,1,0,43,0,0,64,0,-1--1--1,,1|(1254,335)|
+1,119,40,39,1,0,45,0,0,64,0,-1--1--1,,1|(1358,225)|
+1,120,40,38,1,0,45,0,0,64,0,-1--1--1,,1|(1270,389)|
+1,121,40,48,1,0,45,0,0,64,0,-1--1--1,,1|(1339,283)|
+1,122,40,41,1,0,43,0,0,64,0,-1--1--1,,1|(1197,294)|
+1,123,16,51,1,0,43,0,0,64,0,-1--1--1,,1|(1727,480)|
+1,124,16,77,1,0,45,0,0,64,0,-1--1--1,,1|(1608,801)|
+1,125,57,24,1,0,43,0,0,64,0,-1--1--1,,1|(881,923)|
+1,126,57,30,1,0,45,0,0,64,0,-1--1--1,,1|(1212,813)|
+1,127,57,25,1,0,45,0,0,64,0,-1--1--1,,1|(1226,866)|
+1,128,57,31,1,0,45,0,0,64,0,-1--1--1,,1|(1225,975)|
+1,129,57,26,1,0,43,0,0,64,0,-1--1--1,,1|(1170,1036)|
+1,130,57,28,1,0,43,0,0,64,0,-1--1--1,,1|(1288,917)|
+1,131,24,56,1,0,45,0,0,64,0,-1--1--1,,1|(566,876)|
+1,132,24,57,1,0,45,0,0,64,0,-1--1--1,,1|(874,887)|
+1,133,24,55,1,0,43,0,0,64,0,-1--1--1,,1|(770,828)|
+1,134,24,22,1,0,45,0,0,64,0,-1--1--1,,1|(1041,940)|
+1,135,24,77,1,0,43,0,0,64,0,-1--1--1,,1|(1025,850)|
+1,136,30,24,1,0,43,0,0,64,0,-1--1--1,,1|(1125,920)|
+1,137,55,24,1,0,45,0,0,64,0,-1--1--1,,1|(805,831)|
+1,138,55,56,1,0,45,0,0,64,0,-1--1--1,,1|(592,783)|
+1,139,55,57,1,0,45,0,0,64,0,-1--1--1,,1|(900,794)|
+1,140,54,24,1,0,43,0,0,64,0,-1--1--1,,1|(691,857)|
+1,141,54,56,1,0,43,0,0,64,0,-1--1--1,,1|(478,809)|
+1,142,54,57,1,0,43,0,0,64,0,-1--1--1,,1|(786,820)|
+1,143,54,55,1,0,45,0,0,64,0,-1--1--1,,1|(682,760)|
+1,144,54,63,1,0,45,0,0,64,0,-1--1--1,,1|(579,751)|
+1,145,17,54,1,0,43,0,0,64,0,-1--1--1,,1|(728,954)|
+1,146,17,63,1,0,43,0,0,64,0,-1--1--1,,1|(722,880)|
+1,147,17,36,1,0,43,0,0,64,0,-1--1--1,,1|(870,790)|
+1,148,17,25,1,0,43,0,0,64,0,-1--1--1,,1|(1179,936)|
+1,149,17,70,1,0,43,0,0,64,0,-1--1--1,,1|(899,1220)|
+1,150,17,31,1,0,45,0,0,64,0,-1--1--1,,1|(1179,1040)|
+1,151,17,77,1,0,45,0,0,64,0,-1--1--1,,1|(1080,911)|
+1,152,17,26,1,0,43,0,0,64,0,-1--1--1,,1|(1123,1099)|
+1,153,17,28,1,0,43,0,0,64,0,-1--1--1,,1|(1244,986)|
+1,154,17,27,1,0,43,0,0,64,0,-1--1--1,,1|(1121,1166)|
+1,155,42,54,1,0,43,0,0,64,0,-1--1--1,,1|(679,612)|
+1,156,42,47,1,0,43,0,0,64,0,-1--1--1,,1|(811,209)|
+1,157,42,61,1,0,43,0,0,64,0,-1--1--1,,1|(568,261)|
+1,158,42,62,1,0,43,0,0,64,0,-1--1--1,,1|(484,536)|
+1,159,28,30,1,0,45,0,0,64,0,-1--1--1,,1|(1500,942)|
+1,160,28,29,1,0,45,0,0,64,0,-1--1--1,,1|(1676,911)|
+1,161,28,25,1,0,45,0,0,64,0,-1--1--1,,1|(1513,996)|
+1,162,28,31,1,0,45,0,0,64,0,-1--1--1,,1|(1514,1103)|
+1,163,49,30,1,0,45,0,0,64,0,-1--1--1,,1|(1555,792)|
+1,164,49,50,1,0,45,0,0,64,0,-1--1--1,,1|(1728,527)|
+1,165,49,29,1,0,45,0,0,64,0,-1--1--1,,1|(1731,761)|
+1,166,49,37,1,0,43,0,0,64,0,-1--1--1,,1|(1576,598)|
+1,167,49,25,1,0,45,0,0,64,0,-1--1--1,,1|(1568,846)|
+1,168,49,31,1,0,45,0,0,64,0,-1--1--1,,1|(1569,953)|
+1,169,49,26,1,0,43,0,0,64,0,-1--1--1,,1|(1503,1009)|
+1,170,49,28,1,0,43,0,0,64,0,-1--1--1,,1|(1633,886)|
+1,171,8,30,1,0,43,0,0,64,0,-1--1--1,,1|(1556,849)|
+1,172,8,29,1,0,43,0,0,64,0,-1--1--1,,1|(1732,817)|
+1,173,8,37,1,0,45,0,0,64,0,-1--1--1,,1|(1577,655)|
+1,174,8,25,1,0,43,0,0,64,0,-1--1--1,,1|(1569,903)|
+1,175,8,31,1,0,43,0,0,64,0,-1--1--1,,1|(1570,1010)|
+1,176,8,78,1,0,45,0,0,64,0,-1--1--1,,1|(1707,903)|
+1,177,8,34,1,0,45,0,0,64,0,-1--1--1,,1|(1505,781)|
+1,178,8,28,1,0,45,0,0,64,0,-1--1--1,,1|(1635,943)|
+1,179,35,30,1,0,0,0,0,64,0,-1--1--1,,1|(1288,863)|
+1,180,35,29,1,0,43,0,0,64,0,-1--1--1,,1|(1467,848)|
+1,181,35,25,1,0,0,0,0,64,0,-1--1--1,,1|(1301,917)|
+1,182,35,31,1,0,45,0,0,64,0,-1--1--1,,1|(1302,1024)|
+1,183,35,21,1,0,0,0,0,64,0,-1--1--1,,1|(1360,1082)|
+1,184,56,63,1,0,43,0,0,64,0,-1--1--1,,1|(485,699)|
+1,185,1,57,1,0,43,0,0,64,0,-1--1--1,,1|(975,833)|
+1,186,1,55,1,0,45,0,0,64,0,-1--1--1,,1|(871,774)|
+1,187,1,44,1,0,43,0,0,64,0,-1--1--1,,1|(1057,588)|
+1,188,1,17,1,0,43,0,0,64,0,-1--1--1,,1|(953,909)|
+1,189,1,35,1,0,43,0,0,64,0,-1--1--1,,1|(1063,854)|
+1,190,1,46,1,0,43,0,0,64,0,-1--1--1,,1|(945,608)|
+1,191,1,18,1,0,45,0,0,64,0,-1--1--1,,1|(907,1041)|
+1,192,1,45,1,0,43,0,0,64,0,-1--1--1,,1|(840,700)|
+1,193,1,34,1,0,43,0,0,64,0,-1--1--1,,1|(1159,693)|
+1,194,1,33,1,0,43,0,0,64,0,-1--1--1,,1|(998,705)|
+1,195,45,57,1,0,43,0,0,64,0,-1--1--1,,1|(897,713)|
+1,196,45,55,1,0,45,0,0,64,0,-1--1--1,,1|(793,654)|
+1,197,45,44,1,0,43,0,0,64,0,-1--1--1,,1|(980,468)|
+1,198,44,38,1,0,43,0,0,64,0,-1--1--1,,1|(1239,492)|
+1,199,44,53,1,0,45,0,0,64,0,-1--1--1,,1|(1317,444)|
+1,200,44,41,1,0,45,0,0,64,0,-1--1--1,,1|(1166,397)|
+1,201,44,40,1,0,45,0,0,64,0,-1--1--1,,1|(1216,331)|
+1,202,44,52,1,0,45,0,0,64,0,-1--1--1,,1|(1282,267)|
+1,203,44,43,1,0,43,0,0,64,0,-1--1--1,,1|(1150,290)|
+1,204,15,44,1,0,45,0,0,64,0,-1--1--1,,1|(1480,539)|
+1,205,15,39,1,0,43,0,0,64,0,-1--1--1,,1|(1583,433)|
+1,206,15,38,1,0,43,0,0,64,0,-1--1--1,,1|(1496,594)|
+1,207,15,48,1,0,43,0,0,64,0,-1--1--1,,1|(1564,491)|
+1,208,15,78,1,0,43,0,0,64,0,-1--1--1,,1|(1784,770)|
+1,209,37,44,1,0,43,0,0,64,0,-1--1--1,,1|(1393,480)|
+1,210,37,50,1,0,43,0,0,64,0,-1--1--1,,1|(1719,387)|
+1,211,37,38,1,0,43,0,0,64,0,-1--1--1,,1|(1410,533)|
+1,212,37,48,1,0,45,0,0,64,0,-1--1--1,,1|(1478,427)|
+1,213,37,41,1,0,43,0,0,64,0,-1--1--1,,1|(1336,438)|
+1,214,39,44,1,0,43,0,0,64,0,-1--1--1,,1|(1358,372)|
+1,215,39,38,1,0,43,0,0,64,0,-1--1--1,,1|(1375,425)|
+1,216,39,48,1,0,45,0,0,64,0,-1--1--1,,1|(1443,319)|
+1,217,39,41,1,0,43,0,0,64,0,-1--1--1,,1|(1301,330)|
+1,218,34,44,1,0,45,0,0,64,0,-1--1--1,,1|(1281,572)|
+1,219,34,38,1,0,43,0,0,64,0,-1--1--1,,1|(1298,626)|
+1,220,34,48,1,0,43,0,0,64,0,-1--1--1,,1|(1366,520)|
+1,221,34,41,1,0,43,0,0,64,0,-1--1--1,,1|(1224,531)|
+1,222,34,78,1,0,43,0,0,64,0,-1--1--1,,1|(1586,800)|
+1,223,36,44,1,0,45,0,0,64,0,-1--1--1,,1|(1059,470)|
+1,224,36,63,1,0,45,0,0,64,0,-1--1--1,,1|(769,647)|
+1,225,36,38,1,0,43,0,0,64,0,-1--1--1,,1|(1075,524)|
+1,226,36,42,1,0,43,0,0,64,0,-1--1--1,,1|(790,489)|
+1,227,36,48,1,0,43,0,0,64,0,-1--1--1,,1|(1144,420)|
+1,228,36,41,1,0,43,0,0,64,0,-1--1--1,,1|(1002,429)|
+1,229,36,32,1,0,45,0,0,64,0,-1--1--1,,1|(861,409)|
+1,230,2,17,1,0,43,0,0,64,0,-1--1--1,,1|(768,1072)|
+1,231,41,63,1,0,43,0,0,64,0,-1--1--1,,1|(887,547)|
+1,232,41,53,1,0,45,0,0,64,0,-1--1--1,,1|(1278,386)|
+1,233,41,47,1,0,43,0,0,64,0,-1--1--1,,1|(1031,227)|
+1,234,41,42,1,0,45,0,0,64,0,-1--1--1,,1|(914,398)|
+1,235,41,40,1,0,45,0,0,64,0,-1--1--1,,1|(1177,272)|
+1,236,41,52,1,0,45,0,0,64,0,-1--1--1,,1|(1243,209)|
+1,237,41,43,1,0,45,0,0,64,0,-1--1--1,,1|(1111,231)|
+1,238,41,32,1,0,43,0,0,64,0,-1--1--1,,1|(986,319)|
+1,239,48,49,1,0,43,0,0,64,0,-1--1--1,,1|(1551,526)|
+1,240,66,67,1,0,43,0,0,64,0,-1--1--1,,1|(1524,1535)|
+1,241,66,73,1,0,45,0,0,64,0,-1--1--1,,1|(1451,1444)|
+1,242,66,72,1,0,45,0,0,64,0,-1--1--1,,1|(1424,1524)|
+1,243,66,78,1,0,43,0,0,64,0,-1--1--1,,1|(1607,1164)|
+1,244,66,22,1,0,45,0,0,64,0,-1--1--1,,1|(1387,1234)|
+1,245,67,68,1,0,43,0,0,64,0,-1--1--1,,1|(1256,1594)|
+1,246,67,73,1,0,45,0,0,64,0,-1--1--1,,1|(1369,1583)|
+1,247,67,72,1,0,43,0,0,64,0,-1--1--1,,1|(1343,1663)|
+1,248,68,67,1,0,45,0,0,64,0,-1--1--1,,1|(1295,1534)|
+1,249,68,71,1,0,45,0,0,64,0,-1--1--1,,1|(886,1559)|
+1,250,68,73,1,0,45,0,0,64,0,-1--1--1,,1|(1222,1443)|
+1,251,68,69,1,0,43,0,0,64,0,-1--1--1,,1|(1056,1558)|
+1,252,68,72,1,0,43,0,0,64,0,-1--1--1,,1|(1196,1523)|
+1,253,68,77,1,0,43,0,0,64,0,-1--1--1,,1|(1152,1147)|
+1,254,65,67,1,0,45,0,0,64,0,-1--1--1,,1|(1299,1692)|
+1,255,65,68,1,0,43,0,0,64,0,-1--1--1,,1|(1112,1613)|
+1,256,65,73,1,0,43,0,0,64,0,-1--1--1,,1|(1226,1601)|
+1,257,58,36,1,0,43,0,0,64,0,-1--1--1,,1|(717,482)|
+1,258,53,77,1,0,45,0,0,64,0,-1--1--1,,1|(1377,685)|
+1,259,29,37,1,0,43,0,0,64,0,-1--1--1,,1|(1656,665)|
+1,260,47,48,1,0,43,0,0,64,0,-1--1--1,,1|(1217,190)|
+1,261,52,48,1,0,45,0,0,64,0,-1--1--1,,1|(1422,246)|
+1,262,33,35,1,0,43,0,0,64,0,-1--1--1,,1|(1132,794)|
+1,263,33,34,1,0,43,0,0,64,0,-1--1--1,,1|(1228,633)|
+1,264,12,35,1,0,43,0,0,64,0,-1--1--1,,1|(890,967)|
+1,265,9,35,1,0,43,0,0,64,0,-1--1--1,,1|(1102,1033)|
+1,266,9,34,1,0,43,0,0,64,0,-1--1--1,,1|(1200,873)|
+1,267,9,27,1,0,0,0,0,64,0,-1--1--1,,1|(1205,1229)|
+1,268,62,58,1,0,45,0,0,64,0,-1--1--1,,1|(357,521)|
+1,269,62,60,1,0,43,0,0,64,0,-1--1--1,,1|(161,501)|
+1,270,60,58,1,0,43,0,0,64,0,-1--1--1,,1|(328,393)|
+1,271,18,20,1,0,43,0,0,64,0,-1--1--1,,1|(957,1279)|
+1,272,18,19,1,0,43,0,0,64,0,-1--1--1,,1|(877,1273)|
+1,273,20,21,1,0,43,0,0,64,0,-1--1--1,,1|(1315,1279)|
+1,274,19,20,1,0,43,0,0,64,0,-1--1--1,,1|(1050,1322)|
+1,275,27,20,1,0,45,0,0,64,0,-1--1--1,,1|(1196,1377)|
+1,276,27,19,1,0,45,0,0,64,0,-1--1--1,,1|(1116,1372)|
+1,277,27,21,1,0,43,0,0,64,0,-1--1--1,,1|(1388,1302)|
+1,278,4,18,1,0,45,0,0,64,0,-1--1--1,,1|(548,1220)|
+1,279,5,18,1,0,45,0,0,64,0,-1--1--1,,1|(591,1367)|
+1,280,3,18,1,0,45,0,0,64,0,-1--1--1,,1|(799,1514)|
+1,281,3,72,1,0,43,0,0,64,0,-1--1--1,,1|(1070,1647)|
+1,282,3,65,1,0,45,0,0,64,0,-1--1--1,,1|(1041,1725)|
+1,283,25,31,1,0,45,0,0,64,0,-1--1--1,,1|(1466,1043)|
+1,284,25,22,1,0,45,0,0,64,0,-1--1--1,,1|(1384,1006)|
+1,285,25,77,1,0,43,0,0,64,0,-1--1--1,,1|(1367,917)|
+1,286,25,26,1,0,45,0,0,64,0,-1--1--1,,1|(1410,1105)|
+1,287,25,28,1,0,45,0,0,64,0,-1--1--1,,1|(1531,976)|
+1,288,74,70,1,0,43,0,0,64,0,-1--1--1,,1|(624,1374)|
+1,289,70,71,1,0,43,0,0,64,0,-1--1--1,,1|(748,1506)|
+1,290,70,73,1,0,43,0,0,64,0,-1--1--1,,1|(1084,1392)|
+1,291,70,69,1,0,45,0,0,64,0,-1--1--1,,1|(919,1506)|
+1,292,70,72,1,0,45,0,0,64,0,-1--1--1,,1|(1058,1471)|
+1,293,73,66,1,0,43,0,0,64,0,-1--1--1,,1|(1433,1405)|
+1,294,73,31,1,0,45,0,0,64,0,-1--1--1,,1|(1351,1299)|
+1,295,73,26,1,0,43,0,0,64,0,-1--1--1,,1|(1295,1361)|
+1,296,73,28,1,0,43,0,0,64,0,-1--1--1,,1|(1416,1232)|
+1,297,31,66,1,0,43,0,0,64,0,-1--1--1,,1|(1511,1249)|
+1,298,64,66,1,0,43,0,0,64,0,-1--1--1,,1|(1646,1448)|
+1,299,64,72,1,0,45,0,0,64,0,-1--1--1,,1|(1518,1594)|
+1,300,64,78,1,0,45,0,0,64,0,-1--1--1,,1|(1702,1236)|
+1,301,14,66,1,0,45,0,0,64,0,-1--1--1,,1|(1688,1359)|
+1,302,14,31,1,0,43,0,0,64,0,-1--1--1,,1|(1606,1254)|
+1,303,14,26,1,0,45,0,0,64,0,-1--1--1,,1|(1549,1314)|
+1,304,14,28,1,0,45,0,0,64,0,-1--1--1,,1|(1671,1187)|
+1,305,71,76,1,0,43,0,0,64,0,-1--1--1,,1|(517,1695)|
+1,306,71,74,1,0,45,0,0,64,0,-1--1--1,,1|(520,1518)|
+1,307,71,75,1,0,43,0,0,64,0,-1--1--1,,1|(401,1542)|
+1,308,76,74,1,0,43,0,0,64,0,-1--1--1,,1|(363,1583)|
+1,309,69,71,1,0,45,0,0,64,0,-1--1--1,,1|(801,1638)|
+1,310,69,73,1,0,45,0,0,64,0,-1--1--1,,1|(1137,1523)|
+1,311,69,72,1,0,43,0,0,64,0,-1--1--1,,1|(1111,1603)|
+1,312,75,74,1,0,43,0,0,64,0,-1--1--1,,1|(308,1400)|
+1,313,6,74,1,0,45,0,0,64,0,-1--1--1,,1|(307,1207)|
+1,314,6,75,1,0,43,0,0,64,0,-1--1--1,,1|(188,1231)|
+1,315,6,62,1,0,43,0,0,64,0,-1--1--1,,1|(137,820)|
+1,316,72,73,1,0,43,0,0,64,0,-1--1--1,,1|(1280,1538)|
+1,317,72,69,1,0,45,0,0,64,0,-1--1--1,,1|(1114,1653)|
+1,318,32,33,1,0,45,0,0,64,0,-1--1--1,,1|(1000,430)|
+1,319,13,34,1,0,43,0,0,64,0,-1--1--1,,1|(1680,618)|
+1,320,26,27,1,0,43,0,0,64,0,-1--1--1,,1|(1297,1310)|
+1,321,10,27,1,0,43,0,0,64,0,-1--1--1,,1|(1415,1574)|
+1,322,11,27,1,0,0,0,0,64,0,-1--1--1,,1|(1270,1603)|
+1,323,7,64,1,0,45,0,0,64,0,-1--1--1,,1|(1901,1598)|
+12,324,0,1314,500,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,325,0,1147,346,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,326,0,881,923,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,327,0,1212,813,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,328,0,1226,866,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,329,0,1225,975,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,330,0,1288,917,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,331,0,1121,1166,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,332,0,811,209,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,333,0,1555,792,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,334,0,1728,527,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,335,0,1731,761,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,336,0,1576,598,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,337,0,1568,846,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,338,0,1569,953,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,339,0,1633,886,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,340,0,1063,854,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,341,0,1159,693,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,342,0,1031,227,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,343,0,1256,1594,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,344,0,1084,1392,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,345,0,1433,1405,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,346,0,1351,1299,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,347,0,1416,1232,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,348,0,1000,430,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,349,0,1297,1310,8,8,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11|B|192-0-0
+||
+12,350,0,1222,395,18,18,5,4,0,0,-1,0,0,0
+B1
+12,351,0,1432,414,18,18,5,4,0,0,-1,0,0,0
+B2
+12,352,0,587,507,18,18,5,4,0,0,-1,0,0,0
+B3
+12,353,0,652,429,18,18,5,4,0,0,-1,0,0,0
+B4
+12,354,0,1281,1523,18,18,5,4,0,0,-1,0,0,0
+B5
+12,355,0,1271,596,18,18,5,4,0,0,-1,0,0,0
+B6
+12,356,0,1135,492,18,18,5,4,0,0,-1,0,0,0
+B7
+12,357,0,503,672,18,18,5,4,0,0,-1,0,0,0
+B8
+12,358,0,1420,1191,18,18,5,4,0,0,-1,0,0,0
+B9
+12,359,0,1315,346,18,18,5,4,0,0,-1,0,0,0
+B10
+12,360,0,851,848,18,18,5,4,0,0,-1,0,0,0
+B11
+12,361,0,631,1466,18,18,5,4,0,0,-1,0,0,0
+B12
+12,362,0,1483,782,18,18,5,4,0,0,-1,0,0,0
+B13
+12,363,0,1648,431,18,18,4,4,0,0,-1,0,0,0
+R1
+12,364,0,1324,421,18,18,4,4,0,0,-1,0,0,0
+R2
+12,365,0,614,613,18,18,4,4,0,0,-1,0,0,0
+R3
+12,366,0,560,1910,420,60,8,4,0,8,-1,0,0,0,0-0-0,0-0-0,|11||0-0-0
+Causal loop diagram of the final dairy twin. Every variable has the same name as in dairy_sfd.mdl and every arrow is a dependency in its equations (checked by script). + / - polarity; an arrow without a sign is a switch whose effect depends on the regime. A red || on an arrow is a delay. Loop symbols: B balancing, R reinforcing; their names are in each variable's comment.
+///---\\\
+:L<%^E!@
+1:Current.vdf
+9:Current
+15:0,0,0,0,0,0
+19:100,0
+27:2,
+34:0,
+4:Time
+5:Heat wave
+24:0
+25:364
+26:364

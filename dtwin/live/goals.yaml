@@ -1,0 +1,38 @@
+# Goals of the Pune brand manager, as data (lectures 16-19: "a goal is a conditional expression over
+# the digital twin's state"). Edit targets here or in the cockpit; the twin re-evaluates every day.
+#
+#   metric  fill        sum(sales) / sum(demand) over `window` days (demand = twin's censoring-corrected estimate)
+#           waste       sum(waste) / sum(production) over `window` days
+#           loyal_change   relative change of loyal kirana households over `window` days
+#           cash        brand cash (rupees)
+#           ward_waste_share   largest ward office's share of kirana waste over `window` days
+#   channel kir | ds | mt | mum      product milk | curd | paneer | butter | all
+#   op      >= | <= | >              priority 1 (must) .. 3 (nice)       floor = the lowest acceptable downgrade
+goals:
+  # G1 availability: every product in every Pune channel, 4-week demand-weighted fill
+  - {id: G1-kir-milk,   group: G1, name: "Kirana milk availability",        metric: fill, channel: kir, product: milk,   window: 28, op: ">=", target: 0.92, floor: 0.88, priority: 1}
+  - {id: G1-kir-curd,   group: G1, name: "Kirana curd availability",        metric: fill, channel: kir, product: curd,   window: 28, op: ">=", target: 0.92, floor: 0.88, priority: 1}
+  - {id: G1-kir-paneer, group: G1, name: "Kirana paneer availability",      metric: fill, channel: kir, product: paneer, window: 28, op: ">=", target: 0.92, floor: 0.85, priority: 2}
+  - {id: G1-kir-butter, group: G1, name: "Kirana butter availability",      metric: fill, channel: kir, product: butter, window: 28, op: ">=", target: 0.92, floor: 0.85, priority: 2}
+  - {id: G1-ds-milk,    group: G1, name: "Dark-store milk availability",    metric: fill, channel: ds,  product: milk,   window: 28, op: ">=", target: 0.92, floor: 0.88, priority: 1}
+  - {id: G1-ds-curd,    group: G1, name: "Dark-store curd availability",    metric: fill, channel: ds,  product: curd,   window: 28, op: ">=", target: 0.92, floor: 0.85, priority: 2}
+  - {id: G1-ds-paneer,  group: G1, name: "Dark-store paneer availability",  metric: fill, channel: ds,  product: paneer, window: 28, op: ">=", target: 0.92, floor: 0.80, priority: 2}
+  - {id: G1-ds-butter,  group: G1, name: "Dark-store butter availability",  metric: fill, channel: ds,  product: butter, window: 28, op: ">=", target: 0.92, floor: 0.80, priority: 3}
+  - {id: G1-mt-milk,    group: G1, name: "Supermarket milk availability",   metric: fill, channel: mt,  product: milk,   window: 28, op: ">=", target: 0.95, floor: 0.92, priority: 1}
+  - {id: G1-mt-curd,    group: G1, name: "Supermarket curd availability",   metric: fill, channel: mt,  product: curd,   window: 28, op: ">=", target: 0.95, floor: 0.92, priority: 2}
+  - {id: G1-mt-paneer,  group: G1, name: "Supermarket paneer availability", metric: fill, channel: mt,  product: paneer, window: 28, op: ">=", target: 0.95, floor: 0.88, priority: 2}
+  - {id: G1-mt-butter,  group: G1, name: "Supermarket butter availability", metric: fill, channel: mt,  product: butter, window: 28, op: ">=", target: 0.95, floor: 0.88, priority: 3}
+  # G2 waste caps per product
+  - {id: G2-milk,   group: G2, name: "Milk waste",   metric: waste, product: milk,   window: 28, op: "<=", target: 0.06, floor: 0.08, priority: 2}
+  - {id: G2-curd,   group: G2, name: "Curd waste",   metric: waste, product: curd,   window: 28, op: "<=", target: 0.08, floor: 0.10, priority: 2}
+  - {id: G2-paneer, group: G2, name: "Paneer waste", metric: waste, product: paneer, window: 28, op: "<=", target: 0.10, floor: 0.12, priority: 2}
+  - {id: G2-butter, group: G2, name: "Butter waste", metric: waste, product: butter, window: 28, op: "<=", target: 0.03, floor: 0.05, priority: 3}
+  # G3 cash, G5 no collapse, G7 Mumbai protected, G8 loyalty
+  - {id: G3,     group: G3, name: "Cash stays positive",          metric: cash, window: 1, op: ">", target: 0.0, floor: 0.0, priority: 1}
+  - {id: G5-kir, group: G5, name: "No kirana collapse (7-day)",   metric: fill, channel: kir, product: all, window: 7, op: ">=", target: 0.85, floor: 0.85, priority: 1}
+  - {id: G5-ds,  group: G5, name: "No dark-store collapse (7-day)", metric: fill, channel: ds, product: all, window: 7, op: ">=", target: 0.85, floor: 0.85, priority: 1}
+  - {id: G7,     group: G7, name: "Mumbai protected (7-day fill)", metric: fill, channel: mum, product: all, window: 7, op: ">=", target: 0.90, floor: 0.85, priority: 2}
+  - {id: G8,     group: G8, name: "Loyal households (28-day change)", metric: loyal_change, window: 28, op: ">=", target: -0.01, floor: -0.03, priority: 2}
+  # G6 fair waste: no ward office carries more than 20 % of kirana waste, judged over the year as in the PDF
+  # (over 28 days kirana waste is so small that one outage in one ward decides it)
+  - {id: G6,     group: G6, name: "Fair waste (largest ward share, year to date)", metric: ward_waste_share, window: 364, op: "<=", target: 0.20, floor: 0.25, priority: 2}

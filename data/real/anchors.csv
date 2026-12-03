@@ -1,0 +1,6 @@
+anchor,low,high,unit,source
+Pune city milk demand,1800000.0,2000000.0,litre/day,team research (report: Pune 18-20 lakh L/day)
+Mumbai city milk demand,4500000.0,6000000.0,litre/day,team research (report: Mumbai 45-60 lakh L/day)
+Flood-day collection retained,0.19230769230769232,0.19230769230769232,share,Gokul 2019 Kolhapur flood: 2.5 of 13 lakh L
+Pune dark stores (all apps),293.0,293.0,stores,team research (report)
+PMC population 2011,3124458.0,3124458.0,people,Census 2011 PMC total

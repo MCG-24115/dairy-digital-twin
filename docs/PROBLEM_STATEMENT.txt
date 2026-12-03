@@ -1,0 +1,80 @@
+Dairy Retail Digital Twin — Problem Statement
+
+
+
+
+  Dairy Retail Distribution: Freshness,
+  Availability and Loyalty Under Uncertainty
+    Sep 30, 2026
+
+  Background: Dairy products such as pouch milk, curd, paneer and butter are among the
+  most perishable items in Indian retail. Pouch milk lasts about two days and must reach
+  shops before about 6 am, or that day's sale is lost. A dairy brand sells through three very
+  different channels: thousands of small kiranas, each with one small fridge and a
+  shopkeeper who orders by habit; modern-trade stores supplied through a brand
+  distribution centre; and quick-commerce dark stores promising ten-minute delivery. All
+  three draw on the same plant, whose milk supply swings with the season and the weather.
+
+  Daily demand at every outlet is random. A shelf that holds too much wastes stock, and
+  one that holds too little sends customers to the competitor on the same shelf, and some
+  of them do not come back. Small random shocks are amplified up the chain as kiranas
+  over-order after a bad day, and a cluster of stockouts can tip loyal customers into
+  switching for good. A heat wave makes everything worse at once: cows give less milk
+  while curd demand jumps. Because these effects depend on chance, persistence and
+  timing, average-based planning systematically misjudges both waste and the risk of losing
+  customers.
+
+  Problem Statement: A dairy brand makes four products at one plant and sells them in one
+  city through kirana, modern-trade and quick-commerce channels, against a competitor
+  brand. Management wants to understand how production, channel allocation, delivery
+  frequency and retailer policies (brand fridges, stock returns) affect availability, waste,
+  brand loyalty and cash when milk supply, weather, demand and competitor activity are all
+  uncertain. Develop a stochastic digital twin, with a stock-and-flow core, kirana retailers
+  modelled as actors, and a Markov decision process on top, that simulates many possible
+  years and searches for a weekly policy that keeps every product available in every
+  channel with high probability.
+
+  Scope: The model should consider plant production limited by daily milk supply; seasonal
+  and weather-driven supply regimes; random daily demand per product and outlet, with
+  festival and heat-wave regimes; three channels with their own tiers, capacity limits and
+  ordering behaviour; expiry of stock by batch age; morning delivery windows and random
+  late deliveries; heterogeneous kirana retailers ordering from their own noisy sales;
+  consumer loyalty lost on stockouts and slowly won back; competitor promotions; and one
+
+
+
+
+                                                                                        Page 1 of 2
+Dairy Retail Digital Twin — Problem Statement
+
+
+
+
+  shared budget. Farmers and milk procurement, consumer pricing, vehicle routing,
+  individual consumers, a strategically optimising competitor, and other cities are outside
+  the scope.
+
+  Key Questions to Investigate: How strongly do kirana ordering habits amplify daily
+  demand noise up to the plant? Where is most waste created, and how does this change in
+  heat-wave weeks? When milk is short, which channel should get it first to minimise the
+  chance of losing loyal customers? What is the probability that one bad week of stockouts
+  tips loyalty into a lasting decline? Do brand fridges, stock returns or twice-daily delivery
+  improve the worst years as well as the average one? Does a learned weekly policy beat a
+  simple rule of thumb, both in expected profit and in its worst 5% of years?
+
+  Simulation Horizon: 12 months in daily steps with weekly decisions, repeated over many
+  simulated years (Monte Carlo).
+
+  Deliverables: Problem understanding and assumptions; Causal Loop Diagram; Stock and
+  Flow Diagram; kirana actor specification; model equations with units, including the
+  random drivers; baseline Monte Carlo simulation under a rule-of-thumb policy; at least
+  three scenarios (brand fridges, full returns, twice-daily summer delivery); MDP
+  formulation and learned policy compared with the baseline; distributions of KPIs (fill rate,
+  waste, loyal share, bullwhip ratio, probability of meeting targets) and their interpretation;
+  verification and validation; policy recommendations.
+
+
+
+
+                                                                                           Page 2 of 2
+

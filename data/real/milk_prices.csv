@@ -1,0 +1,4 @@
+month,city,rs_per_litre,series,source
+2023-03,Pune,55.0,"DoAC retail cow/buffalo milk, monthly",https://www.ceicdata.com/en/india/retail-price-department-of-agriculture-and-cooperation-food-by-cities-milk-cow-buffalo
+2023-03,Mumbai,64.0,"DoAC retail cow/buffalo milk, monthly",https://www.ceicdata.com/en/india/retail-price-department-of-agriculture-and-cooperation-food-by-cities-milk-cow-buffalo
+2024-04,All-India average,59.14,DCA daily retail milk,https://www.ceicdata.com/en/india/retail-price-department-of-consumer-affairs-agriculture-commodities-daily-by-cities-milk

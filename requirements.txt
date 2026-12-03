@@ -1,0 +1,15 @@
+numpy>=1.26,<2        # pysd 3.14 and torch 2.5 builds used here are on NumPy 1.x
+pandas>=2.2,<3        # groupby.apply(include_groups=...) needs 2.2
+pyarrow>=14,<18       # 17.x is the last line built against NumPy 1.x
+scipy>=1.11           # HiGHS linear programmes (the allocator)
+pyyaml>=6             # goals.yaml
+plotly>=5.24
+streamlit>=1.40
+matplotlib>=3.8       # scripts/eda.py figures
+gymnasium>=1.0        # Option B environment
+stable-baselines3>=2.3  # Option B PPO (needs torch)
+torch>=2.2
+scikit-learn>=1.4     # distilling the agent into decision trees
+pytest>=8
+pysd>=3.14            # optional: only for the SFD-vs-Vensim regression check
+playwright>=1.40     # optional: scripts/screenshots.py and check_live_acceptance.py --browser (your Chrome/Edge)

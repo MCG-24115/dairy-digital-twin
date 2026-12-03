@@ -1,0 +1,58 @@
+{
+  "pune_weather_hourly": {
+    "status": "downloaded",
+    "sha256": "30b343a213418f373ee2c616f3d0108963afcff8e6b0818251ae56468a1209cf",
+    "url": "https://raw.githubusercontent.com/AmeyaPardhi/Weather-Prediction-for-Pune-Region/main/DataSet/raw/pune.csv",
+    "file": "pune_weather_hourly_2017_2022.csv",
+    "licence": "Unlicense (public domain)",
+    "note": "Hourly Pune observations 2017-01-01..2022-03-11 (World Weather Online grid). Used for tmax; rainfall in this grid cell is ghat-influenced (1,600-2,800 mm/yr vs ~720 mm in the city), so it is not used for city rain."
+  },
+  "mumbai_weather_daily": {
+    "status": "downloaded",
+    "sha256": "5515176c5a757251b8a902c7d407e55ee0a9be885b3b45e41a74cef7899aacbf",
+    "url": "https://raw.githubusercontent.com/Saatvik2006/Climate_Analysis/main/data/Mumbai_1990_2022_Santacruz.csv",
+    "file": "mumbai_santacruz_1990_2022.csv",
+    "licence": "Meteostat-derived, CC BY-NC 4.0",
+    "note": "Daily IMD Santacruz station 1990-2022 (tavg, tmin, tmax, prcp); ~39% of rain days missing."
+  },
+  "pune_ward_census": {
+    "status": "downloaded",
+    "sha256": "5dc9e34677693ef170d5438d8c9f56efe8f14187493460a1c37974d3a3dbe77f",
+    "url": "https://raw.githubusercontent.com/OmuNaman/pune-sim/master/data/anchors/pmc_wardwise_census2011.csv",
+    "file": "pmc_wardwise_census2011.csv",
+    "licence": "Public domain (PMC open data via OpenCity)",
+    "note": "Census 2011 by census ward with the PMC ward office (Ward Name) each belongs to."
+  },
+  "pune_admin_wards": {
+    "status": "downloaded",
+    "sha256": "7fa7a305e16771f6bc52939c23fa305f5ef7d7898940f7ad9ab4be296e63c31c",
+    "url": "https://raw.githubusercontent.com/OmuNaman/pune-sim/master/data/anchors/datameet_pune_wards.zip",
+    "file": "datameet_pune_wards.zip",
+    "licence": "ODbL (DataMeet)",
+    "note": "15 PMC administrative ward office boundaries (GeoJSON) and office coordinates; DataMeet Pune_wards repo, vendored copy (github.com/datameet/Pune_wards)."
+  },
+  "pune_weather_openmeteo": {
+    "status": "downloaded",
+    "sha256": "09b6d6090746f9aaaa189c447d8c2406fd0a928414ecce9d0b841807ec14c082",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=18.52&longitude=73.86&start_date=2017-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FKolkata",
+    "file": "pune_openmeteo_2017_2025.json",
+    "licence": "CC BY 4.0 (Open-Meteo, ERA5 reanalysis)",
+    "note": "Daily Pune (Shivajinagar, 18.52N 73.86E) tmax/tmin/precipitation 2017-2025, complete. Reanalysis runs about 0.7 C cooler than the WWO grid in Apr-May, so the hot-day threshold is 38 C (see EDA)."
+  },
+  "mumbai_weather_openmeteo": {
+    "status": "downloaded",
+    "sha256": "9191d57205c37dcbe9c25904c0e2bc2dbec174b25dd291e0ee030251776d879f",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=19.08&longitude=72.88&start_date=2017-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FKolkata",
+    "file": "mumbai_openmeteo_2017_2025.json",
+    "licence": "CC BY 4.0 (Open-Meteo, ERA5 reanalysis)",
+    "note": "Daily Mumbai (Santacruz area) tmax/tmin/precipitation 2017-2025, complete."
+  },
+  "pune_osm_shops": {
+    "status": "downloaded",
+    "sha256": "7c368c4af2ec8bf4ad5c888a8c7cd747decd11cd3d801528c4a47383c4a9976c",
+    "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A90%5D%3B%28node%5B%22shop%22~%22%5E%28convenience%7Csupermarket%7Cdairy%7Cgeneral%7Cgrocery%7Ckiosk%29%24%22%5D%2818.42%2C73.74%2C18.66%2C74.00%29%3Bway%5B%22shop%22~%22%5E%28convenience%7Csupermarket%7Cdairy%7Cgeneral%7Cgrocery%29%24%22%5D%2818.42%2C73.74%2C18.66%2C74.00%29%3B%29%3Bout%20center%20tags%3B",
+    "file": "pune_osm_shops.json",
+    "licence": "ODbL (OpenStreetMap contributors)",
+    "note": "Food-retail points in the Pune bbox (convenience, supermarket, dairy, general, grocery, kiosk). OSM maps only a few hundred of Pune's kiranas, so it is used for relative density and supermarket locations, never for shop counts."
+  }
+}
